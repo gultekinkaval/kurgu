@@ -1,0 +1,46 @@
+# Buyuk ve yeniden uretilebilir olan her sey disarida.
+# Depo yalniz EMEK iceren dosyalari tutar: metin, promt, kod, ayar.
+# Video ve ses dosyalari yeniden uretilebilir ya da zaten elde var;
+# depoya girerse klasor gigabaytlarca sisiyor ve git ise yaramaz
+# hale geliyor.
+
+# --- uretilen / indirilen medya ---
+video/*/gorsel/
+video/*/flow/
+video/*/flow_ham/
+video/*/klip/
+video/*/urun_ham/
+video/*/ses/
+video/*/muzik/
+video/*/uretim/
+video/*/teslim/
+video/*/logo_kose.png
+Yeni klasör/
+*.rtf
+*.docx
+
+# --- gizli ---
+# .env icinde ElevenLabs API anahtari var. Depoya girmemeli:
+# klasor bir gun paylasilirsa ya da yedeklenirse anahtar da gider.
+# .env.ornek (anahtarsiz sablon) kalir.
+.env
+
+# --- bagimliliklar ve onbellek ---
+.venv/
+animasyon/node_modules/
+animasyon/public/
+animasyon/.kontrol-paket/
+__pycache__/
+*.pyc
+
+# --- cikti ---
+*.mp4
+*.mov
+*.m4a
+*.mp3
+*.wav
+
+# --- kit icindeki hazir varliklar (degismiyor, buyuk) ---
+kit/ortak/*.mp4
+kit/ortak/*.jpg
+kit/ortak/*.png

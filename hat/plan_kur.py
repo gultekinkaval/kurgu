@@ -1,0 +1,661 @@
+"""
+plan.json ureticisi.
+
+Script + part basina zaman damgalari + promptlar.txt'yi birlestirip
+videonun tam planini cikarir. Her plan ve her katman olayinin
+kacinci saniyede basladigi burada hesaplanir.
+"""
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ortak import (  # noqa: E402
+    Bolum, cumle_bul, plan_yaz, script_ayristir, srt_oku,
+)
+
+# --- Koreografi sabitleri (SARTNAME.md bolum 4.8) ---
+ETIKET_GECIKME = 15.0      # part basindan kac sn sonra teknik etiket girer
+ETIKET_SURE = 20.0
+ALTBANT_SURE = 6.0
+ABONE_SURE = 5.5
+ARA = 0.5                  # ogeler arasi nefes
+PART_GECIS = 4.0           # partlar arasi sessiz pay (muzik yukselir)
+INTRO_SURE = 4.0
+
+AMAZON = "👇 AMAZON-LINKS IN DER BESCHREIBUNG 👇"
+LIKE = "VERGISS NICHT, DAS VIDEO ZU LIKEN"
+DANKE = "DANKE, DASS IHR HIER SEID!"
+
+# Amazon linkleri ve abone animasyonu hangi partlarda gorunur.
+# Birer part atlanir: hook -> 04 -> 02 -> final.
+# (Once 05 ve 03 yazilmisti; kullanici araligi duzeltti.)
+UZUN_SIRA = {"04", "02"}
+
+
+PLAN_SURE = 5.0            # resim planinin suresi
+# Flow videosu 8 saniye URETILIYOR ama klip_bol.py ortadan bolup iki
+# ayri 5 saniyelik plan yapiyor. Kurguya gelen plan 5 saniyedir.
+AI_SURE = 5.0
+EN_KISA_SLOT = 2.5         # bundan kisa kalan slot oncekine eklenir
+
+# Kurgu dongusu. Siralama asil olarak PROMPT dosyasindan geliyor
+# (slotlari_promptan); bunlar prompt dosyasi yoksa kullanilan yedek.
+#   urun videosu VARSA : resim · flow · resim · urun   (20 sn)
+#   urun videosu YOKSA : resim · flow · resim · resim  (20 sn)
+DONGU_KLIPLI = [("resim", PLAN_SURE), ("flow", AI_SURE),
+                ("resim", PLAN_SURE), ("klip", PLAN_SURE)]
+DONGU_KLIPSIZ = [("resim", PLAN_SURE), ("flow", AI_SURE),
+                 ("resim", PLAN_SURE), ("resim", PLAN_SURE)]
+
+SLOT_BASLIK = re.compile(r"^#\s*-+\s*(\d+)")
+
+# tur -> nominal slot boyu (saniye)
+NOMINAL = {"resim": PLAN_SURE, "klip": PLAN_SURE, "flow": AI_SURE}
+
+
+def slotlari_promptan(kayitlar: list[dict], sure: float
+                      ) -> list[tuple[str, float]]:
+    """Slot dizisini PROMPT dosyasindan alir, boylari sureye yayar.
+
+    Donguye gore bolmek, prompt sayisi slot sayisindan azsa bolumun
+    sonunda BOS kare birakiyordu: finalde 15 prompt vardi ama dongu
+    19 slot istiyordu, son 4,64 saniye kapkara kaldi, ses devam etti.
+    Dogrusu: sirayi prompt belirler, sure ona gore olceklenir.
+    """
+    if not kayitlar:
+        return []
+    turler = [k.get("tur", "resim") for k in kayitlar]
+    toplam = sum(NOMINAL.get(t, PLAN_SURE) for t in turler)
+    if toplam <= 0:
+        return []
+    olcek = sure / toplam
+    slotlar = [(t, NOMINAL.get(t, PLAN_SURE) * olcek) for t in turler]
+    # yuvarlama artigini son slota ver ki bolum tam dolsun
+    fark = sure - sum(b for _, b in slotlar)
+    tur, boy = slotlar[-1]
+    slotlar[-1] = (tur, boy + fark)
+    return slotlar
+
+
+def slotlari_kur(sure: float, klipVar: bool) -> list[tuple[str, float]]:
+    """Bolum suresini donguye gore slotlara boler.
+
+    Son slot EN_KISA_SLOT'tan kisa kalirsa oncekine eklenir; boylece
+    yarim kalmis bir kare olusmaz.
+    """
+    dongu = DONGU_KLIPLI if klipVar else DONGU_KLIPSIZ
+    slotlar: list[tuple[str, float]] = []
+    t = 0.0
+    i = 0
+    while t < sure - 0.01:
+        tur, boy = dongu[i % len(dongu)]
+        boy = min(boy, sure - t)
+        slotlar.append((tur, boy))
+        t += boy
+        i += 1
+    if len(slotlar) > 1 and slotlar[-1][1] < EN_KISA_SLOT:
+        tur, boy = slotlar[-2]
+        slotlar[-2] = (tur, boy + slotlar[-1][1])
+        slotlar.pop()
+    return slotlar
+
+# tur -> (klasor, dosya oneki, uzanti)
+TUR_DOSYA = {
+    "resim": ("gorsel", "p", ".png"),
+    "klip":  ("klip",   "k", ".mp4"),
+    "flow":  ("flow",   "f", ".mp4"),
+}
+
+
+def promptlari_oku(yol: Path) -> list[dict]:
+    """promptlar/<bolum>.txt -> sirali plan kayitlari.
+
+    Her kayit '# ---- N  R' basligiyla baslar; N plan sirasidir.
+    Dosya adi slot numarasindan uretilir: resim p04.png, klip k03.mp4,
+    flow f08.mp4. Boylece prompt dosyasinda dosya adi tekrarlanmaz.
+    """
+    if not yol.exists():
+        return []
+    kayitlar, simdiki = [], None
+    for satir in yol.read_text(encoding="utf-8-sig").splitlines():
+        s = satir.strip()
+        if not s:
+            continue
+        m = SLOT_BASLIK.match(s)
+        if m:
+            simdiki = {"no": int(m.group(1)), "vurgu": [], "tur": "resim"}
+            kayitlar.append(simdiki)
+            continue
+        if s.startswith("#") or simdiki is None or ":" not in s:
+            continue
+        anahtar, deger = s.split(":", 1)
+        anahtar, deger = anahtar.strip().lower(), deger.strip()
+        if anahtar == "tur":
+            simdiki["tur"] = deger.lower()
+        elif anahtar == "kamera":
+            simdiki["kamera"] = deger
+        elif anahtar == "kes":
+            simdiki["kes"] = deger
+        elif anahtar == "yazi":
+            p = [x.strip() for x in deger.split("|")]
+            simdiki["yazi"] = {
+                "metin": p[0],
+                "hareket": p[1] if len(p) > 1 else "sirali",
+                "yer": p[2] if len(p) > 2 else "solUst",
+            }
+        elif anahtar == "anlatim":
+            # CAPA: bu planin denk gelmesi gereken cumle. plan_kur
+            # altyazida bulup plani tam oraya oturtur.
+            simdiki["anlatim"] = deger
+        elif anahtar == "vurgu":
+            simdiki["vurgu"].append(vurgu_ayristir(deger))
+
+    for k in kayitlar:
+        _, onek, uzanti = TUR_DOSYA.get(k["tur"], TUR_DOSYA["resim"])
+        k["dosya"] = f"{onek}{k['no']:02d}{uzanti}"
+    kayitlar.sort(key=lambda k: k["no"])
+    return kayitlar
+
+
+# Vurgunun KENDI govdesi noktadan saga/sola aciliyor. Koordinati
+# kenara cok yakin verince govde kadrajin disinda kaliyor: part05'te
+# 'karsilastirma 8,60' cubuklari solda kesildi, "RANK" etiketi hic
+# gorunmedi. Tipe gore en kucuk/en buyuk x,y:
+#   panel acanlar (cubuk, karsilastirma, liste, sure, puan) soluna
+#   genis bir kutu ciziyor, x en az 22 olmali.
+VURGU_BANT = {
+    "cubuk": (22, 86, 18, 80), "karsilastirma": (22, 86, 18, 78),
+    "liste": (22, 86, 16, 74), "sure": (22, 86, 18, 80),
+    "puan": (22, 86, 16, 80), "damga": (16, 84, 16, 80),
+    "uyari": (20, 84, 16, 80),
+}
+VURGU_BANT_VARSAYILAN = (12, 88, 14, 84)
+
+
+def vurgu_bantla(planlar: list[dict]) -> list[dict]:
+    """Vurgu koordinatlarini kadrajin icinde kalacak sekilde kirpar."""
+    for p in planlar:
+        for v in (p.get("vurgu") or []):
+            ax, bx, ay, by = VURGU_BANT.get(v.get("tip"),
+                                            VURGU_BANT_VARSAYILAN)
+            v["noktalar"] = [[min(bx, max(ax, n[0])),
+                              min(by, max(ay, n[1]))]
+                             for n in (v.get("noktalar") or [])]
+    return planlar
+
+
+def yazi_vurgu_ayir(planlar: list[dict]) -> list[dict]:
+    """Bir planda YA yazi YA animasyon olur, ikisi birden olmaz.
+
+    03'un part05'i boyle cikti: 41 planin hepsinde hem ekran yazisi
+    hem vurgu grafigi vardi, sekizinde iki vurgu. Kullanici izleyip
+    "ortalik cumbus alanina donmus" dedi. Karar: **bir resim yazi,
+    sonraki resim animasyon.**
+
+    Siralama plan sirasina gore: cift sirali planda yazi, tek sirali
+    planda vurgu. Birinde o alan zaten bossa (yazisi olmayan plan
+    gibi) digeri kalir — bos kare uretmenin anlami yok.
+
+    Vurgu birden fazlaysa yalniz BIRINCISI kalir: "bazilarina iki
+    animasyon" denemesi de ayni cumbuse katkida bulunuyordu.
+    """
+    # OK/KOTA/ZOOM KUTUSU KALDIRILDI (19 Kasim).
+    #
+    # Bu grafikler bir seyi GOSTERMEK icin var. Elektrokamin'de
+    # kadrajda gosterilecek bir sey vardi: kumanda, dugme, cam kenari,
+    # duvar braketi. 03'un resimleri "adam karli yolda duruyor" —
+    # kadrajda parca yok. Ok bosluga bakiyor, zoom kutusu bos bir yeri
+    # buyutuyor, kota adamin kolunu olcuyor. Kullanici: "gosterilecek
+    # bir sey yok, ok yok".
+    #
+    # Yerine hareket PLANIN KENDISINDEN geliyor: her plan bir onceki
+    # uzerine kayarak girip ters yone kayarak cikiyor (Video.tsx
+    # PLAN_YON). Yazi da kendi hareketiyle giriyor.
+    #
+    # Veri paneli olan tipler (cubuk, karsilastirma) bir seyi
+    # GOSTERMIYOR, veriyi KENDI icinde tasiyor — onlar kaliyor.
+    GOSTEREN = {"cagri", "kota", "detay", "nisan", "tarama", "tik",
+                "damga", "uyari", "puan", "sure", "liste"}
+    for p in planlar:
+        p["vurgu"] = [v for v in (p.get("vurgu") or [])
+                      if v.get("tip") not in GOSTEREN]
+
+    # Ok kalkinca bos kalan planlara yazi dolmasin: ritim BIR PLAN
+    # YAZI, BIR PLAN SADECE GORUNTU olarak kaliyor. Kullanici "her
+    # resimde tek yazi ya da tek animasyon" demisti; ok gidince
+    # "animasyon" yerine planin kendi kayma hareketi geciyor.
+    for i, p in enumerate(planlar):
+        if i % 2 == 1 and not p.get("vurgu"):
+            p["yazi"] = None
+
+    for i, p in enumerate(planlar):
+        yazisi = bool(p.get("yazi") and p["yazi"].get("metin"))
+        vurgusu = bool(p.get("vurgu"))
+        if not (yazisi and vurgusu):
+            if vurgusu:
+                p["vurgu"] = p["vurgu"][:1]
+            continue
+        if i % 2 == 0:
+            # Vurgu grafigi gidiyor ama NOKTASI kaliyor: yazi kutusu
+            # o noktaya kendi ince cizgisini ceker ("kucuk kutu,
+            # cizgiyle geliyor"). Tasima sirasinda bu kopmustu ve
+            # yazilar cizgisiz, havada duruyordu.
+            nokta = (p["vurgu"][0].get("noktalar") or [None])[0]
+            if nokta:
+                p["yazi"]["hedef"] = {"x": nokta[0], "y": nokta[1]}
+            p["vurgu"] = []
+        else:
+            p["yazi"] = None
+            p["vurgu"] = p["vurgu"][:1]
+    return planlar
+
+
+def vurgu_ayristir(s: str) -> dict:
+    """Iki bicim de kabul edilir:
+       'halka @motor | fünfzehnhundert Watt'   -> hedef adi, koordinat sonra
+       'halka 30,70 -> 16,48 | ... Watt'       -> dogrudan koordinat
+       Etiket '-' ise yazisiz vurgu demektir.
+    """
+    # ILK '|' govdeyi metinden ayirir; KALAN '|' karakterleri metnin
+    # KENDISINE aittir. Yeni grafikler alanlarini boyle aliyor:
+    #   cagri @hedef | 1800|WATT|HEIZLEISTUNG
+    # Eskiden split("|")[1] aliniyordu ve "WATT|HEIZLEISTUNG" dusuyor,
+    # panelde yalniz rakam kaliyordu.
+    govde, _, kalanMetin = s.partition("|")
+    govde = govde.strip()
+    metin = kalanMetin.strip()
+    if metin == "-":
+        metin = ""
+    sozcukler = govde.split()
+    tip = sozcukler[0].lower()
+    kalan = govde[len(sozcukler[0]):].strip()
+
+    if kalan.startswith("@"):
+        return {"tip": tip, "hedef": kalan.split()[0][1:],
+                "noktalar": [], "metin": metin}
+
+    noktalar = []
+    for p in kalan.replace("->", " ").split():
+        if "," in p:
+            x, y = p.split(",")[:2]
+            try:
+                noktalar.append([float(x), float(y)])
+            except ValueError:
+                pass
+    return {"tip": tip, "noktalar": noktalar, "metin": metin}
+
+
+def hedefleri_oku(yol: Path) -> dict[int, list[list[float]]]:
+    """hedefler/<bolum>.txt -> {4: [[34,61]], 2: [[30,70],[60,32]]}
+
+    Anahtar PLAN NUMARASIDIR, parca adi degil: ayni 'motor' her
+    resimde baska yerde durur, bu yuzden koordinat plana baglidir.
+
+    Bicim:
+        04 = 34,61                 # @motor
+        02 = 30,70 -> 60,32        # @kablo, ikinci nokta etiket yeri
+
+    Koordinatlar resme BAKILARAK yazilir; uydurulmaz.
+    """
+    if not yol.exists():
+        return {}
+    h = {}
+    for satir in yol.read_text(encoding="utf-8-sig").splitlines():
+        s = satir.split("#", 1)[0].strip()
+        if not s or "=" not in s:
+            continue
+        ad, deger = s.split("=", 1)
+        try:
+            no = int(ad.strip())
+        except ValueError:
+            continue
+        noktalar = []
+        for p in deger.replace("->", " ").split():
+            if "," in p:
+                x, y = p.split(",")[:2]
+                try:
+                    noktalar.append([float(x), float(y)])
+                except ValueError:
+                    pass
+        if noktalar:
+            h[no] = noktalar
+    return h
+
+
+def katmanlari_kur(b: Bolum, bas: float, sure: float) -> list[dict]:
+    """Bir partin katman koreografisini zaman cizelgesine oturtur."""
+    k = []
+    uzun = b.no in UZUN_SIRA
+    t = bas
+
+    etiketBas = bas + ETIKET_GECIKME
+    # 1) Baslik: part basindan etiketten hemen oncesine kadar
+    k.append({"tip": "baslik", "bas": t, "sure": max(2.0, etiketBas - ARA - t)})
+
+    # 2) Teknik etiket
+    t = etiketBas
+    k.append({"tip": "etiket", "bas": t, "sure": ETIKET_SURE})
+    t += ETIKET_SURE + ARA
+
+    # 3) Uzun sirada amazon + abone
+    if uzun:
+        k.append({"tip": "altbant", "metin": AMAZON, "bas": t, "sure": ALTBANT_SURE})
+        t += ALTBANT_SURE + ARA
+        k.append({"tip": "abone", "bas": t, "sure": ABONE_SURE})
+        t += ABONE_SURE + ARA
+
+    # 4) Baslik geri gelir, part sonuna kadar
+    kalan = (bas + sure) - t
+    if kalan > 2.0:
+        k.append({"tip": "baslik", "bas": t, "sure": kalan, "ikinci": True})
+    return k
+
+
+def capalari_coz(kayitlar, slotlar, parcalar, bas, bit):
+    """'anlatim:' capalarini kullanarak her plana baslangic zamani verir.
+
+    SORUN: plan sureleri bolum suresi / slot sayisi ile veriliyordu;
+    altyaziya hic bakilmiyordu. Sahneler metnin sirasina gore yazildigi
+    halde metin her fikre esit sure ayirmadigi icin goruntu sozun onune
+    geciyor ve kayma BIRIKIYOR (part03'te 45 saniyeye ciktı).
+
+    COZUM: prompt dosyasinda bir plana
+        anlatim: Ein Wintermorgen, sagen wir mal
+    yazilirsa, o cumle altyazida aranir ve plan TAM oraya oturur.
+    Iki capa arasindaki planlar, nominal boylarina ORANLA yayilir.
+    Capa bulunamazsa o plan serbest kalir, uyari basilir.
+
+    Doner: her plan icin (baslangic, bitis) listesi.
+    """
+    n = len(slotlar)
+    nominal = [b for _, b in slotlar]
+
+    # (indeks, zaman) — 0. plan her zaman bolum basina capali
+    capalar = [(0, bas)]
+    for i, k in enumerate(kayitlar[:n]):
+        alinti = k.get("anlatim")
+        if not alinti:
+            continue
+        t = cumle_bul(parcalar, alinti)
+        if t is None:
+            print(f"    ! {k['no']:>3}. plan: capa bulunamadi — "
+                  f"\"{alinti[:40]}\"")
+            continue
+        t = bas + t
+        if i > 0 and capalar[-1][0] < i and capalar[-1][1] < t < bit:
+            capalar.append((i, t))
+    capalar.append((n, bit))
+
+    # HAZIR KLIPLER UZAMAZ.
+    # Flow ve urun videolari SABIT 5 saniye; resim planlari ise efekt
+    # asamasinda plan ne kadarsa o kadar uretiliyor. Capalar arasi
+    # mesafe buyudugunde oran oraniyla dagitinca 5 saniyelik bir Flow
+    # klibi 10,9 saniyelik slota dusuyordu: klip bitiyor, geriye
+    # 5,9 saniye DONUK KARE kaliyordu (part02'nin 25. saniyesi).
+    # Simdi hazir klipler kendi boyunu alir, artan sureyi yalnizca
+    # resim planlari yutar.
+    SABIT = {"flow", "klip"}
+    turler = [t for t, _ in slotlar]
+    araliklar = [None] * n
+    for (i0, t0), (i1, t1) in zip(capalar, capalar[1:]):
+        if i1 <= i0:
+            continue
+        aralik = t1 - t0
+        sabitler = [j for j in range(i0, i1) if turler[j] in SABIT]
+        esnek = [j for j in range(i0, i1) if turler[j] not in SABIT]
+        sabitToplam = sum(nominal[j] for j in sabitler)
+        kalan = aralik - sabitToplam
+
+        if esnek and kalan >= 1.6 * len(esnek):
+            boylar = {}
+            for j in sabitler:
+                boylar[j] = nominal[j]
+            pay = sum(nominal[j] for j in esnek) or 1.0
+            for j in esnek:
+                boylar[j] = kalan * nominal[j] / pay
+        else:
+            # Yer yetmiyor: hepsi orantili kisilir. Kisalma sorun degil,
+            # klip erken kesilir; UZAMA sorun, donuk kare birakir.
+            pay = sum(nominal[i0:i1]) or 1.0
+            olcek = aralik / pay
+            boylar = {j: nominal[j] * olcek for j in range(i0, i1)}
+
+        t = t0
+        for j in range(i0, i1):
+            araliklar[j] = (t, min(t + boylar[j], bit))
+            t += boylar[j]
+
+    uzun = [j + 1 for j in range(n)
+            if araliklar[j] and araliklar[j][1] - araliklar[j][0] > 9.0]
+    if uzun:
+        print(f"    ! cok uzun plan (>9 sn): {uzun} — capalar arasi "
+              f"mesafe fazla, araya capa ekle")
+    return araliklar
+
+
+def planlari_kur(kayitlar, hedefler, bas, bit, bolumAdi,
+                 klipVar: bool, parcalar=None) -> list[dict]:
+    """Planlari donguye gore zaman cizelgesine oturtur.
+
+    Slot turu ve suresi DONGU'den gelir (resim 5 sn, AI videosu 8 sn).
+    Prompt kaydindaki 'tur' yalniz dogrulama icindir; uyusmazsa uyarir.
+    Hedef koordinati olmayan vurgu sessizce gecmez, bildirilir.
+    """
+    planlar = []
+    eksik = []
+    uyusmaz = []
+    slotlar = (slotlari_promptan(kayitlar, bit - bas)
+               or slotlari_kur(bit - bas, klipVar))
+    # 'anlatim:' capalari varsa planlar altyaziya oturtulur.
+    araliklar = (capalari_coz(kayitlar, slotlar, parcalar, bas, bit)
+                 if parcalar else [None] * len(slotlar))
+    t0 = bas
+    for i, k in enumerate(kayitlar):
+        if i >= len(slotlar):
+            break
+        slotTur, slotBoy = slotlar[i]
+        if araliklar[i]:
+            t0, t1 = araliklar[i]
+        else:
+            t1 = min(t0 + slotBoy, bit)
+        if k.get("tur", "resim") != slotTur:
+            uyusmaz.append(f"{k['no']:>3}. slot: dongu '{slotTur}' "
+                           f"bekliyor, promptta '{k.get('tur')}'")
+
+        vurgular = []
+        for v in k["vurgu"]:
+            v = dict(v)
+            ad = v.pop("hedef", None)
+            if ad:
+                n = hedefler.get(k["no"])
+                if n:
+                    v["noktalar"] = n
+                else:
+                    eksik.append(f"{k['no']:>3}. plan  {v['tip']} @{ad}")
+                    continue
+            if v["noktalar"]:
+                vurgular.append(v)
+
+        tur = slotTur
+        # Resim planlari efekt asamasinda hareketli klibe cevrilir.
+        # Klip varsa kurgu onu kullanir; yoksa duz resme geri doner.
+        efekt = (f"{bolumAdi}/{Path(k['dosya']).stem}.mp4"
+                 if tur == "resim" else None)
+        # Ozne katmani: alfali WEBP DIZISI tutan klasor. Remotion bunu
+        # vurgularin USTUNE koyar, boylece etiket ve cizgi oznenin
+        # ARKASINA girer. efekt.py bitince burayi kutu bilgisiyle
+        # NESNEYE cevirir; dizi uretilmemisse null'a ceker.
+        #
+        # Burada ".webm" yaziyordu — saydam video denenmis, olmamis ve
+        # webp dizisine gecilmisti ama bu satir eski kalmisti. Yol
+        # tutmadigi icin efekt.py butun ozne katmanlarini "yok" sayip
+        # kapatiyordu, hicbiri videoya girmiyordu.
+        onKlip = (f"{bolumAdi}/{Path(k['dosya']).stem}_on"
+                  if tur == "resim" else None)
+        planlar.append({
+            "gorsel": k["dosya"] if tur == "resim" else None,
+            "efekt": efekt,
+            "onKlip": onKlip,
+            "klip": None if tur == "resim" else f"{bolumAdi}/{k['dosya']}",
+            "klipTuru": tur if tur != "resim" else None,
+            "bas": round(t0, 2),
+            "bit": round(t1, 2),
+            "kamera": k.get("kamera", "iceri"),
+            "derinlik": 1.0,
+            "yazi": k.get("yazi"),
+            "vurgu": vurgular,
+        })
+        t0 = t1
+
+    planlar = yazi_vurgu_ayir(vurgu_bantla(planlar))
+
+    if uyusmaz:
+        print(f"    ! dongu ile prompt uyusmuyor ({len(uyusmaz)}):")
+        for u in uyusmaz[:8]:
+            print(f"        {u}")
+    if eksik:
+        print(f"    ! koordinati olmayan {len(eksik)} vurgu "
+              f"(hedefler/{bolumAdi}.txt'ye ekle):")
+        for e in eksik[:12]:
+            print(f"        {e}")
+    return planlar
+
+
+def kur(klasor: Path) -> dict:
+    metin = klasor / "metin.txt"
+    if not metin.exists():
+        raise SystemExit(f"Bulunamadi: {metin}")
+
+    bolumler = script_ayristir(metin)
+    zamanDizin = klasor / "uretim" / "zaman"
+    print(f"{len(bolumler)} bolum")
+
+    plan = {
+        "video": {"ad": klasor.name, "fps": 25, "en": 1920, "boy": 1080},
+        "bolumler": [],
+    }
+    imlec = 0.0
+
+    for b in bolumler:
+        if b.tur == "intro":
+            continue  # intro ayri dosyadan gelir, sona eklenir
+
+        srt = zamanDizin / f"{dosya_adi(b)}.srt"
+        if not srt.exists():
+            print(f"  ! zaman dosyasi yok: {srt.name} — once 'zamanla' calistir")
+            continue
+        parcalar = srt_oku(srt)
+        sure = parcalar[-1].bit if parcalar else 0.0
+        ad = dosya_adi(b)
+
+        # SRT'nin sonunu SESIN GERCEK SURESIYLE SINIRLA.
+        # Whisper dosyanin sonunda uydurma satir uretebiliyor:
+        # Elektrokamin part04'te ses 204,7 sn bitiyordu ama son altyazi
+        # 234,5'e kadar gidiyordu ("Und dann geht es um die
+        # Abenteuerung" — metinde boyle bir cumle yok). Bolum 30 saniye
+        # uzun kuruluyor, o sure boyunca goruntu akiyor ama ses yok.
+        sesYolu = klasor / "ses" / f"{ad}.mp3"
+        if not sesYolu.exists():
+            sesYolu = klasor / "uretim" / "ses" / f"{ad}.mp3"
+        if sesYolu.exists():
+            r = subprocess.run(
+                ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                 "-of", "csv=p=0", str(sesYolu)], capture_output=True, text=True)
+            try:
+                sesSure = float(r.stdout.strip())
+            except ValueError:
+                sesSure = 0.0
+            if sesSure > 0 and sure > sesSure + 0.5:
+                print(f"  ! {ad}: altyazi {sure:.1f} sn ama ses "
+                      f"{sesSure:.1f} sn — ses suresine kirpildi")
+                sure = sesSure
+
+        kayitlar = promptlari_oku(klasor / "promptlar" / f"{ad}.txt")
+        hedefler = hedefleri_oku(klasor / "hedefler" / f"{ad}.txt")
+        if kayitlar:
+            print(f"  {ad}: {len(kayitlar)} plan kaydi, "
+                  f"{len(hedefler)} hedef koordinati")
+
+        bas, bit = imlec, imlec + sure
+        kayit = {
+            "tur": b.tur,
+            "ad": b.ad,
+            "bas": round(bas, 2),
+            "bit": round(bit, 2),
+            "ses": f"ses/{ad}.mp3",
+            "planlar": planlari_kur(kayitlar, hedefler, bas, bit, ad,
+                                    (klasor / "klip" / ad).is_dir()
+                                    and any((klasor / "klip" / ad).glob("*.mp4")),
+                                    parcalar),
+        }
+        if b.tur == "part":
+            kayit |= {"no": b.no, "urun": b.urun, "rol": b.rol, "etiket": b.etiket}
+            kayit["katmanlar"] = katmanlari_kur(b, bas, sure)
+        elif b.tur == "hook":
+            kayit["katmanlar"] = [
+                {"tip": "altbant", "metin": AMAZON, "bas": bas + 2.0,
+                 "sure": max(4.0, sure - 4.0 - ABONE_SURE - ARA)},
+                {"tip": "abone", "bas": bit - ABONE_SURE, "sure": ABONE_SURE},
+            ]
+        elif b.tur == "final":
+            u = sure / 3.0
+            kayit["katmanlar"] = [
+                {"tip": "altbant", "metin": AMAZON, "bas": bas + 1.0, "sure": ALTBANT_SURE},
+                {"tip": "abone", "bas": bas + u, "sure": ABONE_SURE},
+                {"tip": "altbant", "metin": LIKE, "bas": bas + u * 2, "sure": ALTBANT_SURE},
+                {"tip": "altbant", "metin": DANKE, "bas": bit - 5.0, "sure": 4.5},
+            ]
+
+        plan["bolumler"].append(kayit)
+        imlec = bit + (PART_GECIS if b.tur in ("part", "hook") else 0.0)
+
+        # Son parttan sonra intro girer
+        if b.tur == "part" and b.no == "01":
+            plan["bolumler"].append({
+                "tur": "intro", "ad": "INTRO",
+                "bas": round(imlec, 2), "bit": round(imlec + INTRO_SURE, 2),
+                "dosya": "../../intro/INTRO.mp4",
+                "planlar": [], "katmanlar": [],
+            })
+            imlec += INTRO_SURE
+
+    plan["video"]["sure"] = round(imlec, 2)
+    plan["muzik"] = {
+        "dosya": None,
+        "yukselmeler": [
+            [round(b["bit"], 2), round(b["bit"] + PART_GECIS, 2)]
+            for b in plan["bolumler"] if b["tur"] in ("part", "hook")
+        ],
+    }
+    return plan
+
+
+def dosya_adi(b: Bolum) -> str:
+    if b.tur == "part":
+        return f"part{b.no}"
+    return b.tur
+
+
+def main() -> int:
+    if len(sys.argv) < 2:
+        print("kullanim: plan_kur.py <video_klasoru>")
+        return 1
+    klasor = Path(sys.argv[1])
+    plan = kur(klasor)
+    yol = klasor / "uretim" / "plan.json"
+    plan_yaz(yol, plan)
+
+    print(f"\nYazildi: {yol}")
+    print(f"Toplam sure: {plan['video']['sure']:.1f} sn "
+          f"({plan['video']['sure']/60:.1f} dk)")
+    for b in plan["bolumler"]:
+        print(f"  {b['tur']:<6} {b['bas']:>7.1f} - {b['bit']:>7.1f}  "
+              f"plan:{len(b.get('planlar', []))}  katman:{len(b.get('katmanlar', []))}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

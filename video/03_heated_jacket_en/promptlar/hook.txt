@@ -1,0 +1,44 @@
+# HOOK — 22,3 sn (olculdu) · 2 slot, IKISI DE FLOW VIDEOSU
+# Flow uretimi: 2 adet (8 sn) = 24 kredi
+#
+# BU BOLUM BOLUNMEZ. Diger partlarda 8 saniyelik video ortadan ikiye
+# ayriliyor; burada ayrilmiyor. Iki video 8 saniye kalip 11,15'e
+# YAYILIYOR, ikisi hook'un tamamini dolduruyor (2 x 11,15 = 22,3):
+#
+#     python hat\klip_bol.py video\03_heated_jacket_en hook ^
+#            --tur flow --tek --sure 11.15
+#
+# 1,39 kat yavaslatma — partlardaki 1,25 katin uzerinde. blend kipi
+# burada hayalet verirse --mci ile tekrar al; iki klip oldugu icin
+# mci'nin 66 saniyesi burada sorun degil.
+#
+# Bolmek girisin temposunu kiriyor: hook'ta her kesme bir soru
+# dogurmali, yarim kalmis bir cekim degil.
+#
+# TARZ: diger partlardan AYRI. Orada sakin bir zemin isteniyor cunku
+# ustune teknik grafik biniyor. Burada tersi — yuksek produksiyon,
+# hareket, insan, sasirtma. Giristeki kisi "bu ne" demeli.
+# INSAN VAR ama YUZ YOK: kameraya donuk yakin yuz ISTENMIYOR, Flow
+# yuzu bozuyor. Siluet, govde, el, omuz.
+#
+# Kamera 11 saniye boyunca durmayacagi icin promptta hareket ZINCIR
+# halinde yaziliyor: bir hareket bitince digeri basliyor, yoksa
+# yavaslatma olu bir kadraji daha da olu gosteriyor.
+#
+# Uzerine binecek yazi ve grafikler Remotion'da. Promptta yazi yok.
+
+# ---------------------------------------------------------------- 1  F
+tur: flow
+kamera: iceri
+yazi: FIFTEEN ZONES. OR THREE.
+vurgu: karsilastirma 8,20 | ZONES|15|ZONES|3|COUNT
+# >>> FLOW URETIMI 1/2 (8 sn, 12 kredi) — BOLUNMEZ, tek plan, 11,15 sn'ye yayilir
+prompt: A dark, almost black industrial space at night, deep blacks and hard rim light. Five heated jackets of clearly different cuts hang spaced out across the room on steel cables — a slim hooded softshell, a heavy camouflage shell, a plain black work hoodie, a padded work jacket, a light technical shell. They hang cold and dead. The camera rushes forward fast and low through the room; as it passes each jacket, that jacket surges with heat from the inside, a wave of warm orange glow spreading outward through the fabric from the chest and across the back in sequence, frost smoking off the shoulders, dust lifting in the draught. Two figures in silhouette stand at the far end, turning toward the light as it reaches them, their shapes rimmed by the glow. Fast dolly, motion blur, shallow depth of field, volumetric light, cinematic colour grade. The camera never stops moving for a single frame and the movement never settles: as one push ends the next begins. No face is recognisable: people appear only as out-of-focus bodies, silhouettes or hands. Photoreal, high production value, 16:9, 8 seconds. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 2  F
+tur: flow
+kamera: disari
+yazi: THE CHEAPEST ONE. AND IT STOPS BEING EASY.
+vurgu: cagri 44,50 -> 13,21 | 15|ZONES|UNDER ONE WATT EACH
+# >>> FLOW URETIMI 2/2 (8 sn, 12 kredi) — BOLUNMEZ, tek plan, 11,15 sn'ye yayilir
+prompt: Continuous fast camera move through the same dark industrial space, all five heated jackets now glowing from within. A hand enters frame and sets a small battery pack down on a steel bench; the camera keeps moving past it without stopping. It sweeps along the heavy camouflage shell, the glow in its back pulsing bright then sinking, past a figure crossing the frame in silhouette with a pack over one shoulder, past the padded work jacket throwing warm light up a concrete wall. In the last two seconds the camera arrives on the slim hooded softshell hanging alone and lowest of the five, glowing steady and even, and stops dead on its chest while every other jacket in the background goes cold and black at once. Fast tracking move, motion blur, shallow depth of field, volumetric light, deep blacks, cinematic colour grade. The camera never stops moving for a single frame and the movement never settles: as one sweep ends the next begins. No face is recognisable: people appear only as out-of-focus bodies, silhouettes or hands. Photoreal, high production value, 16:9, 8 seconds. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.

@@ -1,0 +1,180 @@
+import React from "react";
+import { Composition } from "remotion";
+import { Animasyon } from "./Animasyon";
+import { Derinlik } from "./Derinlik";
+import { Dizi } from "./Dizi";
+import { Intro } from "./Intro";
+import { IsikYazi } from "./IsikYazi";
+import { IsikSerit } from "./IsikSerit";
+import { VurguDeneme } from "./VurguDeneme";
+import { AnlatimDeneme } from "./AnlatimDeneme";
+import { AboneDeneme } from "./AboneDeneme";
+import { KatmanDeneme } from "./KatmanDeneme";
+import { KilitDeneme } from "./KilitDeneme";
+import { ArkaDeneme } from "./ArkaDeneme";
+import { CagriDeneme } from "./CagriDeneme";
+import { Video, PlanDosyasi } from "./Video";
+import { staticFile, delayRender, continueRender } from "remotion";
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      <Composition
+        id="Video"
+        component={Video}
+        durationInFrames={1000}
+        fps={25}
+        width={1920}
+        height={1080}
+        defaultProps={{ plan: null as unknown as PlanDosyasi, kaydir: 0 }}
+        calculateMetadata={async ({ props }) => {
+          const r = await fetch(staticFile("plan.json"));
+          const plan = (await r.json()) as PlanDosyasi;
+          return {
+            props: { ...props, plan },
+            durationInFrames: Math.max(
+              1,
+              Math.round(plan.video.sure * plan.video.fps),
+            ),
+            fps: plan.video.fps,
+            width: plan.video.en,
+            height: plan.video.boy,
+          };
+        }}
+      />
+      <Composition
+        id="AnlatimDeneme"
+        component={AnlatimDeneme}
+        durationInFrames={475}
+        fps={25}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="KatmanDeneme"
+        component={KatmanDeneme}
+        durationInFrames={3100}
+        fps={100}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="AboneDeneme"
+        component={AboneDeneme}
+        durationInFrames={900}
+        fps={100}
+        width={1920}
+        height={1080}
+      />
+      {/* Yeni teknik cagri; videoda kullanilmaz. */}
+      <Composition
+        id="CagriDeneme"
+        component={CagriDeneme}
+        durationInFrames={100}
+        fps={25}
+        width={1920}
+        height={1080}
+      />
+      {/* Ozne katmanini gostermek icin; videoda kullanilmaz. */}
+      <Composition
+        id="ArkaDeneme"
+        component={ArkaDeneme}
+        durationInFrames={100}
+        fps={25}
+        width={1920}
+        height={1080}
+        defaultProps={{ onKatman: true }}
+      />
+      {/* Kamera kilidini gostermek icin; videoda kullanilmaz. */}
+      <Composition
+        id="KilitDeneme"
+        component={KilitDeneme}
+        durationInFrames={100}
+        fps={25}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="VurguDeneme"
+        component={VurguDeneme}
+        durationInFrames={800}
+        fps={100}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="IsikSerit"
+        component={IsikSerit}
+        durationInFrames={550}
+        fps={100}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          arka: "arkaA.png",
+          on: "onplan.png",
+          baslik: "Neunundsiebzig Komma fünf",
+          kaynak: { x: 45, y: 62 },
+          k1: { x: 30, y: 38 },
+          k2: { x: 72, y: 46 },
+          bitis: { x: 99, y: 6 },
+          yaziBasi: 0.3,
+          yaziBoyu: 86,
+          derinlik: 1.0,
+        }}
+      />
+      <Composition
+        id="IsikYazi"
+        component={IsikYazi}
+        durationInFrames={500}
+        fps={100}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          arka: "arkaA.png",
+          on: "onplan.png",
+          baslik: "WENIGER BÜCKEN",
+          kaynak: { x: 46, y: 58 },
+          hedef: { x: 30, y: 20 },
+          renk: "rgba(190,240,255,0.92)",
+          kaynakRenk: "rgba(255,190,110,0.55)",
+          derinlik: 1.0,
+        }}
+      />
+      <Composition
+        id="Intro"
+        component={Intro}
+        durationInFrames={99}
+        fps={25}
+        width={1920}
+        height={1080}
+        defaultProps={{ slogan: "DATEN STATT WERBUNG" }}
+      />
+      <Composition
+        id="Dizi"
+        component={Dizi}
+        durationInFrames={1700}
+        fps={100}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Derinlik"
+        component={Derinlik}
+        durationInFrames={800}
+        fps={100}
+        width={1920}
+        height={1080}
+        defaultProps={{ baslik: "WENIGER BÜCKEN" }}
+      />
+      <Composition
+        id="Animasyon"
+        component={Animasyon}
+        durationInFrames={150}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ baslik: "Kurgu araclari hazir" }}
+      />
+    </>
+  );
+};

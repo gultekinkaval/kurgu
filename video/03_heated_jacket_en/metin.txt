@@ -1,0 +1,201 @@
+PREMIUM TECH — HEATED JACKETS
+İskelet: SORU · K1: on beş bölge gerçekten on beş kat sıcaklık mı
+Yapı: HOOK → INTRO → 05 → 04 → 03 → 02 → 01 → INTRO → FINAL (imza yok)
+Zaman damgaları SESLENDİRMEDEN ölçüldü (18 Kasım 2026). Toplam 20:25.
+
+[00:00 – 00:22] HOOK
+One of these jackets has fifteen heating zones. Another has three. Same winter, same cold, and the fifteen-zone one is the cheapest in the video. That sounds like the easiest call in the video. Then you work through what its battery is doing, and it stops being easy. That's where I want to start.
+
+[00:22 – 00:26] INTRO (4 sn)
+
+[00:26 – 03:51] PRODUCT 5: LEYKEURA
+Sol Alt (00:26 – 03:51 sabit): 05 | Leykeura Jacket-WT04 — THE ZONE COUNT
+Sağ Kutu (00:41 – 01:01 | 20 sn):
+* 15 heating zones — hood, arms, shoulders, back
+* 2 hood zones for ears
+* 3 independent controls, 3 heat levels
+* 16.000 mAh ≈ 59 Wh
+* 10 h low / 6 h medium / 4 h high
+* Windproof, water-repellent softshell, 5 pockets
+* 3,67 lb
+* 29 reviews / 4,1 stars — listed Sept 2026
+
+Leykeura. Fifteen heating zones, and that count's real — hood, forearms, shoulders, abdomen, back, lower back, with two of them sitting inside the hood for your ears. Three independent switches run the head and arms, the middle, and the back separately, so you can run your hood without running your back. Three levels on each switch. On paper that's more coverage than anything else here, and it's coming from the cheapest jacket here.
+
+Park this where you can find it. Sixteen thousand milliamp hours of battery, fifteen zones, four hours on the top setting. How much power reaches each one of those zones? I'll come back to it, but not in this part.
+
+The rest of the sheet. Windproof, water-repellent softshell with a scratch-resistant outer. Five pockets, which the listing's careful to allocate for you — phone, keys, wallet, power bank, and whatever else. Three pounds and change on the scale.
+
+The runtime table's published in full, which already puts it ahead of two jackets you'll meet later: four hours on high, six on medium, ten on low. The battery doubles as a power bank, and you restart the heat with a long press instead of unplugging the cable and pushing it back in. Small thing, but it's the kind you notice at minus five with gloves on.
+
+If you'd rather have these numbers before you spend than after, subscribe. It's the only thing this channel does.
+
+Here's what bothers me. Sixteen thousand milliamp hours isn't a unit of energy. It's half of one. To turn it into something comparable you need the voltage, and the voltage isn't anywhere on that page. Power banks in this class run at three point seven volts, so sixteen thousand milliamp hours works out to roughly fifty nine watt hours. I'll be straight with you about that figure — I calculated it, Leykeura didn't print it, and if their cells run at a different voltage the number moves.
+
+There's a second thing missing, and that one's time. Twenty nine reviews. The listing went up in September. It's sitting at number four in its own corner of Amazon, men's hiking softshell jackets, and somewhere past thirty five thousand overall — a small shelf, and it's at the top of it. That doesn't make it a bad jacket. It makes it an untested one. Three winters from now we'll know something about it nobody can know today.
+
+So. The zones. Fifty nine watt hours, four hours on high, fifteen zones. That's under one watt landing in each zone. (laughs) Fifteen isn't fifteen times the warmth. It's the same heat, cut into fifteen pieces.
+
+And I could only work that out because one jacket here publishes its energy in watt hours directly. That one isn't next. It's last.
+
+Who's it for? Somebody in a milder winter who wants warmth reaching their ears and forearms rather than concentrated on the chest, and who doesn't mind buying a listing with almost no history behind it.
+
+Four jackets left. The next one carries nearly four times this battery, and never once says what it does with it.
+
+[03:51 – 07:42] PRODUCT 4: WULCEA
+Sol Alt (03:51 – 07:42 sabit): 04 | Wulcea RTAX-018A — THE BIGGEST BATTERY
+Sağ Kutu (04:06 – 04:26 | 20 sn):
+* Graphene heating elements
+* 12 V × 18.400 mAh ≈ 221 Wh — biggest here
+* Runtime: not stated
+* Heat levels: not stated
+* Heating zones: not stated
+* Water-repellent softshell, abdomen pocket
+* 4,77 lb
+* 544 reviews / 4,1 stars — listed July 2024
+
+Wulcea, next to the jacket we just left, carries a battery four times the size. Twelve volts, eighteen thousand four hundred milliamp hours. Multiply those out and you've got about two hundred and twenty watt hours, which makes it the biggest power source on this list, comfortably — bigger than the pack in the jacket that costs more than twice as much.
+
+So why does the page never tell you how long it lasts?
+
+That's not a rhetorical flourish. I went through the bullets twice. The phrase is "keeps you warm for hours on end," and the other phrase is "extended battery life." No table. No hours on high, no hours on low. No heat level count either, and no number of heating zones anywhere on the listing.
+
+The title is worth a glance before we go on. It runs through duck hunting, deer hunting, camouflage, ice skating and cold supplies before it gets to the jacket. That's a search strategy, it isn't a description.
+
+What the page does give you is decent. Soft-shell exterior, water-repellent, and a high pocket set at the abdomen so you can warm your hands and reach your phone without opening the jacket up to the wind. Just under five pounds, the heaviest here. Five hundred and forty four reviews across two years on sale, which counts for something — far thicker than the jacket we just looked at. Number nine in men's active shell jackets, and around eighteen thousand overall.
+
+The listing also tells you the jacket's suitable for all seasons. A heated jacket. For spring. I'd let that go as a tick box somebody filled in without thinking, except it's sitting right next to the thing I want to talk about.
+
+The heating claim. Graphene, described as safer and more efficient than traditional heating, and — their words — beneficial for your well-being.
+
+Graphene conducts heat extremely well. That part's true, and it's why the word keeps turning up in heated clothing. What it can't do is make the heat itself healthier, or stretch the battery. Whatever the element's made of, the energy in the pack is the energy you get back out.
+
+Carbon fiber, graphene, a coil of resistance wire — two hundred and twenty watt hours is two hundred and twenty watt hours. The material changes how fast the warmth arrives and how evenly it spreads across your back. It doesn't change the physics, and it won't move the clock.
+
+So where does the missing runtime leave us? (breath) Nowhere, is the honest answer. A battery size on its own doesn't tell you anything. Energy divided by draw equals time, and nobody outside the factory's measured the draw. With the biggest pack here, this jacket could easily be the longest-running of the five — and I suspect it is. But suspecting's guessing, and I'm not doing that with your money.
+
+Here's what makes it worse. We're two jackets in and neither has handed me a number I can line up against anything else. The first one published a capacity with no voltage. This one's published a capacity with no runtime. One listing here fills in both, and that's where this comparison finally gets something to measure with.
+
+Who's it for? Somebody outside for long stretches who runs the heat low rather than high, and who's treating the battery as the point of the purchase. On a low setting that pack should outlast everything else on this list, comfortably.
+
+Three jackets left. The next one looks like the cheapest thing here. It isn't, and the reason sits in a single line most people scroll straight past.
+
+[07:42 – 11:15] PRODUCT 3: DEWALT
+Sol Alt (07:42 – 11:15 sabit): 03 | DEWALT DCHJ067B — BARE TOOL PRICE
+Sağ Kutu (07:57 – 08:17 | 20 sn):
+* Runs on DEWALT 20V MAX or 12V MAX
+* Battery NOT included
+* 3 core heating zones — L/R chest, mid-back
+* LED controller, 3 settings + preheat
+* 2 USB ports on extension lead
+* Wind-resistant polyester, metal zipper, wind guard
+* 3,3 lb — 1 year limited warranty
+* 1.547 reviews / 4,1 stars — listed 2014
+
+DEWALT D C H J zero sixty seven B. The box arrives, you open it, you pull the jacket out — and that's the delivery. There's no battery in there. Without one it doesn't do the single thing you bought it for.
+
+So the question for this part is a short one. It carries the lowest price in the video. What comes in the box for it?
+
+The jacket itself's solid, and it's been solid for a long time. Wind-resistant polyester shell, reinforced stitching at the cuffs, a metal zipper rather than a plastic one, a wind guard behind the zip line so the cold can't come straight through it, a hood with drawstrings. Three core heating zones — left chest, right chest, mid-back. An LED controller with three settings and a preheat function.
+
+Two zippered pockets. Two USB ports for charging your phone off the same battery, on an extension that lets you move the pack to a front or back pocket. And a battery pocket that expands to take the larger four amp hour packs.
+
+That listing went live in twenty fourteen. Twelve winters. Fifteen hundred and forty seven reviews, more than anything else in this video, though the rating sits at four point one, the joint lowest here. A decade of buyers is worth something on its own — it means the complaints have had time to surface, and the jacket is still being sold.
+
+The Amazon page around it's a mess, and I mention it because it tells you something. The pattern field says paisley, on a plain black work hoodie. There's a team name field that says Mit and a league field that says N C A A. The silhouette is listed as aviator. It's ranked tenth in women's work outerwear and eighty first in men's.
+
+The title calls it a jacket. The description calls it a hoodie. None of that's the product's fault, and none of it changes how warm you'll be. It does tell you nobody's looked at this listing in a decade.
+
+And no runtime figure anywhere. (inhale) This time I'll defend them. DEWALT can't tell you how long it runs, because they can't know which battery you'll clip onto it. Twelve volt, twenty volt, a small pack or a four amp hour brick — the answer's different every time. The two jackets before this withheld a number they had. This one doesn't have the number to withhold.
+
+Now the price. If you already own DEWALT cordless tools, the batteries are already sitting on a shelf in your garage, and this is comfortably the cheapest heated jacket in this video, with the longest track record attached to it. If you don't own them, add a battery and a charger and you land in the same money as the mid-priced jackets — with three heating zones instead of fifteen, and no arm heat at all.
+
+I'd add one more thing, because it's worth knowing before you click. Fewer zones mean more power reaching each of them. Three zones drawing from a four amp hour pack is a completely different experience from fifteen zones drawing from a power bank, and not in the direction the box fronts suggest.
+
+Who's it for? Somebody with DEWALT batteries already in the garage. For that person it's an easy yes. For everyone else it's a price that quietly doubles on the way to the checkout.
+
+And the whole logic flips on the next one. Two jackets left. That one puts the battery and the charger in the box — then asks you for three times this price.
+
+[11:15 – 15:07] PRODUCT 2: MILWAUKEE
+Sol Alt (11:15 – 15:07 sabit): 02 | Milwaukee M12 2395 — THE PLATFORM
+Sağ Kutu (11:30 – 11:50 | 20 sn):
+* Battery + charger included — M12 REDLITHIUM 2.0 = 24 Wh
+* Runtime: 8 h in the bullets / 6 h in the description
+* 5 carbon fiber elements across 2 independent zones
+* ToughShell stretch polyester, FreeFlex gussets
+* Washer and dryer safe
+* 3 outer + 1 inner + 1 battery pocket, USB, fuel gauge
+* 4,37 lb — made in USA — 1 year limited warranty
+* 1.354 reviews / 4,4 stars — best rating here
+
+Milwaukee M twelve, and the platform problem we just walked into is already solved here. Battery in the box. Charger in the box. Nothing to buy afterwards, nothing to clip on, nothing you don't own yet. It's also the most expensive jacket here, and it isn't close.
+
+Which brings me to the number I can't make work. How long does it run — six hours, or eight?
+
+Both are printed. The bullets say up to eight hours of run-time with the M twelve REDLITHIUM two point zero compact battery pack. (clear-throat) The product description, further down the same page, says six hours of continuous heat per battery charge. Same jacket. Same battery. Two hours apart, a few paragraphs apart.
+
+The build around that number's the best here, and I'll give them that. ToughShell stretch polyester, which Milwaukee rates at five times longer life, FreeFlex mobility gussets at the shoulders so you can reach overhead and the jacket doesn't ride up, high loft insulation, and the thing is washer and dryer safe, which for a work jacket matters more than you'd think.
+
+Heated clothing's got wires running through it. Most of it tells you to hand wash and air dry, which lasts about three weeks on a job site before somebody throws it in a machine anyway. Three outer zip pockets, one inner, one low-profile battery pocket. Five carbon fiber heating elements across two zones — chest and back on one circuit, hand pockets on another, adjustable independently of each other. One-touch LED controller with three settings per zone.
+
+Adjustable cuffs and waist, drop tail at the back. A USB port and a fuel gauge on the battery. Built in the United States. Thirteen hundred and fifty four reviews at four point four stars, the best rating in this video, and a one year limited warranty.
+
+Now watch what happens when you check the battery. The M twelve two point zero pack holds two amp hours at twelve volts. That's twenty four watt hours. Eight hours out of twenty four watt hours means the jacket is drawing three watts, across five heating elements.
+
+Three watts. A phone on a slow charger pulls more than that.
+
+So which figure's right? Probably neither, as written. Eight hours is almost certainly the lowest setting with the smallest battery in the range, and six is probably that same test with a stricter definition of continuous. Clip on a larger M twelve pack — and the jacket takes all of them, plus every M eighteen battery with an adapter — and both numbers climb. Milwaukee never says which battery, which setting, or which temperature, and without those three you can't check either figure. One listing left, and it gives you all three.
+
+I should be fair about the ecosystem argument too, because it cuts both ways. Milwaukee's point is that the same battery's running sixty-odd other tools. If you're on that platform, you're not buying a battery for a jacket, you're buying a jacket that runs on batteries you're already charging every day. If you're not on it, you're paying the most money in this video for the smallest pack in it.
+
+Who's it for? Somebody already on Milwaukee's platform who wants a work jacket that survives a job site, and who'd rather pay once than assemble the thing from parts.
+
+One jacket left. It's the only one in this video that prints the number everything else has been dancing around.
+
+[15:07 – 18:55] PRODUCT 1: VENUSTAS
+Sol Alt (15:07 – 18:55 sabit): 01 | Venustas 12V Softshell — THE YARDSTICK
+Sağ Kutu (15:22 – 15:42 | 20 sn):
+* 54 Wh battery — published in watt hours
+* High 144 °F / 3 h · Med 130 °F / 6 h · Low 112 °F / 10 h
+* → 18 W on high, 5,5 W on low
+* 5 carbon fiber zones (header says 6)
+* Waterproof softshell, silver Mylar lining
+* 7 pockets, 2 h fast charge (35 W charger not included)
+* Battery doubles as power bank — 3,34 lb, lightest here
+* 236 reviews / 4,4 stars
+
+Venustas. Can one spec table measure the other four jackets in this video? That's the question I've been building toward, and this is the page that answers it, because Venustas does the one thing none of the others bother with. It publishes the battery in watt hours.
+
+Fifty four watt hours. Not milliamp hours with the voltage left out. Not a capacity with no runtime beside it. Watt hours, printed in the bullets, with the conversion spelled out underneath in case you'd rather check it yourself.
+
+Then it gives you the whole table. High, a hundred and forty four degrees, three hours. Medium, a hundred and thirty degrees, six hours. Low, a hundred and twelve degrees, ten hours. Three settings, three temperatures, three runtimes, all in one line of text.
+
+Divide it out and the jacket hands you its own power draw. Fifty four watt hours over three hours is eighteen watts on high. Over ten hours it's five and a half watts on low. Those are the first two honest figures in the whole video, and once you have them everything else falls into place.
+
+Leykeura's fifteen zones at under a watt each. Milwaukee's three watts across five elements, which now looks less like efficiency and more like a very low setting, measured kindly. Wulcea's two hundred and twenty watt hour pack, which at eighteen watts would run most of a working day and at five and a half would run nearly two.
+
+That's the yardstick. One page, published freely, and it's measuring four jackets that never asked to be measured. It even reaches the one that couldn't answer for itself. DEWALT doesn't ship a battery, but now you can run it backwards — pick the pack you own, find its watt hours, divide by something between five and eighteen watts, and you have your own runtime before you spend anything. Nobody had to hand it to you. You just needed one jacket to publish the draw.
+
+The jacket around that table's good too. Waterproof, windproof, abrasion-resistant softshell with a silver Mylar lining that reflects your own body heat back at you instead of letting it leave through the shell — which is the one design choice here that saves energy instead of spending it.
+
+Seven pockets. Three and a third pounds, the lightest jacket in the video. Five carbon fiber zones. The battery recharges in two hours and doubles as a power bank for your phone, which on a cold day is more useful than it sounds, because cold's what kills phone batteries in the first place.
+
+Now the honest part, because this page isn't clean either. The header says six heating zones. The bullet underneath says five, and then lists them — collar, pockets, back, lower back. The header also promises arm heating, and arms don't appear in that list anywhere. So either the header's counting something the bullet forgot, or the bullet's correcting the header. I can't tell which, and I'm not picking the generous reading just because I like the rest of the page.
+
+The two hour fast charge is a headline feature, and the thirty five watt charger that delivers it isn't in the box. Two hundred and thirty six reviews, which is the thinnest history of the four established jackets here, and it sits around ninety three thousand overall.
+
+So no, it's not a perfect listing. It's the only one carrying a yardstick, which turns out to be a different thing and a more useful one.
+
+Who's it for? Most people watching this. If you don't already own a tool battery platform, this is the one I'd put in front of you first.
+
+[18:55 – 18:59] INTRO (4 sn)
+
+[18:59 – 20:25] FINAL
+Sol Alt (18:59 – 20:25 sabit): 00 | Final Verdict — WATT HOURS, NOT ZONES
+So, the fifteen zones. Zone count's not warmth, it's distribution — the same energy divided more ways, and past a point each one can't do much at all. Watt hours divided by hours gives you watts, and watts are what you feel. Four of these five jackets make you work that out for yourself, or they make it impossible to work out at all.
+
+Where I land. Venustas if you want the jacket whose numbers you can check, which is most people here. Milwaukee if you're already on their batteries and you need something that survives a work site. DEWALT if you own the tools, because then the low price holds up. Wulcea if hours outdoors matter more to you than anything printed on a page. Leykeura if you want heat at your ears and forearms, and a listing with no winters behind it doesn't put you off.
+
+Here's where you know something I don't. Spec sheets get written indoors. If you've had one of these through a winter, did the hours on the box survive contact with a cold morning, or did they halve? That's the one piece of this I can't look up.
+
+Links to all five are down below. One sum settles this, whichever jacket you end up on: watt hours, divided by the hours they promise, equals the watts reaching your back. And a listing that won't hand you both halves of that sum has told you something too.
