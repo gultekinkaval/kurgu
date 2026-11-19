@@ -107,7 +107,7 @@ export const SahneYazi: React.FC<{
 // az buyut" dedi. Yazilar artik 2-3 kelime oldugu icin buyuk punto
 // satiri tasirmiyor; asagidaki tasma korumasi zaten 40'a kadar
 // kuculterek yakaliyor.
-const HEDEF_PUNTO = 72;
+const HEDEF_PUNTO = 80;
   const punto = Math.max(48, Math.min(HEDEF_PUNTO, HEDEF_PUNTO * olcek));
 
   const girisSure = 1.3;

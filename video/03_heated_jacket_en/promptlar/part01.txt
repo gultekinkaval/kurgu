@@ -35,7 +35,7 @@ prompt: Venustas 12V Softshell in use. The shot has two distinct halves, both of
 tur: resim
 kamera: yukari
 yazi: THE ONE THING NONE OF THEM DO
-vurgu: cubuk 10,74 | 1|OF 5|PUBLISHES ENERGY|0.2
+vurgu: cubuk 72,74.0 | 1|OF 5|PUBLISHES ENERGY|0.2
 prompt: The man sits at a kitchen table with his phone propped against the sugar tin, arms folded, reading without reaching for it. Medium shot, flat morning light. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather work boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 5  R
@@ -64,7 +64,7 @@ prompt: Close shot of the man's finger resting still on the face of his phone, n
 tur: resim
 kamera: soldan
 yazi: HIGH, THREE HOURS
-vurgu: karsilastirma 8,60 | HIGH|3|LOW|10|HOURS
+vurgu: karsilastirma 24,60.0 | HIGH|3|LOW|10|HOURS
 prompt: The man stands on the terrace with one hand held flat against his own chest, feeling the panel come up to temperature. Medium close shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather work boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 9  F
@@ -123,7 +123,7 @@ prompt: Venustas 12V Softshell in use. The shot has two distinct halves, both of
 tur: resim
 kamera: yukari
 yazi: FIFTEEN ZONES, UNDER A WATT EACH
-vurgu: cubuk 10,76 | 1|WATT|PER ZONE, LEYKEURA|0.1
+vurgu: cubuk 72,76 | 1|WATT|PER ZONE, LEYKEURA|0.1
 prompt: The man stands at the window holding one finger and thumb a hair apart, measuring something very small in the air. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather work boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 17  R
@@ -181,7 +181,7 @@ prompt: The man stands at the garage bench with a tool battery in one hand and t
 tur: flow
 kamera: yanlamasina
 yazi: FIND ITS WATT HOURS
-vurgu: cubuk 10,74 | 54|WATT HOURS|DIVIDED BY WATTS|0.3
+vurgu: cubuk 24,74.0 | 54|WATT HOURS|DIVIDED BY WATTS|0.3
 # >>> URETIM YOK — f04 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
 prompt: — (f04 ikinci yarisi)
 
@@ -211,7 +211,7 @@ prompt: Venustas 12V Softshell in use. The shot has two distinct halves, both of
 tur: resim
 kamera: yukari
 yazi: ABRASION RESISTANT SOFTSHELL
-vurgu: karsilastirma 8,62 | WEIGHT|3,34|HEAVIEST|4,77|LB
+vurgu: karsilastirma 72,62.0 | WEIGHT|3,34|HEAVIEST|4,77|LB
 prompt: The man stands out in driving rain with the hood up, water beading and running off the shoulders. Medium wide shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather work boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 29  R
@@ -269,7 +269,7 @@ prompt: The man stands with the phone close to his face, reading one line, then 
 tur: flow
 kamera: yanlamasina
 yazi: THE HEADER SAYS SIX
-vurgu: cubuk 10,74 | 6|ZONES|IN THE HEADER|0.6
+vurgu: cubuk 72,74.0 | 6|ZONES|IN THE HEADER|0.6
 # >>> URETIM YOK — f06 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
 prompt: — (f06 ikinci yarisi)
 
@@ -328,7 +328,7 @@ prompt: The man sits at a laptop with the jacket over the chair back, scrolling 
 tur: resim
 kamera: soldan
 yazi: THE THINNEST HISTORY OF THE FOUR
-vurgu: cubuk 10,74 | 236|REVIEWS|AGAINST 1547|0.2
+vurgu: cubuk 24,74.0 | 236|REVIEWS|AGAINST 1547|0.2
 prompt: the camera runs fast down an aisle of a bright outdoor shop, rails of winter jackets sliding past the lens, a shopper cutting across the frame, ending on the sleeve of the heated jacket as its wearer lifts one off the rail. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather work boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 45  F

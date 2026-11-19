@@ -44,7 +44,7 @@ RENK_SAYISI = 5
 # 50 -> 72: SahneYazi.tsx'teki HEDEF_PUNTO ile AYNI olmali. Ayrisirsa
 # Python yaziyi gercekte oldugundan kucuk sanip kose secerken
 # yuze/ozneye bindiriyor.
-PUNTO = [72, 72, 72, 72, 72]
+PUNTO = [80, 80, 80, 80, 80]
 
 MODEL = Path(__file__).resolve().parent / "models" / "yunet.onnx"
 
