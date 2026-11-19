@@ -35,7 +35,7 @@ prompt: Milwaukee M12 2395 in use. The shot has two distinct halves, both of the
 tur: resim
 kamera: yukari
 yazi: NOTHING YOU DO NOT OWN YET
-vurgu: cubuk 10,74 | 24|WATT HOURS|SMALLEST PACK HERE|0.1
+vurgu: cubuk 72,74.0 | 24|WATT HOURS|SMALLEST PACK HERE|0.1
 prompt: The man stands at the bench with the jacket on, holding the small battery between finger and thumb, looking at how little of it there is. Medium close shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather work boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 5  R
@@ -64,7 +64,7 @@ prompt: The man leans on the bench with his phone flat on it, one hand either si
 tur: resim
 kamera: soldan
 yazi: EIGHT IN THE BULLETS
-vurgu: karsilastirma 8,60 | BULLETS|8|DESCRIPTION|6|HOURS
+vurgu: karsilastirma 72,60.0 | BULLETS|8|DESCRIPTION|6|HOURS
 prompt: Extreme close shot of the man's finger sliding slowly down the face of his phone, screen light on his knuckles. Shallow focus. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather work boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 9  F
@@ -123,7 +123,7 @@ prompt: Milwaukee M12 2395 in use. The shot has two distinct halves, both of the
 tur: resim
 kamera: yukari
 yazi: WASHER AND DRYER SAFE
-vurgu: cubuk 10,76 | 3|WATTS|ACROSS FIVE ELEMENTS|0.1
+vurgu: cubuk 24,76 | 3|WATTS|ACROSS FIVE ELEMENTS|0.1
 prompt: The man pushes the jacket into the drum of a washing machine and closes the door on it, matter of fact about it. Medium wide shot, utility room. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather work boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 17  R
@@ -181,7 +181,7 @@ prompt: Close shot of the man's thumb on the controller at his chest, pressing o
 tur: flow
 kamera: yanlamasina
 yazi: ADJUSTABLE CUFFS AND WAIST
-vurgu: cubuk 10,74 | 4,37|LB|ON THE SCALE|0.8
+vurgu: cubuk 24,74.0 | 4,37|LB|ON THE SCALE|0.8
 # >>> URETIM YOK — f04 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
 prompt: — (f04 ikinci yarisi)
 
@@ -211,7 +211,7 @@ prompt: Milwaukee M12 2395 in use. The shot has two distinct halves, both of the
 tur: resim
 kamera: yukari
 yazi: THE BEST RATING IN THIS VIDEO
-vurgu: karsilastirma 8,62 | ENERGY|24|HOURS CLAIMED|8|DIVIDE
+vurgu: karsilastirma 24,62.0 | ENERGY|24|HOURS CLAIMED|8|DIVIDE
 prompt: The man sits on an upturned crate with the jacket on, forearms on his knees, taking a minute. Medium wide shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather work boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 29  R
@@ -269,7 +269,7 @@ prompt: The man holds the smallest pack in one hand and the largest in the other
 tur: flow
 kamera: yanlamasina
 yazi: SIX IS A STRICTER CONTINUOUS
-vurgu: cubuk 10,74 | 6|HOURS|THE SAME TEST, DEFINED HARDER|0.6
+vurgu: cubuk 24,74.0 | 6|HOURS|THE SAME TEST, DEFINED HARDER|0.6
 # >>> URETIM YOK — f06 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
 prompt: — (f06 ikinci yarisi)
 
@@ -328,7 +328,7 @@ prompt: The man stands holding the small battery up against the grey sky, the ja
 tur: resim
 kamera: soldan
 yazi: THE MOST MONEY, THE SMALLEST PACK
-vurgu: cubuk 10,74 | 24|WATT HOURS|MOST EXPENSIVE JACKET|0.1
+vurgu: cubuk 24,74.0 | 24|WATT HOURS|MOST EXPENSIVE JACKET|0.1
 prompt: the camera runs fast down a hardware store checkout lane, trolleys and boxed chargers and hands lifting items onto the belt crossing the lens, ending on the sleeve of the heated jacket as its wearer puts a boxed battery down. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather work boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 45  F

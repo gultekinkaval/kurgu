@@ -1,0 +1,242 @@
+---
+name: kurgu-hatti
+description: Premium Auslese ve Premium Tech kanallarının 20 dakikalık beş ürün karşılaştırma videolarını kurar. Bu projede bir part render edilecekse, görseller yerleştirilecekse, promt yazılacaksa, metin kontrol edilecekse ya da "part04'e başla", "render et", "görseller geldi", "teslim et" gibi bir şey denirse MUTLAKA bu skill'i aç. Kurgu hattının sırası, tarz kuralları, teslim öncesi kontroller ve bu projede daha önce yapılmış hatalar burada yazılı — ezberden çalışma, önce burayı oku.
+---
+
+# Kurgu hattı
+
+Kullanıcı üç YouTube kanalı işletiyor. Her video ~20 dakika, beş ürün
+karşılaştırması. Anlaşma şu: **o malzemeyi verir, Claude dokunulmadan
+teslim eder.** Günde iki video hedefi var.
+
+Bu dosya, aynı hataların tekrarlanmaması için var. Buradaki kuralların
+çoğu kullanıcının bir videoyu izleyip itiraz etmesiyle oluştu;
+yanlarında sebebi yazıyor, çünkü sebebini bilmeden uygulanan kural
+yanlış yerde esnetilir.
+
+---
+
+## 1. Çalışma kuralları — bunlar teknikten önce gelir
+
+**Onaylanan parta bir daha dokunma.** Kullanıcı "tamam, bitti, elleme"
+dediği an o part kapanır. Denemelerini `scratchpad`'e **tek kare**
+olarak çıkar, `teslim\` klasörüne elini sürme. Onaylanan hali
+`git tag -a onayli-<part>` ile işaretle; beğenilmeyen bir denemeden
+sonra tartışmadan oraya dönülür.
+
+**Söylenmeyeni yapma.** "Alttaki sarı yazıyı büyüt" dendiğinde yalnız
+onu büyüt. Gözüne başka bir hata çarparsa yapmadan önce söyle:
+"şunu da gördüm, düzelteyim mi". Bir seferde üç şey değiştirince
+hangisinin işe yaradığı belli olmuyor ve kullanıcı kendi istemediği
+değişiklikleri geri aldırmak zorunda kalıyor.
+
+**Tarif etme, göster.** Kullanıcı kafasındakini kelimeye çeviremiyor,
+sen de yanlış anlıyorsun; bir tur 20 dakika render yiyor. Aynı 15
+saniyeyi birkaç ayrı kurguyla çıkar, numarala, bir sayı söylesin.
+
+**Rakama değil videoya bak.** Bir keresinde "yazıların %95'i söze
+oturdu" raporu verdim, videoda hiçbiri tutmuyordu — çapayı buluyordum
+ama yazının nereye düştüğüne bakmıyordum. Teslimden önce kareyi aç,
+gözünle bak.
+
+**Uzun işi arka plana al.** Efekt ve render 10-20 dakika sürer,
+`run_in_background` ile çalıştır. Kısa kontrol için `render.py --bas
+--bit` ile 3-15 saniyelik örnek çıkar, tam render bekleme.
+
+---
+
+## 2. Hat sırası
+
+```
+montaj.py <klasör> <aşama> [--yalniz partNN]
+```
+
+Sıra **bu**, değiştirme:
+
+| # | aşama | ne yapar |
+|---|---|---|
+| 1 | `zamanla` | seslendirmeden .srt (Whisper) |
+| 2 | `kelime` | kelime kelime zaman damgası — senkronun girdisi |
+| 3 | `plan` | prompt dosyalarından `uretim\plan.json` |
+| 4 | `efekt` | resimlere kamera hareketi (uzun, arka plana al) |
+| 5 | `yazi` | yazının köşesi, fontu, rengi — karenin resmine bakarak |
+| 6 | `senkron` | yazıyı sözün söylendiği saniyeye oturtur |
+| 7 | `render` | `hat\render.py <klasör> --bolum partNN` |
+| 8 | `ses` | seslendirme + müzik karışımı |
+
+**`senkron`, `yazi`'dan SONRA olmalı.** Köşe seçimi yazının düştüğü
+karenin resmine bakılarak yapılıyor; önce taşıyıp sonra yerleştirmek
+yanlış karenin resmine bakmak demek.
+
+Teslim, `ses` aşamasından sonra elle:
+
+```
+ffmpeg -v error -y -i uretim\parca\partNN.mp4 -i uretim\karisim\partNN.m4a ^
+  -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest ^
+  teslim\partNN\partNN_tam.mp4
+```
+
+### Görsel yerleştirme
+
+```
+hat\yerlestir_toplu.py <klasör> partNN --kaynak <indirme klasörü>
+hat\klip_bol.py <klasör> partNN --tur flow      # 8 sn → iki 5 sn plan
+hat\klip_bol.py <klasör> partNN --tur urun      # ürün videosu → 5 sn parçalar
+```
+
+Kullanıcı dosyaları `1.jpg … 31.jpg` ve `1.mp4 … 8.mp4` diye indirir
+ama bazen `v 1.mp4` diye de adlandırır — ikisini de tanı, numaraya
+göre sırala. Eşleştirme **numaraya** göre yapılır, bir numara eksikse
+(bir kez 10.jpg eksik geldi) betik durur ve haklı olarak durur: eksikle
+devam edilirse bütün eşleştirme kayar.
+
+### Vurgu koordinatları
+
+Koordinatları scriptten uydurma, **resme bakarak** hesapla.
+`scratchpad\vurgu_hedefle.py` netlik haritasıyla adamı bulur
+(arka plan sığ alan derinliğiyle bulanık, adam net), göğsü kütlenin
+biraz üstüne alır, göstereni montun üstüne, paneli adamın ters
+tarafına koyar.
+
+---
+
+## 3. Tarz kuralları
+
+Bunların hepsi kullanıcının izleyip itiraz etmesiyle oluştu.
+
+### Geçişler
+
+- **Hepsi yavaş.** Yapışık 0,95 sn, yumuşak 0,80 sn. Daha hızlısı
+  "kırpışma" gibi duruyor, göz yakalamıyor.
+- **Bir yapışık, bir yumuşak**, sırayla.
+- **Yapışıkta iki görüntü aynı vektörde birlikte kayar.** Giden
+  tamamen çıkar, gelen tam arkasından girer. Giden bir yöne gelen
+  başka yöne giderse "karman çorman" görünüyor — bu birebir
+  kullanıcının sözü.
+- **Yön çeşitlenir** (yukarı, aşağı, sola, sağa) ama **bir geçişin
+  içinde değişmez.**
+
+### Ekran yazısı
+
+- **2-3 kelime.** Uzun yazıda `SahneYazi.tsx` puntoyu 72'den 48'e,
+  adamın kafasını kapatıyorsa daha da düşürüyor; "bazı yazılar
+  küçülmüş" şikâyetinin sebebi bu.
+- **Punto 72.** `yazi_yeri.py`'deki `PUNTO` ile `SahneYazi.tsx`'teki
+  `HEDEF_PUNTO` aynı olmalı, ayrışırsa Python yazıyı olduğundan küçük
+  sanıp özneye bindiriyor.
+- **Altı hareket biçimi**, her biri girdiği gibi çıkar: `daktilo`,
+  `perde`, `kelime`, `bulanik`, `sikisma`, `kayan`.
+- **Sarı, beyaz değil.** Zemin kutusu koyu; sarı-siyah duruyor.
+- **Yazı kutudan vurgunun noktasına ince bir çizgi çeker.** Nokta
+  kutunun dibindeyse çizgi harflerin üstünden geçiyor, orada
+  çizilmez.
+
+### Bir planda ya yazı ya grafik
+
+İkisi birden olursa ekran doluyor — kullanıcının sözü: "ortalık cümbüş
+alanına dönmüş". `plan_kur.yazi_vurgu_ayir()` bunu otomatik yapar.
+
+### Ok, kota, zoom kutusu YOK
+
+Bu grafikler bir şeyi göstermek için var. Elektrokamin videosunda
+kadrajda gösterilecek bir şey vardı (kumanda, düğme, cam kenarı).
+Bu projenin resimleri "adam karlı yolda duruyor" — kadrajda parça yok.
+Ok boşluğa bakıyor. Hareket planın kendi kaymasından gelir.
+
+**Geriye yalnız veri taşıyan grafikler kalır:** `cubuk`,
+`karsilastirma`. Onlar bir şeyi göstermiyor, sayıyı kendi içinde
+yazıyor.
+
+### Ürün ışıltısı
+
+Her dördüncü planda, gövde hizasında, 1,5 saniyede açılıp sönen sıcak
+bir ışıltı. Kısa flaş denendi, görünmüyordu. İç içe elips ("ısı
+dalgası") da denendi, tel kafes gibi duruyordu, kaldırıldı.
+
+### Rozet
+
+`video\<klasör>\logo_kose.png` varsa render onu alır. Auslese ile
+Tech'in rozeti ayrı; tek dosya kullanılırsa Tech videosunda Auslese
+rozeti çıkıyor.
+
+---
+
+## 4. Teslim öncesi kontrol
+
+Bunların hepsi bir kez kullanıcının bulduğu hatalar. Teslimden önce
+sen bul.
+
+1. **Donma** — `scratchpad\donma.py <klasör> partNN`. Eşiği aşan
+   klipte gerçekten donma mı var yoksa yavaş hareket mi, `%birebir`
+   oranına bak: 125 karede 1 ise sorun yok.
+2. **Kadraj taşması** — panel tipleri noktadan sağa doğru geniş bir
+   kutu açar; x çok küçükse soldan taşar. `plan_kur.vurgu_bantla()`
+   kırpar ama örnek kareyle doğrula.
+3. **Yazı–grafik çakışması** — aynı planda ikisi varsa yazı grafiğin
+   etiketini örtüyor.
+4. **Sağ kutu satırları** — 58 karakteri aşan madde kadrajdan taşıyor.
+5. **Rozet doğru kanal mı.**
+6. **Senkron** — `scratchpad\senkron_denetle.py <klasör> partNN`
+   yazının girdiği anda söylenen sözü yan yana basar.
+
+---
+
+## 5. Bilinen tuzaklar
+
+**`public\plan.json`'u kopyalamayı unutma.** `remotion still` ile kare
+çekerken `render.py` çalışmadığı için plan dosyası güncellenmez; eski
+planla render edip "düzelmemiş" diye yanlış sonuca varılıyor.
+
+```
+Copy-Item video\<klasör>\uretim\plan.json animasyon\public\plan.json -Force
+```
+
+**Whisper'ın dili.** `montaj.bolum_dili()` klasör adı `_en` ile
+bitiyorsa İngilizce alır. Yanlış dil kelime zamanlarını kaydırıyor.
+
+**Whisper son saniyede uydurur.** Bölümün sonunda "what do you think"
+gibi olmayan cümleler yazabilir; zaman damgası dosya boyunu aşıyorsa
+uydurmadır, ses temizdir.
+
+**Flow promtuna ürün adı yazma.** "Wulcea RTAX-018A in use." diye
+başlayınca Flow marka adını kumaşın üzerine yazıyor. "The heated
+jacket from the reference image, in use." de.
+
+**Flow promtunda referans cümlesi olmalı.** Resim promtlarında vardı,
+Flow'da yoktu; başka adam ve başka ürün çıktı.
+
+**`.env` depoya girmesin.** İçinde ElevenLabs API anahtarı var.
+
+**Seslendirme Claude'un işi değil.** Kullanıcı MiniMax'te (İngilizce)
+ya da ElevenLabs'te (Almanca) kendisi yapar. Para harcayan hiçbir şeyi
+sormadan çalıştırma.
+
+**Birleştirme de Claude'un işi değil.** Bölüm bölüm `_tam.mp4` teslim
+edilir, partları birleştirmeyi kullanıcı yapar.
+
+---
+
+## 6. Metin kuralları
+
+Script yazmadan önce proje kökündeki üç dosya okunur:
+`SCRIPT KURALLARI (YAZMADAN ÖNCE OKU).rtf`,
+`— METİN KONTROL LİSTESİ.docx`, `SARTNAME.md`.
+
+- Önce **4 hook** verilir, kullanıcı seçer, ondan sonra script yazılır.
+- Uzunluk süreyle ölçülür: **19:00 – 19:45**.
+  Almanca 163 kelime/dk → 3.100–3.220 kelime.
+  İngilizce **158,8 kelime/dk** (ölçüldü) → **3.000–3.115 kelime**.
+- Metinde rakam yok, hepsi yazıyla (TTS).
+- Sahte deneyim yasak ("I tested", "at my home").
+- Premium Tech'te imza cümlesi yok; Auslese'de var ve birebir sabit.
+- İntro: Auslese'de yalnız finalden önce, Tech'te hook'tan sonra ve
+  finalden önce. Ayrı bir "logo kartı" diye bir şey yok.
+
+Teslimden önce `scratchpad\metin_denetle.py` ve `metin_say.py`
+çalıştırılır; "göz kararı geçersiz, sayılır" kuralı kontrol
+listesinin kendi maddesi.
+
+**Seslendirme metinden farklı olabilir.** Kullanıcı eski bir kopyadan
+okumuş olabilir; `scratchpad\ses_metin_fark.py` ikisini karşılaştırır.
+Fark varsa **metni sese uydur**, tersi değil — yazı yerleşimi metne
+çapa atıyor.
