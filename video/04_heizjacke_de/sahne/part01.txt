@@ -14,7 +14,7 @@
 13 ;; SECHS GROSSE ZONEN ;; zonen 6,20 | 6|ja|6 GROSSE ZONEN ;; The man stands side-on in a dim room, a broad warm glow across his back, at the neck and on both sleeves. Medium shot
 14 ;; RÜCKENPANEEL ;; cagri 50,40 | - ;; Close shot of the back of the jacket, a wide warm glow spreading under the fabric across the shoulder blades
 15 ;; ZWEITER AKKU ;; cagri 50,40 | - ;; the camera moves slowly across a hallway shelf with two power banks charging side by side and rises to the man in the heated jacket picking one up and zipping it into his pocket
-16 ;; +45 % FLÄCHE? ;; cagri 50,40 | - ;; The man warms his bare hands against the front of the jacket at the abdomen, standing outside in the cold. Close shot
+16 ;; +45 % FLÄCHE? ;; cagri 50,40 | - ;; The man warms his bare hands against the front of the jacket at the abdomen, standing outside in the cold. He has exactly two arms and two hands, no extra hands in the frame. Close shot
 17 ;; EINZELN SCHALTBAR ;; cagri 50,40 | - ;; Close shot of the man pressing a control on the jacket and the glow on one sleeve fading while the back stays warm
 18 ;; BLAU · SCHWARZ · GRAU ;; cagri 50,40 | - ;; -
 19 ;; WASSER- & WINDDICHT ;; cagri 50,40 | - ;; Sleet runs off the shoulders of the jacket as the man walks along a cold harbour wall. Medium shot

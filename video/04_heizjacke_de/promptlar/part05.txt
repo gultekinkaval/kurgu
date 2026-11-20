@@ -65,7 +65,7 @@ tur: resim
 kamera: soldan
 yazi: STRETCH-POLYESTER
 vurgu: cagri 50,40 | -
-prompt: Close shot of the man stretching the sleeve fabric between his hands, the material flexing smoothly, soft side light showing the weave. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+prompt: Medium close shot of the man bending his right arm up at the elbow, flexing it so the stretchy sleeve fabric pulls smoothly over his forearm and shoulder, his left arm relaxed at his side, soft side light showing the weave. He has exactly two arms and two hands, no extra hands in the frame. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 9  F
 tur: flow
@@ -102,7 +102,7 @@ tur: resim
 kamera: iceri
 yazi: ARME OHNE
 vurgu: cagri 50,40 | -
-prompt: Close shot of the man rubbing his cold forearm with his other hand, the sleeve plain and unheated, while the jacket's body glows faintly warm. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+prompt: Close shot of the man rubbing his cold forearm with his other hand, the sleeve plain and unheated, while the jacket's body glows faintly warm. He has exactly two arms and two hands, no extra hands in the frame. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 14  R
 tur: resim

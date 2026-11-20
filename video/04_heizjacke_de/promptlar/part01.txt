@@ -124,7 +124,7 @@ tur: resim
 kamera: yukari
 yazi: +45 % FLÄCHE?
 vurgu: cagri 50,40 | -
-prompt: The man warms his bare hands against the front of the jacket at the abdomen, standing outside in the cold. Close shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+prompt: The man warms his bare hands against the front of the jacket at the abdomen, standing outside in the cold. He has exactly two arms and two hands, no extra hands in the frame. Close shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 17  R
 tur: resim
