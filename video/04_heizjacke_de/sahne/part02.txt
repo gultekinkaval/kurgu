@@ -10,14 +10,14 @@
 9 ;; SECHS TASCHEN ;; cagri 50,40 | - ;; the camera glides slowly toward the man standing in a mountain hut doorway as he opens the jacket and shows the inside pockets, the frame crisp
 10 ;; ALLES HAT PLATZ ;; cagri 50,40 | - ;; The man slides a wallet, phone and keys into different pockets of the jacket on a wooden hut table. Close shot
 11 ;; HANDSCHUHE DRIN ;; cagri 50,40 | - ;; The man pushes a pair of gloves into a large side pocket of the jacket, walking along a snowy path. Medium shot
-12 ;; ACHT ZONEN ;; cagri 50,40 | - ;; the camera circles slowly around the man standing still in a dim hut, the jacket glowing faintly warm at the abdomen, arms, waist, back and neck
+12 ;; ACHT ZONEN ;; zonen 6,20 | 8|ja|8 ZONEN ;; the camera circles slowly around the man standing still in a dim hut, the jacket glowing faintly warm at the abdomen, arms, waist, back and neck
 13 ;; VORNE · HINTEN ;; cagri 50,40 | - ;; Close shot of the man pressing one of the two control buttons on the jacket's chest, a small light glowing
 14 ;; ROT · WEISS · BLAU ;; cagri 50,40 | - ;; The man presses the button again, the small light switching colour, his face lit by the window. Close shot
 15 ;; KEINE GRADZAHL ;; cagri 50,40 | - ;; the camera moves slowly along the hut window where frost patterns cover the glass and settles on the man in the winter jacket looking out at the snow
-16 ;; 9 · 6 · 4 STD. ;; karsilastirma 24,62 | NIEDRIG|9|HOCH|4|STD. ;; The man sits on a bench outside the hut with a thermos, relaxed, the jacket zipped. Medium shot
+16 ;; 9 · 6 · 4 STD. ;; laufzeit 6,20 | 9|6|4|SAUBER AUFGESCHLÜSSELT ;; The man sits on a bench outside the hut with a thermos, relaxed, the jacket zipped. Medium shot
 17 ;; ÜBERHITZUNGSSCHUTZ ;; cagri 50,40 | - ;; Close shot of the power bank in the jacket's dedicated battery pocket, the cable leading into the lining
 18 ;; HANDY LADEN ;; cagri 50,40 | - ;; the camera glides slowly over a hut table to the man's phone charging from a short cable out of his jacket pocket, then rises to the man resting by the stove
-19 ;; DIE ZAHL ;; cubuk 24,74 | 18400|MAH|BEI 12 V?|0.92 ;; The man holds the jacket's power bank up close to his eyes, examining it in the window light. Close shot
+19 ;; DIE ZAHL ;; mah 6,20 | 18400|12|||12 V ODER ZELLEN? ;; The man holds the jacket's power bank up close to his eyes, examining it in the window light. Close shot
 20 ;; 12 VOLT? ;; cagri 50,40 | - ;; The man turns the power bank over in his hand, puzzled, a mountain view out of focus behind him. Medium close shot
 21 ;; FLUGZEUG? ;; cagri 50,40 | - ;; the camera moves slowly through a quiet airport departure hall at dawn and settles behind the man in the winter jacket standing at a security line with a small backpack
 22 ;; AM STECKER ;; cagri 50,40 | - ;; Close shot of the jacket's plug connected to the power bank, the man's fingers holding it

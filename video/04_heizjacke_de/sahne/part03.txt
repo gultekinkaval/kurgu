@@ -6,20 +6,20 @@
 5 ;; FLEECE MIT KAPUZE ;; cagri 50,40 | - ;; The man pulls the fixed hood of the fleece jacket up over his head in the cold garage, the soft fleece texture catching the bulb light. Medium shot
 6 ;; WARM, AUCH AUS ;; cagri 50,40 | - ;; -
 7 ;; ÜBER DEN PULLI ;; cagri 50,40 | - ;; The man zips the fleece jacket over a grey sweater in front of a workshop mirror. Medium shot
-8 ;; 15 ZONEN ;; cagri 50,40 | - ;; The man stands with his arms out in the dim garage, the fleece glowing faintly warm across shoulders, chest and both arms. Medium shot
+8 ;; 15 ZONEN ;; zonen 6,20 | 15|ja|15 ZONEN INKL. ARME ;; The man stands with his arms out in the dim garage, the fleece glowing faintly warm across shoulders, chest and both arms. Medium shot
 9 ;; VIER IN EINS ;; cagri 50,40 | - ;; -
 10 ;; GRÜN · BLAU · ROT ;; cagri 50,40 | - ;; Close shot of the man pressing the control button on the chest of the fleece jacket, its small light glowing red
-11 ;; 65 °C — HÖCHSTWERT ;; karsilastirma 24,62 | OCQOCQ MAX.|65|CHANGEOWN MAX.|55|°C ;; The man leans over the workbench in the garage, relaxed, the jacket's button lit red at his chest. Medium shot
+11 ;; 65 °C — HÖCHSTWERT ;; thermo 6,20 | 45|55|65|HÖCHSTWERT ;; The man leans over the workbench in the garage, relaxed, the jacket's button lit red at his chest. Medium shot
 12 ;; INKL. ARME ;; cagri 50,40 | - ;; the camera glides slowly along a cold workbench lined with tools and settles behind the man in the hooded fleece heated jacket as he works on a bicycle wheel, a faint warm glow along his sleeves
 13 ;; LED AUS ;; cagri 50,40 | - ;; Close shot of the man's thumb holding the control button, the light on the jacket switching off while he stays warm in the dark garage
 14 ;; KEIN WEIHNACHTSBAUM ;; cagri 50,40 | - ;; The man walks a dog along a dark suburban street at night in the hooded fleece jacket, no light showing on his chest. Medium wide shot
 15 ;; TEMPERATURSENSOR ;; cagri 50,40 | - ;; -
-16 ;; 16.000 MAH ;; cubuk 24,74 | 16000|MAH|BEI 7,4 V|0.8 ;; The man holds the jacket's power bank up in the garage light, turning it in his fingers. Close shot
+16 ;; 16.000 MAH ;; mah 6,20 | 16000|7,4|||MIT VOLTANGABE ;; The man holds the jacket's power bank up in the garage light, turning it in his fingers. Close shot
 17 ;; 7,4 VOLT ;; cagri 50,40 | - ;; The man sets the power bank on the workbench next to a socket wrench, glancing at it. Medium close shot
 18 ;; HANDY LADEN ;; cagri 50,40 | - ;; -
 19 ;; KEINE ANZEIGE ;; cagri 50,40 | - ;; Close shot of the man's hand turning the plain power bank over, no screen on its casing
 20 ;; NUR OHNE HEIZUNG ;; cagri 50,40 | - ;; The man's phone lies on the workbench connected to the power bank, music playing, while the man works at a vice. Medium shot
-21 ;; VIER STUNDEN HOCH ;; karsilastirma 24,62 | OCQOCQ|4|PENDLERJACKE|3|STD. AUF HOCH ;; the camera moves slowly across a cold storage hall with tall shelving and settles behind the man in the hooded fleece jacket checking boxes with a clipboard
+21 ;; VIER STUNDEN HOCH ;; laufzeit 6,20 | 10|6|4|LAUFZEIT ;; the camera moves slowly across a cold storage hall with tall shelving and settles behind the man in the hooded fleece jacket checking boxes with a clipboard
 22 ;; MIT ÄRMELN ;; cagri 50,40 | - ;; The man holds up the fleece jacket by the shoulders, the long sleeves hanging down clearly, garage light behind. Medium shot
 23 ;; 1,33 KG ;; cagri 50,40 | - ;; The man lays the fleece jacket over the seat of the bicycle and pats it once. Medium close shot
 24 ;; KEIN WIDERSPRUCH ;; cagri 50,40 | - ;; -

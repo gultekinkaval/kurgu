@@ -14,6 +14,7 @@ import { AltBant, FontTanimi, PartBasligi, TeknikEtiket } from "./Katmanlar";
 import { SahneYazi, YaziHareket } from "./SahneYazi";
 import { AboneOl } from "./AboneOl";
 import { dilAyarla, sayiOku } from "./dil";
+import { heizAnimasyon } from "./Heiz";
 import {
   AkisOku, Elektrik, Isaret, IsiAkisi, IsikSisi, Kor,
   OlcuCizgi, SesDalgasi, VurguHalka,
@@ -43,7 +44,9 @@ const ARKA_TUR = ["isi", "kor"];
  * birkac kart adamin ve koltugun arkasinda kayboldu.
  * Bunlar oznenin USTUNDE cizilir; geri kalan her sey altinda kalir. */
 const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
-                 "uyari", "damga", "sayac", "gosterge"];
+                 "uyari", "damga", "sayac", "gosterge",
+                 // 04_heizjacke_de: videoya ozel animasyonlar (Heiz.tsx)
+                 "akku", "laufzeit", "thermo", "zonen", "mah"];
 
 /** Her vurgu tipinin varsayilan rengi. Planda "renk" verilirse o kullanilir. */
 const VARSAYILAN_RENK: Record<string, string> = {
@@ -707,6 +710,10 @@ export const PlanSahne: React.FC<{
 
         // Cagri'nin yalniz PANELI; halka ve cizgi yukarida, oznenin
         // altinda cizildi. Kart bitkinin/adamin arkasinda kalmasin.
+        {
+          const hz = heizAnimasyon(v.tip, `u${i}`, yer, parca, bas, s);
+          if (hz) return hz;
+        }
         if (v.tip === "cagri") {
           if (n.length < 2) return null;
           return <TeknikCagri key={`u${i}`} katman="ust"

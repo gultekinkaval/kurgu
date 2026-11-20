@@ -1,6 +1,6 @@
 # Ekran yazıları — Almanca / Türkçe
 
-Grafikli (sayan çubuk / karşılaştırma) planlar **[G]** ile işaretli; o planda yazı yerine grafik çıkar.
+Grafikli planlar **[G]** ile işaretli; o planda yazı yerine grafik çıkar. Güncel animasyon listesi (yeni Heiz animasyonları dahil): ANIMASYON_PLANI.md — bu listede o slotlar için yazan metin ekrana çıkmaz.
 
 ## HOOK
 1 MINUS FÜNF GRAD — eksi beş derece · 2 NOCH SAFT? — hâlâ şarj var mı? · 3 WER HÄLT LÄNGER? — hangisi daha uzun dayanır?

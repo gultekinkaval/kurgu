@@ -42,7 +42,7 @@ prompt: The man looks along the row of five hanging jackets, his arms folded, th
 tur: resim
 kamera: sagdan
 yazi: NUMMER EINS
-vurgu: cagri 50,40 | -
+vurgu: akku 6,20 | 4|RESTANZEIGE|NUMMER EINS
 prompt: The man lifts the winning jacket off the rail and holds up its power bank, the small display glowing. Medium close shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 6  F
@@ -79,14 +79,14 @@ prompt: The heated jacket from the reference image, in use. The shot has two dis
 tur: resim
 kamera: yukari
 yazi: MAH-FALLE
-vurgu: cagri 50,40 | -
+vurgu: mah 6,20 | 10000|3,7|10000|5|MAH-FALLE
 prompt: Five power banks of different sizes lie in a row on a table, the man's finger hovering over them. Top-down shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 11  R
 tur: resim
 kamera: sagdan
 yazi: DIE VERLÄSSLICHE ZAHL
-vurgu: cagri 50,40 | -
+vurgu: laufzeit 6,20 | 10|8|5|BRIMEKEY
 prompt: Close shot of the man's hand holding the power bank with its small glowing display, no digits, four bars lit. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 12  F

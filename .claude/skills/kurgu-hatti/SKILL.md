@@ -137,6 +137,13 @@ yavaşlayan eğri itmeyi "fırlatma" gibi gösteriyordu.
 
 ### Her videoya özel animasyon (KURAL, 2026-11-21)
 
+**PROMPT AŞAMASININ BİTİŞ ŞARTI.** Promptlar teslim edilmeden önce
+`video/<klasör>/promptlar/ANIMASYON_PLANI.md` yazılmış olmalı: bu
+videoya özel 4-5 animasyon, hangi partta hangi sözde girdiği, bileşen
+adı. Plan yoksa promptlar EKSİK, "hazır" denmez. 04_heizjacke_de'de
+kural okunduğu halde atlandı; kullanıcı sorunca ortaya çıktı ("ben
+sormasam yapmayacaktın").
+
 Kullanıcının kuralı: **"her videoya uygun animasyon üretilecek."**
 Hazır, genel grafiklerle (ok, kota, zoom kutusu) yetinilmez; her
 videonun kendi konusunu ÇİZEN animasyonlar o video için tasarlanır.

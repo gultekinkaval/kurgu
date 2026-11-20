@@ -4,23 +4,23 @@
 2 ;; MEHR ALS ALLE ;; karsilastirma 24,62 | MINCOO|978|ANDERE VIER|455|BEWERTUNGEN ;; Close shot of the man checking his phone at the bus stop, the jacket collar up, warm shelter light on one side of his face and cold blue dawn on the other
 3 ;; KEINE ANGABE ;; cagri 50,40 | - ;; the camera glides slowly along a frosted bus shelter at dawn, past the timetable frame and a bench, and settles behind the man in the light heated jacket as he waits at the kerb with steam rising from his breath
 4 ;; VOLLE STUFE? ;; cagri 50,40 | - ;; The man glances at the battery pocket at his waist, one hand resting on it, the bus stop sign behind him out of focus. Medium shot
-5 ;; NUR EINE ZEIGT'S ;; cagri 50,40 | - ;; Five heated jackets laid side by side on a long wooden table in a cold workshop, each with its battery pack placed beside it, soft overhead light. Wide top-down shot
+5 ;; NUR EINE ZEIGT'S ;; akku 6,20 | 4|RESTANZEIGE|NUR EINE VON FÜNF ;; Five heated jackets laid side by side on a long wooden table in a cold workshop, each with its battery pack placed beside it, soft overhead light. Wide top-down shot
 6 ;; SCHÄTZEN, HOFFEN ;; cagri 50,40 | - ;; the camera moves slowly down the long table past the five jackets and their battery packs, the frame sharp, and rises to the man in the light jacket standing at the far end with his arms folded
 7 ;; DIE LEICHTESTE ;; cubuk 24,74 | 950|G|DIE LEICHTESTE|0.3 ;; The man lifts the light jacket off a hanger with two fingers, holding it up easily at arm's length, bright clean studio light. Medium shot
 8 ;; STRETCH-POLYESTER ;; cagri 50,40 | - ;; Close shot of the man stretching the sleeve fabric between his hands, the material flexing smoothly, soft side light showing the weave
 9 ;; WASSER- & WINDDICHT ;; cagri 50,40 | - ;; the camera tracks slowly beside the man walking along a wet riverside path in light drizzle, water beading and running off the shoulders of the light heated jacket, the city soft behind him
 10 ;; S BIS XXL ;; cagri 50,40 | - ;; Three versions of the light jacket hang on a rail — blue, black and all black — and the man touches the sleeve of the all-black one. Medium shot
-11 ;; FÜNF ZONEN ;; cubuk 24,74 | 5|ZONEN|TAILLE · NACKEN · RÜCKEN|0.33 ;; The man stands side-on in a dim room, the jacket glowing faintly warm at the neck, the middle of the back and both sides of the waist. Medium shot
+11 ;; FÜNF ZONEN ;; zonen 6,20 | 5|nein|5 ZONEN ;; The man stands side-on in a dim room, the jacket glowing faintly warm at the neck, the middle of the back and both sides of the waist. Medium shot
 12 ;; NACKEN & RÜCKEN ;; cagri 50,40 | - ;; the camera circles slowly behind the man standing still in a cold stairwell, a faint warm glow visible through the fabric at the back of the neck and across the middle of his back
 13 ;; ARME OHNE ;; cagri 50,40 | - ;; Close shot of the man rubbing his cold forearm with his other hand, the sleeve plain and unheated, while the jacket's body glows faintly warm
-14 ;; 40 · 50 · 60 °C ;; cagri 50,40 | - ;; Close shot of the man's thumb pressing the round control button on the chest of the jacket, the button lit softly red
+14 ;; 40 · 50 · 60 °C ;; thermo 6,20 | 40|50|60|DREI STUFEN ;; Close shot of the man's thumb pressing the round control button on the chest of the jacket, the button lit softly red
 15 ;; ROT · BLAU · WEISS ;; cagri 50,40 | - ;; the camera pushes in slowly toward the man's chest as he presses the control button, its small light changing from red to blue to white, the background a calm out-of-focus hallway
 16 ;; FÜNF SEKUNDEN ;; cagri 50,40 | - ;; The man zips the jacket up at a cold doorway and relaxes his shoulders as the warmth arrives, a small smile. Medium shot
-17 ;; POWERBANK ;; cubuk 24,74 | 10000|MAH|POWERBANK|0.5 ;; The man holds the slim power bank in his open palm next to the jacket's inner pocket, the cable leading into the lining. Close shot
+17 ;; POWERBANK ;; cagri 50,40 | - ;; The man holds the slim power bank in his open palm next to the jacket's inner pocket, the cable leading into the lining. Close shot
 18 ;; USB-C & MICRO-USB ;; cagri 50,40 | - ;; the camera glides slowly across a desk where the man plugs the power bank into a charging cable, then follows the cable up to the man in the light jacket sitting back in his chair
 19 ;; HANDY DRAN ;; cagri 50,40 | - ;; The man sits on a bench with his phone connected by a short cable to the power bank in his jacket pocket. Medium close shot
 20 ;; ABONNIEREN ;; cagri 50,40 | - ;; The man stands in a warm café doorway in the light jacket, giving a small nod toward the camera, snow outside the glass behind him. Medium shot
-21 ;; BIS ZU 8 STD. ;; cubuk 24,74 | 8|STD.|NUR „BIS ZU“|0.8 ;; the camera moves slowly along a station platform at dusk, lights coming on, and finds the man in the light heated jacket waiting calmly with his hands in his pockets
+21 ;; BIS ZU 8 STD. ;; laufzeit 6,20 | 8|?|?|NUR „BIS ZU“ ;; the camera moves slowly along a station platform at dusk, lights coming on, and finds the man in the light heated jacket waiting calmly with his hands in his pockets
 22 ;; KEINE STUFEN ;; cagri 50,40 | - ;; The man looks at a printed product sheet in his hands, frowning slightly, a cold office window behind him. Medium close shot
 23 ;; SELBST RAUSFINDEN ;; cagri 50,40 | - ;; The man checks his wristwatch at a cold tram stop, the jacket zipped to the chin. Close shot
 24 ;; STROMAUSFALL? ;; cagri 50,40 | - ;; the camera drifts slowly through a dim apartment during a power cut, candles on a table, and settles behind the man in the light heated jacket standing at the dark window

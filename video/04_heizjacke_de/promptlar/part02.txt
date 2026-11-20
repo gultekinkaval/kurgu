@@ -93,7 +93,7 @@ prompt: The man pushes a pair of gloves into a large side pocket of the jacket, 
 tur: flow
 kamera: yanlamasina
 yazi: ACHT ZONEN
-vurgu: cagri 50,40 | -
+vurgu: zonen 6,20 | 8|ja|8 ZONEN
 # >>> URETIM YOK — f02 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
 prompt: — (f02 ikinci yarisi)
 
@@ -123,7 +123,7 @@ prompt: The heated jacket from the reference image, in use. The shot has two dis
 tur: resim
 kamera: yukari
 yazi: 9 · 6 · 4 STD.
-vurgu: karsilastirma 24,62 | NIEDRIG|9|HOCH|4|STD.
+vurgu: laufzeit 6,20 | 9|6|4|SAUBER AUFGESCHLÜSSELT
 prompt: The man sits on a bench outside the hut with a thermos, relaxed, the jacket zipped. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 17  R
@@ -145,7 +145,7 @@ prompt: — (f03 ikinci yarisi)
 tur: resim
 kamera: iceri
 yazi: DIE ZAHL
-vurgu: cubuk 24,74 | 18400|MAH|BEI 12 V?|0.92
+vurgu: mah 6,20 | 18400|12|||12 V ODER ZELLEN?
 prompt: The man holds the jacket's power bank up close to his eyes, examining it in the window light. Close shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 20  R

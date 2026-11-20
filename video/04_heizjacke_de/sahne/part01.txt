@@ -2,16 +2,16 @@
 1 ;; FÜNF STUNDEN ;; karsilastirma 24,62 | BRIMEKEY|5|HECUSMA|4|STD. AUF HOCH ;; A city bus stop at night in falling snow, the shelter glowing. The man stands in the heated jacket, zipped to the chin, calm, looking down the road. Medium wide shot
 2 ;; AM LÄNGSTEN ;; cagri 50,40 | - ;; Close shot of the man's face in profile at the snowy bus stop, breath drifting, the shelter light warm on his glasses
 3 ;; DAS DETAIL ;; cagri 50,40 | - ;; -
-4 ;; AKKU MIT DISPLAY ;; cagri 50,40 | - ;; Close shot of the man holding the jacket's power bank in his gloved palm, a small lit display on its face glowing softly with four bars and no digits
+4 ;; AKKU MIT DISPLAY ;; akku 6,20 | 4|RESTANZEIGE|NUR BRIMEKEY ;; Close shot of the man holding the jacket's power bank in his gloved palm, a small lit display on its face glowing softly with four bars and no digits
 5 ;; EIN BLICK ;; cagri 50,40 | - ;; The man glances down at the glowing battery display at the bus stop, then back up the road, relaxed. Medium close shot
-6 ;; 10 · 8 · 5 STD. ;; cagri 50,40 | - ;; -
-7 ;; 20.000 MAH ;; cubuk 24,74 | 20000|MAH|GRÖSSTE ZAHL|1.0 ;; The man sets the power bank on a wooden table beside a coffee mug, its small display lit. Close shot
+6 ;; 10 · 8 · 5 STD. ;; laufzeit 6,20 | 10|8|5|AM LÄNGSTEN ;; -
+7 ;; 20.000 MAH ;; cagri 50,40 | - ;; The man sets the power bank on a wooden table beside a coffee mug, its small display lit. Close shot
 8 ;; KEINE VOLTANGABE ;; cagri 50,40 | - ;; The man turns the power bank over in his fingers, looking at its plain back side. Close shot
 9 ;; REICHT'S NOCH? ;; cagri 50,40 | - ;; the camera glides slowly along a snowy bus shelter at night past the timetable frame and settles behind the man in the heated jacket as he checks the softly glowing battery in his hand
-10 ;; MITTEL: +2 STD. ;; karsilastirma 24,62 | BRIMEKEY|8|ANDERE|6|STD. AUF MITTEL ;; The man presses the control button on the jacket's chest at a frosty tram stop, the small light glowing. Medium close shot
+10 ;; MITTEL: +2 STD. ;; cagri 50,40 | - ;; The man presses the control button on the jacket's chest at a frosty tram stop, the small light glowing. Medium close shot
 11 ;; AKKU WECHSELN ;; cagri 50,40 | - ;; The man slides a second power bank into the jacket's inner pocket, standing in a warm hallway. Medium close shot
 12 ;; HÄNDE AM BAUCH ;; cagri 50,40 | - ;; -
-13 ;; SECHS GROSSE ZONEN ;; cubuk 24,74 | 6|ZONEN|GROSSFLÄCHIG|0.4 ;; The man stands side-on in a dim room, a broad warm glow across his back, at the neck and on both sleeves. Medium shot
+13 ;; SECHS GROSSE ZONEN ;; zonen 6,20 | 6|ja|6 GROSSE ZONEN ;; The man stands side-on in a dim room, a broad warm glow across his back, at the neck and on both sleeves. Medium shot
 14 ;; RÜCKENPANEEL ;; cagri 50,40 | - ;; Close shot of the back of the jacket, a wide warm glow spreading under the fabric across the shoulder blades
 15 ;; ZWEITER AKKU ;; cagri 50,40 | - ;; the camera moves slowly across a hallway shelf with two power banks charging side by side and rises to the man in the heated jacket picking one up and zipping it into his pocket
 16 ;; +45 % FLÄCHE? ;; cagri 50,40 | - ;; The man warms his bare hands against the front of the jacket at the abdomen, standing outside in the cold. Close shot
@@ -19,7 +19,7 @@
 18 ;; BLAU · SCHWARZ · GRAU ;; cagri 50,40 | - ;; -
 19 ;; WASSER- & WINDDICHT ;; cagri 50,40 | - ;; Sleet runs off the shoulders of the jacket as the man walks along a cold harbour wall. Medium shot
 20 ;; FLEECEFUTTER ;; cagri 50,40 | - ;; The man opens the jacket front to show the soft fleece lining inside, warm indoor light. Medium close shot
-21 ;; BIS 65 °C ;; cagri 50,40 | - ;; the camera circles slowly around the man standing still on a frozen lakeshore at dusk, the heated jacket glowing faintly warm on the back and sleeves
+21 ;; BIS 65 °C ;; thermo 6,20 | 45|55|65|BIS 65 °C ;; the camera circles slowly around the man standing still on a frozen lakeshore at dusk, the heated jacket glowing faintly warm on the back and sleeves
 22 ;; 2,09 KG ;; karsilastirma 24,62 | BRIMEKEY|2,09|MINCOO|0,95|KG ;; The man holds the jacket up by the collar with a straight arm, the weight showing in his shoulder. Medium shot
 23 ;; AKKU RAUS ;; cagri 50,40 | - ;; Close shot of the man pulling the power bank with its lit display out of the jacket pocket in front of a washing machine
 24 ;; 4,4 STERNE ;; cagri 50,40 | - ;; -

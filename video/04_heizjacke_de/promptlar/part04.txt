@@ -57,7 +57,7 @@ prompt: — (f01 ikinci yarisi)
 tur: resim
 kamera: iceri
 yazi: FÜNFZEHN ZONEN
-vurgu: cubuk 24,74 | 15|ZONEN|INKL. ARME|1.0
+vurgu: zonen 6,20 | 15|ja|15 ZONEN INKL. ARME
 prompt: The man stands with his arms slightly out in a dim garage, the jacket glowing faintly warm across the chest, shoulders, back and along both arms. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 8  R
@@ -86,7 +86,7 @@ prompt: The man rides a bicycle along a cold city bike lane at dawn, leaning int
 tur: resim
 kamera: sagdan
 yazi: 35 · 45 · 55 °C
-vurgu: karsilastirma 24,62 | MINCOO MAX.|60|CHANGEOWN MAX.|55|°C
+vurgu: thermo 6,20 | 35|45|55|DIE SANFTESTE
 prompt: Close shot of the man pressing the control button on the jacket's chest, the small light glowing softly. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 12  F
@@ -145,7 +145,7 @@ prompt: — (f03 ikinci yarisi)
 tur: resim
 kamera: iceri
 yazi: 3,7 V STATT 5 V
-vurgu: karsilastirma 24,62 | CHANGEOWN|3,7|MINCOO|5|VOLT
+vurgu: mah 6,20 | 10000|3,7|10000|5|GLEICHE MAH?
 prompt: Close shot of the man holding one power bank in each hand, comparing them, his eyes moving between the two. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 20  R
@@ -225,7 +225,7 @@ prompt: The man nods slightly and puts the tablet down, the café window cold an
 tur: flow
 kamera: yanlamasina
 yazi: 10 · 6 · 3 STD.
-vurgu: karsilastirma 24,62 | NIEDRIG|10|HOCH|3|STD.
+vurgu: laufzeit 6,20 | 10|6|3|GANZ OFFEN
 # >>> URETIM YOK — f05 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
 prompt: — (f05 ikinci yarisi)
 

@@ -64,7 +64,7 @@ prompt: The man zips the fleece jacket over a grey sweater in front of a worksho
 tur: resim
 kamera: soldan
 yazi: 15 ZONEN
-vurgu: cagri 50,40 | -
+vurgu: zonen 6,20 | 15|ja|15 ZONEN INKL. ARME
 prompt: The man stands with his arms out in the dim garage, the fleece glowing faintly warm across shoulders, chest and both arms. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 9  R
@@ -86,7 +86,7 @@ prompt: Close shot of the man pressing the control button on the chest of the fl
 tur: resim
 kamera: sagdan
 yazi: 65 °C — HÖCHSTWERT
-vurgu: karsilastirma 24,62 | OCQOCQ MAX.|65|CHANGEOWN MAX.|55|°C
+vurgu: thermo 6,20 | 45|55|65|HÖCHSTWERT
 prompt: The man leans over the workbench in the garage, relaxed, the jacket's button lit red at his chest. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 12  F
@@ -123,7 +123,7 @@ prompt: — (urun videosu)
 tur: resim
 kamera: yukari
 yazi: 16.000 MAH
-vurgu: cubuk 24,74 | 16000|MAH|BEI 7,4 V|0.8
+vurgu: mah 6,20 | 16000|7,4|||MIT VOLTANGABE
 prompt: The man holds the jacket's power bank up in the garage light, turning it in his fingers. Close shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 17  R
@@ -159,7 +159,7 @@ prompt: The man's phone lies on the workbench connected to the power bank, music
 tur: flow
 kamera: disari
 yazi: VIER STUNDEN HOCH
-vurgu: karsilastirma 24,62 | OCQOCQ|4|PENDLERJACKE|3|STD. AUF HOCH
+vurgu: laufzeit 6,20 | 10|6|4|LAUFZEIT
 # >>> URETIM YOK — f01 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
 prompt: — (f01 ikinci yarisi)
 

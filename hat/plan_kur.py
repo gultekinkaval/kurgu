@@ -191,6 +191,10 @@ VURGU_BANT = {
     "liste": (22, 86, 16, 74), "sure": (22, 86, 18, 80),
     "puan": (22, 86, 16, 80), "damga": (16, 84, 16, 80),
     "uyari": (20, 84, 16, 80),
+    # 04: videoya ozel animasyonlar (Heiz.tsx). Paneller 330-500 px
+    # genis; sol ust kosesi bu bantta kalinca sag kenardan tasmaz.
+    "akku": (4, 62, 8, 62), "laufzeit": (4, 58, 8, 62),
+    "thermo": (4, 70, 6, 58), "zonen": (4, 62, 6, 58), "mah": (4, 58, 8, 64),
 }
 VURGU_BANT_VARSAYILAN = (12, 88, 14, 84)
 
