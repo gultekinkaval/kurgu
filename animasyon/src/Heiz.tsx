@@ -65,7 +65,7 @@ const Zemin: React.FC<{ en: number; boy: number; op: number; children: React.Rea
   <div style={{
     position: "absolute", left, top, width: en, height: boy,
     transform: `scale(${OLCEK})`, transformOrigin: "top left",
-    background: "linear-gradient(135deg, rgba(8,10,14,0.62), rgba(8,10,14,0.38))",
+    background: "linear-gradient(135deg, rgba(8,10,14,0.84), rgba(8,10,14,0.66))",
     borderLeft: `3px solid ${AMBER}`, opacity: op, padding: "18px 22px",
     boxSizing: "border-box",
   }}>{children}</div>
@@ -135,7 +135,7 @@ export const LaufzeitUhr: React.FC<{ yer: Nokta; parca: string[]; bas: number; s
   const deg = [0, 1, 2].map(i => (parca[i] ?? "?").trim());
   const sayilar = deg.map(d => (d === "?" ? null : sayiOku(d).deger));
   const enCok = Math.max(10, ...sayilar.map(s => s ?? 0));
-  const EN = 500, BOY = 236;
+  const EN = 430, BOY = 236;
   const p = konum(yer, w, h, EN, BOY);
   return (
     <AbsoluteFill style={{ pointerEvents: "none", opacity: cik }}>
@@ -152,7 +152,7 @@ export const LaufzeitUhr: React.FC<{ yer: Nokta; parca: string[]; bas: number; s
               <div style={{ width: 92, fontFamily: FONT, fontVariationSettings: ALT,
                 fontSize: 15, letterSpacing: "0.16em", textShadow: golge,
                 color: i === 2 ? AMBER : "rgba(255,255,255,0.7)" }}>{ad}</div>
-              <div style={{ width: 250, height: 16, background: "rgba(0,0,0,0.55)",
+              <div style={{ width: 190, height: 16, background: "rgba(0,0,0,0.55)",
                 border: `1px ${bilinmez ? "dashed" : "solid"} rgba(255,255,255,0.3)` }}>
                 <div style={{ width: `${g * 100}%`, height: "100%",
                   background: i === 2 ? AMBER : "rgba(255,255,255,0.55)" }} />

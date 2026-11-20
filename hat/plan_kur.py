@@ -270,12 +270,22 @@ def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False) -> list[dict
         if i % 2 == 1 and not p.get("vurgu") and not hepsiYazili:
             p["yazi"] = None
 
+    # ICERIK ANIMASYONU YAZIYI YENER (04): videoya ozel animasyonlar
+    # (batarya, sure, termometre, bolge, mAh) ve sayan grafikler planin
+    # anlattigini kendisi gosteriyor. Eskiden cift planlarda yazi
+    # kaliyor, grafik siliniyordu; part05'te 6 grafigin 4'u dusmustu.
+    ICERIK = {"cubuk", "karsilastirma", "akku", "laufzeit", "thermo",
+              "zonen", "mah"}
     for i, p in enumerate(planlar):
         yazisi = bool(p.get("yazi") and p["yazi"].get("metin"))
         vurgusu = bool(p.get("vurgu"))
         if not (yazisi and vurgusu):
             if vurgusu:
                 p["vurgu"] = p["vurgu"][:1]
+            continue
+        if p["vurgu"][0].get("tip") in ICERIK:
+            p["yazi"] = None
+            p["vurgu"] = p["vurgu"][:1]
             continue
         if i % 2 == 0:
             # Vurgu grafigi gidiyor ama NOKTASI kaliyor: yazi kutusu

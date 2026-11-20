@@ -13,10 +13,10 @@
 12 ;; DIE SANFTESTE ;; cagri 50,40 | - ;; the camera moves slowly down the aisle of a warm commuter train and finds the man in the heated jacket seated by the window, relaxed, frost on the glass outside
 13 ;; SILBERFUTTER ;; cagri 50,40 | - ;; The man opens the front of the jacket to show the silver reflective lining inside, soft studio light catching the metallic sheen. Medium close shot
 14 ;; 100 % NYLON ;; cagri 50,40 | - ;; Close shot of the man's hand running over the smooth outer shell of the jacket, light raking across the quilted panels
-15 ;; KAPUZE AB ;; cagri 50,40 | - ;; the camera glides slowly around the man in a quiet hallway as he unzips the hood from the collar of the heated jacket and tucks it under his arm
+15 ;; KAPUZE AB ;; cagri 50,40 | - ;; in a quiet hallway the man in the heated jacket stands still in profile, holding the detached hood loosely in one hand at his side, his head and body keeping the same natural direction the whole time, no turning; the camera slides slowly sideways past him from left to right
 16 ;; WINDABWEISEND ;; cagri 50,40 | - ;; The man stands at the railing of a city bridge on a cold windy day, the jacket zipped to the collar, hands in his pockets, relaxed, grey river and city behind him. Medium wide shot
 17 ;; 1,37 KG ;; cagri 50,40 | - ;; The man holds the jacket up by the collar with one hand at arm's length, easily, in a bright room. Medium shot
-18 ;; 10.000 MAH ;; cagri 50,40 | - ;; the camera moves slowly across a wooden table where two slim power banks lie side by side, then rises to the man in the heated jacket looking down at them
+18 ;; 10.000 MAH ;; cagri 50,40 | - ;; two slim power banks lie side by side on a wooden table; the camera moves slowly across the table and tilts up to the man in the heated jacket standing behind it, looking down at them, his head and body still and natural, no turning
 19 ;; 3,7 V STATT 5 V ;; mah 6,20 | 10000|3,7|10000|5|GLEICHE MAH? ;; Close shot of the man holding one power bank in each hand, comparing them, his eyes moving between the two
 20 ;; NICHT KLEINER ;; cagri 50,40 | - ;; The man sets both power banks down on the table and taps the table once, thinking. Medium close shot
 21 ;; MERK DIR DAS ;; cagri 50,40 | - ;; the camera pushes slowly toward the man's hands resting on the table beside the power banks, the frame crisp, his face calm and focused

@@ -81,7 +81,9 @@ def plan_tara(k: Path, ad: str) -> list[str]:
             sorun.append(f"RAKAM {yer}: ondalik virgul (en'de nokta olmali): {m}")
         if dil == "en" and re.search(r"(?<![\d.,])\d{1,3}\.\d{3}(?!\d)", m):
             sorun.append(f"RAKAM {yer}: binlik nokta (en'de virgul olmali): {m}")
-        if dil == "de" and re.search(r"(?<![\d.,])\d+\.\d{1,2}(?!\d)", m) and "|" in m:
+        # cubuk'un son alani doluluk ORANI (0.3), ekrana yazilmaz
+        mg = "|".join(m.split("|")[:-1]) if yer.endswith("cubuk") else m
+        if dil == "de" and re.search(r"(?<![\d.,])\d+\.\d{1,2}(?!\d)", mg) and "|" in m:
             sorun.append(f"RAKAM {yer}: ondalik nokta (de'de virgul olmali): {m}")
     for i, p in enumerate(b.get("planlar", []), 1):
         if p.get("efekt"):
@@ -119,8 +121,11 @@ def dosya_tara(dosya: Path, cikti: Path) -> list[str]:
                          f"(loş sahne de dusuk cikar)")
     # Kontrol paftasi: her 2 sn bir kare
     cikti.parent.mkdir(parents=True, exist_ok=True)
+    # Butun bolum tek paftada: 6x6 ilk 72 sn'de kesiyordu (part05 ikinci
+    # yarisi gozden kaciyordu). Satir sayisi sureye gore.
+    satir = max(1, -(-int(i / fps / 2) // 8))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(dosya), "-vf",
-                    "fps=0.5,scale=384:-1,tile=6x6", "-frames:v", "1", str(cikti)])
+                    f"fps=0.5,scale=320:-1,tile=8x{satir}", "-frames:v", "1", str(cikti)])
     sorun.append(f"PAFTA: {cikti}  (her kare 2 sn; gozle bak: yirtik, hayalet, cizgi hedefi)")
     return sorun
 
