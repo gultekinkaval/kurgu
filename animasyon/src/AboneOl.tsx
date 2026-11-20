@@ -1,4 +1,5 @@
 import React from "react";
+import { dil } from "./dil";
 import {
   AbsoluteFill,
   Easing,
@@ -28,8 +29,8 @@ export const AboneOl: React.FC<{
 }> = ({
   bas = 0,
   sure = 420,
-  metinOnce = "ABONNIEREN",
-  metinSonra = "ABONNIERT",
+  metinOnce = dil() === "en" ? "SUBSCRIBE" : "ABONNIEREN",
+  metinSonra = dil() === "en" ? "SUBSCRIBED" : "ABONNIERT",
   olcek = 1,
 }) => {
   const frame = useCurrentFrame();

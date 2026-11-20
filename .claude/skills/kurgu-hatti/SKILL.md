@@ -84,7 +84,7 @@ ffmpeg -v error -y -i uretim\parca\partNN.mp4 -i uretim\karisim\partNN.m4a ^
 
 ```
 hat\yerlestir_toplu.py <klasör> partNN --kaynak <indirme klasörü>
-hat\klip_bol.py <klasör> partNN --tur flow      # 8 sn → iki 5 sn plan
+hat\klip_bol.py <klasör> partNN --tur flow --mci  # 8 sn → iki 5 sn plan (mci: hayalet yok)
 hat\klip_bol.py <klasör> partNN --tur urun      # ürün videosu → 5 sn parçalar
 ```
 
@@ -242,6 +242,17 @@ sen bul.
 5. **Rozet doğru kanal mı.**
 6. **Senkron** — `scratchpad\senkron_denetle.py <klasör> partNN`
    yazının girdiği anda söylenen sözü yan yana basar.
+7. **Dil** — ekrandaki HER yazı videonun dilinde mi: alt bant
+   (Amazon linkleri, like, teşekkür), abone düğmesi, sağ kutu,
+   rakamlar. İngilizce: 1,547 · 4.77 lb · 4.1 stars. Almanca:
+   1.547 · 4,77. Dil `plan.json → video.dil` (klasör `_en` ise en).
+   03_heated_jacket_en'de hook, 04, 02 ve finale Almanca bant girdi,
+   kullanıcı teslimden sonra buldu. Virgüllü rakam eski kodda
+   `Number("4,77")` = NaN → ekranda **"0 LB"** çıkıyordu.
+8. **Hayalet (çift görüntü)** — Flow parçaları 4 sn → 5 sn uzatılırken
+   `blend` iki kareyi üst üste bindiriyor, yürüyen insanın etrafında
+   ikinci silüet çıkıyor. Flow'u HER ZAMAN `--mci` ile kes (klip başı
+   ~1,5 dk). Finalde kullanıcı "çok bulanık yerler" diye buldu.
 
 ---
 

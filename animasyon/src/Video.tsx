@@ -13,6 +13,7 @@ import {
 import { AltBant, FontTanimi, PartBasligi, TeknikEtiket } from "./Katmanlar";
 import { SahneYazi, YaziHareket } from "./SahneYazi";
 import { AboneOl } from "./AboneOl";
+import { dilAyarla, sayiOku } from "./dil";
 import {
   AkisOku, Elektrik, Isaret, IsiAkisi, IsikSisi, Kor,
   OlcuCizgi, SesDalgasi, VurguHalka,
@@ -148,7 +149,7 @@ export type BolumYazi = {
   sira?: number;
 };
 export type PlanDosyasi = {
-  video: { ad: string; fps: number; en: number; boy: number; sure: number };
+  video: { ad: string; fps: number; en: number; boy: number; sure: number; dil?: string };
   bolumler: Bolum[];
 };
 
@@ -470,7 +471,7 @@ export const PlanSahne: React.FC<{
           return <VeriCubugu key={i}
             yer={{ x: n[0][0], y: n[0][1] }}
             oran={Math.min(1, Math.max(0, Number(parca[3] ?? 0.75)))}
-            deger={Number(parca[0]) || 0} birim={parca[1]} alt={parca[2]}
+            deger={sayiOku(parca[0]).deger} ondalik={sayiOku(parca[0]).ondalik} birim={parca[1]} alt={parca[2]}
             renk={cRenk} bas={bas} sure={s} />;
         }
         if (v.tip === "detay" && n.length >= 2 && p.efekt) {
@@ -486,8 +487,9 @@ export const PlanSahne: React.FC<{
           // "BIZIM|2000|RAKIP|1200|WATT"
           return <Karsilastirma key={i}
             yer={{ x: n[0][0], y: n[0][1] }}
-            solAd={parca[0] || "A"} solDeger={Number(parca[1]) || 0}
-            sagAd={parca[2] || "B"} sagDeger={Number(parca[3]) || 0}
+            solAd={parca[0] || "A"} solDeger={sayiOku(parca[1]).deger}
+            sagAd={parca[2] || "B"} sagDeger={sayiOku(parca[3]).deger}
+            ondalik={Math.max(sayiOku(parca[1]).ondalik, sayiOku(parca[3]).ondalik)}
             birim={parca[4]} renk={cRenk} bas={bas} sure={s} />;
         }
         if (v.tip === "liste" && n.length >= 1) {
@@ -513,7 +515,7 @@ export const PlanSahne: React.FC<{
           // "4.6|5|KUNDENBEWERTUNG"
           return <PuanYildiz key={i}
             yer={{ x: n[0][0], y: n[0][1] }}
-            puan={Number(parca[0]) || 0} enCok={Number(parca[1]) || 5}
+            puan={sayiOku(parca[0]).deger} enCok={Number(parca[1]) || 5}
             alt={parca[2]} renk={cRenk} bas={bas} sure={s} />;
         }
         if (v.tip === "cerceve" && n.length >= 1) {
@@ -706,19 +708,20 @@ export const PlanSahne: React.FC<{
         }
         if (v.tip === "puan") {
           return <PuanYildiz key={`u${i}`} yer={yer}
-            puan={Number(parca[0]) || 0} enCok={Number(parca[1]) || 5}
+            puan={sayiOku(parca[0]).deger} enCok={Number(parca[1]) || 5}
             alt={parca[2]} renk={cRenk} bas={bas} sure={s} />;
         }
         if (v.tip === "cubuk") {
           return <VeriCubugu key={`u${i}`} yer={yer}
             oran={Math.min(1, Math.max(0, Number(parca[3] ?? 0.75)))}
-            deger={Number(parca[0]) || 0} birim={parca[1]} alt={parca[2]}
+            deger={sayiOku(parca[0]).deger} ondalik={sayiOku(parca[0]).ondalik} birim={parca[1]} alt={parca[2]}
             renk={cRenk} bas={bas} sure={s} />;
         }
         if (v.tip === "karsilastirma") {
           return <Karsilastirma key={`u${i}`} yer={yer}
-            solAd={parca[0] || "A"} solDeger={Number(parca[1]) || 0}
-            sagAd={parca[2] || "B"} sagDeger={Number(parca[3]) || 0}
+            solAd={parca[0] || "A"} solDeger={sayiOku(parca[1]).deger}
+            sagAd={parca[2] || "B"} sagDeger={sayiOku(parca[3]).deger}
+            ondalik={Math.max(sayiOku(parca[1]).ondalik, sayiOku(parca[3]).ondalik)}
             birim={parca[4]} renk={cRenk} bas={bas} sure={s} />;
         }
         if (v.tip === "sure") {
@@ -855,6 +858,7 @@ const KatmanCiz: React.FC<{ k: Katman; b: Bolum; fps: number }> = ({ k, b, fps }
 
 export const Video: React.FC<{ plan: PlanDosyasi; kaydir: number }> = ({ plan, kaydir }) => {
   const { fps } = useVideoConfig();
+  dilAyarla(plan.video.dil);
   const F = (sn: number) => Math.round((sn - kaydir) * fps);
 
   return (

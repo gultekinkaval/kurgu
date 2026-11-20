@@ -159,7 +159,7 @@ prompt: The man sits at a laptop at the end of the workbench, scrolling slowly, 
 tur: klip
 kamera: disari
 yazi: THE JOINT LOWEST RATING HERE
-vurgu: cagri 30,46 -> 13,22 | 4,1|STARS|JOINT LOWEST
+vurgu: cagri 30,46 -> 13,22 | 4.1|STARS|JOINT LOWEST
 # >>> URETIM YOK — urunun kendi videosu. urun_ham\part03\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
 prompt: — (urun videosu)
 
@@ -181,7 +181,7 @@ prompt: Close shot of the man holding a flat panel of the plain dark jacket out 
 tur: klip
 kamera: yanlamasina
 yazi: ON A PLAIN BLACK WORK HOODIE
-vurgu: cubuk 72,74.0 | 3,3|LB|LIGHTEST SHELL HERE|0.3
+vurgu: cubuk 72,74.0 | 3.3|LB|LIGHTEST SHELL HERE|0.3
 # >>> URETIM YOK — urunun kendi videosu. urun_ham\part03\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
 prompt: — (urun videosu)
 

@@ -14,11 +14,11 @@ Sağ Kutu (00:41 – 01:01 | 20 sn):
 * 15 heating zones — hood, arms, shoulders, back
 * 2 hood zones for ears
 * 3 independent controls, 3 heat levels
-* 16.000 mAh ≈ 59 Wh
+* 16,000 mAh ≈ 59 Wh
 * 10 h low / 6 h medium / 4 h high
 * Windproof, water-repellent softshell, 5 pockets
-* 3,67 lb
-* 29 reviews / 4,1 stars — listed Sept 2026
+* 3.67 lb
+* 29 reviews / 4.1 stars — listed Sept 2026
 
 Leykeura. Fifteen heating zones, and that count's real — hood, forearms, shoulders, abdomen, back, lower back, with two of them sitting inside the hood for your ears. Three independent switches run the head and arms, the middle, and the back separately, so you can run your hood without running your back. Three levels on each switch. On paper that's more coverage than anything else here, and it's coming from the cheapest jacket here.
 
@@ -46,13 +46,13 @@ Four jackets left. The next one carries nearly four times this battery, and neve
 Sol Alt (03:51 – 07:42 sabit): 04 | Wulcea RTAX-018A — THE BIGGEST BATTERY
 Sağ Kutu (04:06 – 04:26 | 20 sn):
 * Graphene heating elements
-* 12 V × 18.400 mAh ≈ 221 Wh — biggest here
+* 12 V × 18,400 mAh ≈ 221 Wh — biggest here
 * Runtime: not stated
 * Heat levels: not stated
 * Heating zones: not stated
 * Water-repellent softshell, abdomen pocket
-* 4,77 lb
-* 544 reviews / 4,1 stars — listed July 2024
+* 4.77 lb
+* 544 reviews / 4.1 stars — listed July 2024
 
 Wulcea, next to the jacket we just left, carries a battery four times the size. Twelve volts, eighteen thousand four hundred milliamp hours. Multiply those out and you've got about two hundred and twenty watt hours, which makes it the biggest power source on this list, comfortably — bigger than the pack in the jacket that costs more than twice as much.
 
@@ -89,8 +89,8 @@ Sağ Kutu (07:57 – 08:17 | 20 sn):
 * LED controller, 3 settings + preheat
 * 2 USB ports on extension lead
 * Wind-resistant polyester, metal zipper, wind guard
-* 3,3 lb — 1 year limited warranty
-* 1.547 reviews / 4,1 stars — listed 2014
+* 3.3 lb — 1 year limited warranty
+* 1,547 reviews / 4.1 stars — listed 2014
 
 DEWALT D C H J zero sixty seven B. The box arrives, you open it, you pull the jacket out — and that's the delivery. There's no battery in there. Without one it doesn't do the single thing you bought it for.
 
@@ -125,8 +125,8 @@ Sağ Kutu (11:30 – 11:50 | 20 sn):
 * ToughShell stretch polyester, FreeFlex gussets
 * Washer and dryer safe
 * 3 outer + 1 inner + 1 battery pocket, USB, fuel gauge
-* 4,37 lb — made in USA — 1 year limited warranty
-* 1.354 reviews / 4,4 stars — best rating here
+* 4.37 lb — made in USA — 1 year limited warranty
+* 1,354 reviews / 4.4 stars — best rating here
 
 Milwaukee M twelve, and the platform problem we just walked into is already solved here. Battery in the box. Charger in the box. Nothing to buy afterwards, nothing to clip on, nothing you don't own yet. It's also the most expensive jacket here, and it isn't close.
 
@@ -157,12 +157,12 @@ Sol Alt (15:07 – 18:55 sabit): 01 | Venustas 12V Softshell — THE YARDSTICK
 Sağ Kutu (15:22 – 15:42 | 20 sn):
 * 54 Wh battery — published in watt hours
 * High 144 °F / 3 h · Med 130 °F / 6 h · Low 112 °F / 10 h
-* → 18 W on high, 5,5 W on low
+* → 18 W on high, 5.5 W on low
 * 5 carbon fiber zones (header says 6)
 * Waterproof softshell, silver Mylar lining
 * 7 pockets, 2 h fast charge (35 W charger not included)
-* Battery doubles as power bank — 3,34 lb, lightest here
-* 236 reviews / 4,4 stars
+* Battery doubles as power bank — 3.34 lb, lightest here
+* 236 reviews / 4.4 stars
 
 Venustas. Can one spec table measure the other four jackets in this video? That's the question I've been building toward, and this is the page that answers it, because Venustas does the one thing none of the others bother with. It publishes the battery in watt hours.
 

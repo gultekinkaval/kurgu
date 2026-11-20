@@ -25,9 +25,29 @@ ARA = 0.5                  # ogeler arasi nefes
 PART_GECIS = 4.0           # partlar arasi sessiz pay (muzik yukselir)
 INTRO_SURE = 4.0
 
-AMAZON = "👇 AMAZON-LINKS IN DER BESCHREIBUNG 👇"
-LIKE = "VERGISS NICHT, DAS VIDEO ZU LIKEN"
-DANKE = "DANKE, DASS IHR HIER SEID!"
+# Alt bant yazilari VIDEONUN DILINE gore secilir. Once Almanca sabit
+# yaziliydi; Ingilizce 03_heated_jacket_en'de hook, 04, 02 ve finale
+# Almanca bant girdi, kullanici teslimden sonra gordu.
+ALTBANT_METIN = {
+    "de": ("👇 AMAZON-LINKS IN DER BESCHREIBUNG 👇",
+           "VERGISS NICHT, DAS VIDEO ZU LIKEN",
+           "DANKE, DASS IHR HIER SEID!"),
+    "en": ("👇 AMAZON LINKS IN THE DESCRIPTION 👇",
+           "DON'T FORGET TO LIKE THE VIDEO",
+           "THANKS FOR BEING HERE!"),
+}
+AMAZON, LIKE, DANKE = ALTBANT_METIN["de"]
+
+
+def video_dili(k: Path) -> str:
+    """montaj.bolum_dili ile ayni kural (dongusel import olmasin diye
+    burada da var): dil.txt, yoksa _en eki -> en, degilse de."""
+    yol = k / "dil.txt"
+    if yol.exists():
+        d = yol.read_text(encoding="utf-8-sig").strip().lower()
+        if d:
+            return d
+    return "en" if k.name.endswith("_en") else "de"
 
 # Amazon linkleri ve abone animasyonu hangi partlarda gorunur.
 # Birer part atlanir: hook -> 04 -> 02 -> final.
@@ -546,8 +566,13 @@ def kur(klasor: Path) -> dict:
     zamanDizin = klasor / "uretim" / "zaman"
     print(f"{len(bolumler)} bolum")
 
+    global AMAZON, LIKE, DANKE
+    dil = video_dili(klasor)
+    AMAZON, LIKE, DANKE = ALTBANT_METIN.get(dil, ALTBANT_METIN["de"])
+
     plan = {
-        "video": {"ad": klasor.name, "fps": 25, "en": 1920, "boy": 1080},
+        "video": {"ad": klasor.name, "fps": 25, "en": 1920, "boy": 1080,
+                  "dil": dil},
         "bolumler": [],
     }
     imlec = 0.0

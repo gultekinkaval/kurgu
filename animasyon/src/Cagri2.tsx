@@ -10,6 +10,7 @@
  *                 ile bolge arasinda iki baglanti cizgisi.
  */
 import React from "react";
+import { sayiYaz, yuvarla } from "./dil";
 import {
   AbsoluteFill,
   Easing,
@@ -161,10 +162,11 @@ export const VeriCubugu: React.FC<{
   en?: number;                 // piksel
   oran: number;                // 0..1 doluluk
   deger: number;               // sayarak gelen rakam
+  ondalik?: number;            // 4.77 -> 2
   birim?: string; alt?: string;
   renk?: string;
   bas: number; sure: number;
-}> = ({ yer, en = 520, oran, deger, birim, alt, renk = "amber", bas, sure }) => {
+}> = ({ yer, en = 520, oran, deger, ondalik = 0, birim, alt, renk = "amber", bas, sure }) => {
   const frame = useCurrentFrame();
   const { width: w, height: h } = useVideoConfig();
   const f = frame - bas;
@@ -180,7 +182,7 @@ export const VeriCubugu: React.FC<{
 
   const ray = A(0, 8, 0, 1);         // skala cizgisi
   const dolu = A(8, 26, 0, oran);    // cubuk buyur
-  const sayi = Math.round(deger * A(8, 26, 0, 1));
+  const sayi = yuvarla(deger * A(8, 26, 0, 1), ondalik);
   const altY = A(22, 28, 100, 0);
   const YUK = 16;
 
@@ -213,7 +215,7 @@ export const VeriCubugu: React.FC<{
           fontFamily: "Archivo, Arial, sans-serif",
           fontVariationSettings: SIKI, fontVariantNumeric: "tabular-nums",
           fontSize: 46, lineHeight: "46px", color: "rgba(255,255,255,0.98)",
-        }}>{sayi.toLocaleString("de-DE")}</span>
+        }}>{sayiYaz(sayi, ondalik)}</span>
         {birim && <span style={{
           fontFamily: "Archivo, Arial, sans-serif",
           fontVariationSettings: ORTA, fontSize: 21,

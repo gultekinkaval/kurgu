@@ -1,4 +1,5 @@
 import React from "react";
+import { sayiYaz } from "./dil";
 import {
   AbsoluteFill,
   Easing,
@@ -225,9 +226,7 @@ export const Sayac: React.FC<{
   const gir = interpolate(t, [0, 0.3], [0, 1], { easing: yum, extrapolateRight: "clamp" });
   const cik = t > d - 0.5 ? interpolate(t, [d - 0.5, d], [1, 0], { extrapolateRight: "clamp" }) : 1;
 
-  const metin = say.toLocaleString("de-DE", {
-    minimumFractionDigits: ondalik, maximumFractionDigits: ondalik,
-  });
+  const metin = sayiYaz(say, ondalik);
 
   return (
     <AbsoluteFill style={{ pointerEvents: "none", opacity: gir * cik }}>

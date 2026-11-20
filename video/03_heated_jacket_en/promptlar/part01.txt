@@ -211,7 +211,7 @@ prompt: Venustas 12V Softshell in use. The shot has two distinct halves, both of
 tur: resim
 kamera: yukari
 yazi: ABRASION RESISTANT SOFTSHELL
-vurgu: karsilastirma 24,62.0 | WEIGHT|3,34|HEAVIEST|4,77|LB
+vurgu: karsilastirma 24,62.0 | WEIGHT|3.34|HEAVIEST|4.77|LB
 prompt: The man stands out in driving rain with the hood up, water beading and running off the shoulders. Medium wide shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather work boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 29  R

@@ -11,6 +11,7 @@
  *   EksenNisan    — teknik nisangah: arti, koseler, koordinat
  */
 import React from "react";
+import { sayiYaz, yuvarla } from "./dil";
 import {
   AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig,
 } from "remotion";
@@ -49,10 +50,10 @@ export const Karsilastirma: React.FC<{
   yer: Nokta; en?: number;
   solAd: string; solDeger: number;
   sagAd: string; sagDeger: number;
-  birim?: string; renk?: string;
+  birim?: string; renk?: string; ondalik?: number;
   bas: number; sure: number;
 }> = ({ yer, en = 560, solAd, solDeger, sagAd, sagDeger, birim,
-        renk = "amber", bas, sure }) => {
+        renk = "amber", ondalik = 0, bas, sure }) => {
   const frame = useCurrentFrame();
   const { width: w, height: h } = useVideoConfig();
   const { f, A, cik } = kademe(frame, bas, sure);
@@ -63,7 +64,7 @@ export const Karsilastirma: React.FC<{
 
   const satir = (ad: string, deger: number, i: number, kazanan: boolean) => {
     const g = A(4 + i * 5, 22 + i * 5, 0, deger / enBuyuk);
-    const sayi = Math.round(deger * A(4 + i * 5, 22 + i * 5, 0, 1));
+    const sayi = yuvarla(deger * A(4 + i * 5, 22 + i * 5, 0, 1), ondalik);
     const adY = A(i * 5, 6 + i * 5, 100, 0);
     return (
       <div key={i} style={{ marginBottom: 20 }}>
@@ -93,7 +94,7 @@ export const Karsilastirma: React.FC<{
               fontFamily: FONT, fontVariationSettings: SIKI,
               fontVariantNumeric: "tabular-nums", fontSize: 34,
               color: kazanan ? "rgba(255,255,255,0.98)" : "rgba(255,255,255,0.6)",
-            }}>{sayi.toLocaleString("de-DE")}</span>
+            }}>{sayiYaz(sayi, ondalik)}</span>
             {birim && <span style={{
               fontFamily: FONT, fontVariationSettings: ORTA, fontSize: 16,
               letterSpacing: "0.08em",
@@ -318,7 +319,7 @@ export const PuanYildiz: React.FC<{
           fontFamily: FONT, fontVariationSettings: SIKI,
           fontVariantNumeric: "tabular-nums", fontSize: 46,
           lineHeight: "52px", color: "rgba(255,255,255,0.98)",
-        }}>{sayi.toFixed(1).replace(".", ",")}</span>
+        }}>{sayiYaz(sayi, 1)}</span>
         <span style={{
           fontFamily: FONT, fontVariationSettings: ORTA, fontSize: 19,
           color: "rgba(255,255,255,0.55)",

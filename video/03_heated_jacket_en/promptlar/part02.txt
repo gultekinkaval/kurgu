@@ -181,7 +181,7 @@ prompt: Close shot of the man's thumb on the controller at his chest, pressing o
 tur: flow
 kamera: yanlamasina
 yazi: ADJUSTABLE CUFFS AND WAIST
-vurgu: cubuk 24,74.0 | 4,37|LB|ON THE SCALE|0.8
+vurgu: cubuk 24,74.0 | 4.37|LB|ON THE SCALE|0.8
 # >>> URETIM YOK — f04 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
 prompt: — (f04 ikinci yarisi)
 

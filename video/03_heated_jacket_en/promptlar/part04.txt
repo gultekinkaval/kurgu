@@ -123,7 +123,7 @@ prompt: Wulcea RTAX-018A in use. The shot has two distinct halves, both of them 
 tur: resim
 kamera: yukari
 yazi: HANDS WARM WITHOUT OPENING IT
-vurgu: cubuk 24,76 | 4,77|LB|HEAVIEST HERE|1.0
+vurgu: cubuk 24,76 | 4.77|LB|HEAVIEST HERE|1.0
 prompt: Close shot of the man sliding both hands into the high pocket at the front of the jacket and holding them there, elbows tucked in. Shallow focus. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather work boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 17  R
