@@ -35,8 +35,14 @@ def tasi(k: Path) -> dict:
     for bolumDizin in sorted((k / "gorsel").glob("*")):
         if not bolumDizin.is_dir():
             continue
+        # Bolum adiyla da kopyalanir: hazir/<bolum>/pNN.png. tam_pNN
+        # adi bolumler arasinda CAKISIYOR (her partta p01 var, son
+        # kopyalanan kazaniyor). Plan gorseli "final/p01.png" gibi
+        # bolumlu yazilirsa Video bunu kullanir.
+        (hedef / bolumDizin.name).mkdir(exist_ok=True)
         for d in bolumDizin.glob("p*.png"):
             shutil.copy2(d, hedef / f"tam_{d.stem}.png")
+            shutil.copy2(d, hedef / bolumDizin.name / d.name)
             n += 1
     print(f"   {n} gorsel tasindi")
 

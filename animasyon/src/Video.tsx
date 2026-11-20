@@ -163,6 +163,10 @@ const KAMERA: Record<string, { a0: number; a1: number; dx: number; dy: number }>
   disari:      { a0: 1.20, a1: 1.02, dx: 30, dy: -8 },
   yanlamasina: { a0: 1.10, a1: 1.16, dx: 96, dy: 4 },
   yukari:      { a0: 1.06, a1: 1.17, dx: -10, dy: 54 },
+  // Duz resimde yan kayma (efekt klibi olmayan plan). Olcek kaymanin
+  // kenarda bosluk birakmamasi icin yeterli: 1,10 -> 96 px pay.
+  soldan:      { a0: 1.10, a1: 1.12, dx: 70, dy: 0 },
+  sagdan:      { a0: 1.10, a1: 1.12, dx: -70, dy: 0 },
 };
 
 const YAZI_RENK: Record<string, string> = {
@@ -275,7 +279,14 @@ export const PlanSahne: React.FC<{
   const kilitli = (noktalar: [number, number][]): [number, number][] =>
     p.efekt && !p.klip
       ? kilitHepsi(noktalar, p.kamera, frame, durationInFrames)
-      : noktalar;
+      : !p.klip && kok
+        // Duz resim: CSS scale(s) translate(t) merkezden. Nokta resmin
+        // uzerindeki yere bagli kalsin diye ayni donusum uygulanir.
+        ? noktalar.map(([x, y]) => [
+            50 + aOlcek * (x - 50 + (aX / 1920) * 100),
+            50 + aOlcek * (y - 50 + (aY / 1080) * 100),
+          ] as [number, number])
+        : noktalar;
 
   /* GECIS — plan bir ONCEKININ uzerine acilir.
      Onceki plan GECIS_KARE kadar daha mount kalir (bkz. Video
@@ -357,7 +368,8 @@ export const PlanSahne: React.FC<{
         </AbsoluteFill>
       ) : kok ? (
         <AbsoluteFill style={{ transform: `scale(${aOlcek}) translate(${aX}px, ${aY}px)` }}>
-          <Img src={staticFile(`hazir/tam_${kok}.png`)}
+          <Img src={staticFile(p.gorsel && p.gorsel.includes("/")
+                 ? `hazir/${p.gorsel}` : `hazir/tam_${kok}.png`)}
                style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </AbsoluteFill>
       ) : null}
@@ -774,7 +786,9 @@ export const PlanSahne: React.FC<{
            grafigin noktasi. Eskiden yalniz grafige bakiliyordu; yazili
            planlarda grafik olmadigi icin cizgi hic cizilmiyordu. */
         const yh = (p.yazi as { hedef?: { x: number; y: number } }).hedef;
-        const hedefNokta = yh ?? (ilkVurgu
+        // Cizgi resimle birlikte hareket etsin (duz resimde kilitli donusum)
+        const yhK = yh ? kilitli([[yh.x, yh.y]])[0] : undefined;
+        const hedefNokta = (yhK ? { x: yhK[0], y: yhK[1] } : undefined) ?? (ilkVurgu
           ? { x: ilkVurgu.noktalar[0][0], y: ilkVurgu.noktalar[0][1] }
           : undefined);
         /* KELIME SENKRONU — yazi, o sozcuk agizdan cikarken girsin.
