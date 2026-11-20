@@ -85,7 +85,12 @@ export const SahneYazi: React.FC<{
      Kullanici bir Elektrokamin karesini gosterip "yazi tarzim bu,
      cesitlendir" dedi. Bu videoda serif/el yazisi fontlari denendi,
      begenilmedi; kutu icinde Archivo dar kalin kullaniliyor. */
-  const TARZ: "cizgili" | "uyari" = sira % 2 === 0 ? "cizgili" : "uyari";
+  /* 04'TE DORDE CIKTI: kullanici "yazilari cesitlendir" dedi. Sarı-siyah
+     tercihinin icinde kalan iki tarz eklendi:
+       dolu    — dolu sari kutu, siyah kalin yazi
+       koseli  — koyu kutu, dort kosede sari kose cizgisi, beyaz yazi */
+  const TARZLAR = ["cizgili", "uyari", "dolu", "koseli"] as const;
+  const TARZ: typeof TARZLAR[number] = TARZLAR[sira % 4];
   const KUTU_FONT = { aile: "Archivo", varyasyon: "'wght' 820, 'wdth' 76",
                       agirlik: 800, punto: 112, aralik: 1.5, egik: false,
                       bicim: "buyuk" };
@@ -233,7 +238,8 @@ const HEDEF_PUNTO = 80;
      serif tek basina suslu duruyor ama bilgi gibi okunmuyor.
      Renk sirayla sari ve buz mavisi arasinda doner. */
   const kutuRenk = "rgba(255,206,84,0.98)";       // sari; cizgi de bu renk
-  const kutuYazi = TARZ === "cizgili" ? kutuRenk : "rgba(255,255,255,0.97)";
+  const kutuYazi = TARZ === "cizgili" ? kutuRenk
+    : TARZ === "dolu" ? "rgba(14,14,14,0.98)" : "rgba(255,255,255,0.97)";
 
   /* Bu videoda KAPALI. Part 1 isiltili serif tarziyla render edildi ve
      kabul edildi; final kutulu olsaydi ayni video icinde iki ayri tarz
@@ -341,7 +347,10 @@ const HEDEF_PUNTO = 80;
         style={{
           position: "absolute",
           ...(kartYeri ?? KOSE[yer] ?? KOSE.TL),
-          opacity: Math.max(0, gorunurluk),
+          // Kutu harflerle birlikte soner: daktilo/perde/kelime cikisinda
+          // harfler gidip kutu tam kaliyordu; dolu sari kutuda bos serit
+          // olarak goruluyordu (04 part05 "KEINE GARANTIE").
+          opacity: Math.max(0, gorunurluk) * (KUTULU ? 1 - pout : 1),
           // Her yandan 70 px bosluk: yazi_yeri.py'deki PAY ile ayni.
           // Ikisi ayni olmazsa Python yaziyi bos sandigi yere koyar
           // ama yazi gercekte katmanin uzerine biner.
@@ -369,7 +378,7 @@ const HEDEF_PUNTO = 80;
             clipPath: perde,
             color: KUTULU ? kutuYazi : renk.yazi,
             // parilti harf harf veriliyor, asagida (span rengi).
-            textShadow: KUTULU ? "0 4px 10px rgba(0,0,0,0.65)" : isima,
+            textShadow: KUTULU ? (TARZ === "dolu" ? "none" : "0 4px 10px rgba(0,0,0,0.65)") : isima,
             lineHeight: 1.08,
             // kutu: koyu zemin + solda renkli cubuk
             ...(KUTULU ? {
@@ -379,6 +388,25 @@ const HEDEF_PUNTO = 80;
               ...(TARZ === "cizgili"
                 ? { borderLeft: `6px solid ${kutuRenk}`,
                     padding: `${Math.round(punto * 0.17)}px ${Math.round(punto * 0.3)}px` }
+                : TARZ === "dolu"
+                ? { background: kutuRenk,
+                    padding: `${Math.round(punto * 0.15)}px ${Math.round(punto * 0.32)}px` }
+                : TARZ === "koseli"
+                ? (() => {
+                    const L = Math.round(punto * 0.34), K = 5, c = kutuRenk;
+                    const g = (x: string, y: string, w: string, h: string) =>
+                      `linear-gradient(${c},${c}) ${x} ${y} / ${w} ${h} no-repeat`;
+                    return {
+                      background: [
+                        g("left", "top", `${L}px`, `${K}px`), g("left", "top", `${K}px`, `${L}px`),
+                        g("right", "top", `${L}px`, `${K}px`), g("right", "top", `${K}px`, `${L}px`),
+                        g("left", "bottom", `${L}px`, `${K}px`), g("left", "bottom", `${K}px`, `${L}px`),
+                        g("right", "bottom", `${L}px`, `${K}px`), g("right", "bottom", `${K}px`, `${L}px`),
+                        "rgba(10,12,16,0.86)",
+                      ].join(", "),
+                      padding: `${Math.round(punto * 0.2)}px ${Math.round(punto * 0.36)}px`,
+                    };
+                  })()
                 : (() => {
                     // solda sari-siyah uyari seridi, sonra yazi
                     const sw = Math.round(punto * 0.78);

@@ -1,0 +1,44 @@
+r"""Senkrondan SONRA yazi ritmini saglar: art arda iki BOS plan olmaz.
+
+Bos plan = yazisi da grafigi de olmayan plan. Senkron yazilari sozun
+gectigi plana tasirken arkada bos plan birakiyor; part05'te arka arkaya
+6 bos gorsel cikti. Kural (kullanici, 2026-11-21): "2 goruntude bir
+bosluk olsun".
+
+Doldurma: iki bostan ikincisine KENDI SLOTUNUN yazisi (promptlar\
+<bolum>.txt 'yazi:' satiri) konur; o metin bolumde zaten varsa bir
+sonraki bosa gecilir. Sonra 'yazi' asamasi yeniden calistirilmali
+(yer, font, hareket).
+
+    ritim.py <video_klasoru> <bolum>
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+k = Path(sys.argv[1]); ad = sys.argv[2]
+planYol = k / "uretim" / "plan.json"
+plan = json.loads(planYol.read_text(encoding="utf-8-sig"))
+b = next(x for x in plan["bolumler"]
+         if (f"part{x['no']}" if x.get("tur") == "part" and x.get("no") else x.get("tur")) == ad)
+ham = (k / "promptlar" / f"{ad}.txt").read_text(encoding="utf-8")
+yazilar = [m.group(1).strip() for m in re.finditer(r"(?m)^yazi:\s*(.*)$", ham)]
+pl = b["planlar"]
+bos = lambda p: not (p.get("yazi") or {}).get("metin") and not p.get("vurgu")
+mevcut = {(p.get("yazi") or {}).get("metin") for p in pl}
+dolan = 0
+for i in range(1, len(pl)):
+    if bos(pl[i]) and bos(pl[i - 1]):
+        aday = yazilar[i] if i < len(yazilar) else ""
+        if not aday or aday in mevcut:
+            # komsu slotlardan kullanilmamis bir yazi
+            for j in (i + 1, i - 1, i + 2, i - 2):
+                if 0 <= j < len(yazilar) and yazilar[j] and yazilar[j] not in mevcut:
+                    aday = yazilar[j]; break
+        if aday and aday not in mevcut:
+            pl[i]["yazi"] = {"metin": aday}
+            mevcut.add(aday); dolan += 1
+kalan = sum(1 for i in range(1, len(pl)) if bos(pl[i]) and bos(pl[i - 1]))
+planYol.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+print(f"{ad}: {dolan} bos plan dolduruldu, art arda bos kalan: {kalan}")

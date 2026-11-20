@@ -13,14 +13,14 @@
 tur: resim
 kamera: iceri
 yazi: 978 BEWERTUNGEN
-vurgu: karsilastirma 24,30.0 | MINCOO|978|ANDERE VIER|455|BEWERTUNGEN
+vurgu: karsilastirma 24,30 | MINCOO|978|ANDERE VIER|455|BEWERTUNGEN
 prompt: Early winter morning at a city bus stop under a glowing shelter, frost on the glass. The man stands at the kerb with his hands in the pockets of the light jacket, breath visible, looking down the empty road. Medium wide shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 2  R
 tur: resim
 kamera: soldan
 yazi: 978 BEWERTUNGEN
-vurgu: cagri 50,40 | -
+vurgu: cagri 72,80 | -
 prompt: Close shot of the man checking his phone at the bus stop, the jacket collar up, warm shelter light on one side of his face and cold blue dawn on the other. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 3  F
@@ -64,7 +64,7 @@ prompt: The man lifts the light jacket off a hanger with two fingers, holding it
 tur: resim
 kamera: soldan
 yazi: STRETCH-POLYESTER
-vurgu: cagri 50,40 | -
+vurgu: cagri 49.2,38.6 | -
 prompt: Medium close shot of the man bending his right arm up at the elbow, flexing it so the stretchy sleeve fabric pulls smoothly over his forearm and shoulder, his left arm relaxed at his side, soft side light showing the weave. He has exactly two arms and two hands, no extra hands in the frame. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 9  F
@@ -123,7 +123,7 @@ prompt: The heated jacket from the reference image, in use. The shot has two dis
 tur: resim
 kamera: yukari
 yazi: FÜNF SEKUNDEN
-vurgu: cagri 50,40 | -
+vurgu: cagri 35.0,37.4 | -
 prompt: The man zips the jacket up at a cold doorway and relaxes his shoulders as the warmth arrives, a small smile. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 17  R
@@ -137,7 +137,7 @@ prompt: The man holds the slim power bank in his open palm next to the jacket's 
 tur: flow
 kamera: yanlamasina
 yazi: USB-C & MICRO-USB
-vurgu: cagri 50,40 | -
+vurgu: cagri 31.6,50.6 | -
 # >>> URETIM YOK — f03 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
 prompt: — (f03 ikinci yarisi)
 
@@ -152,7 +152,7 @@ prompt: The man sits on a bench with his phone connected by a short cable to the
 tur: resim
 kamera: soldan
 yazi: ABONNIEREN
-vurgu: cagri 50,40 | -
+vurgu: cagri 61.1,35.6 | -
 prompt: The man stands in a warm café doorway in the light jacket, giving a small nod toward the camera, snow outside the glass behind him. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 21  F
@@ -196,7 +196,7 @@ prompt: The man shrugs with both palms open, standing in a quiet room lit by a s
 tur: resim
 kamera: soldan
 yazi: AKKU RAUS
-vurgu: cagri 50,40 | -
+vurgu: cagri 36.0,31.4 | -
 prompt: Close shot of the man's hands pulling the power bank out of the inner pocket of the jacket over an open washing machine. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 27  F
@@ -211,7 +211,7 @@ prompt: The heated jacket from the reference image, in use. The shot has two dis
 tur: resim
 kamera: yukari
 yazi: MASCHINENWASCHBAR
-vurgu: cagri 50,40 | -
+vurgu: cagri 41.8,35.9 | -
 prompt: The man closes the washing machine door with the jacket tumbling inside, laundry room light. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 29  R
@@ -239,8 +239,8 @@ prompt: The man pulls a heavy winter coat on over the light heated jacket in a h
 # ---------------------------------------------------------------- 32  R
 tur: resim
 kamera: soldan
-yazi: BÜRO, HEIZUNG AUS
-vurgu: cagri 50,40 | -
+yazi: HEIZUNG AUS
+vurgu: cagri 50.9,43.8 | -
 prompt: The man sits behind an office desk facing the camera, seen straight on from the other side of the desk, framed from the waist up with the desk edge across the bottom of the frame; his legs are under the desk and not visible. He wears the light jacket, a laptop open in front of him, colleagues softly out of focus in the background wearing scarves, a cold radiator under the window. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 33  F

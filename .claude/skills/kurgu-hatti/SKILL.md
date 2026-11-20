@@ -209,6 +209,18 @@ beğenilmedi. Şimdi iki tarz sırayla döner (`SahneYazi.tsx`, `TARZ`):
 - Parıltı yazının **kendi rengini** baz alır; beyaz yazıyı sarıya
   boyuyordu.
 
+### Ritim: 2 dolu, 1 boş (KURAL, 2026-11-21)
+
+Kullanıcı: "ardarda 6 görsele hiçbir şey yok, böyle olmaz; 2 görüntüde
+bir boşluk olsun, çeşitlendir". `plan_kur` her 3. planı boş bırakır
+(grafik yoksa); senkrondan sonra `hatitim.py <klasör> <bölüm>` art
+arda iki boşu doldurur, sonra `yazi` aşaması yeniden çalışır. Sıra:
+plan → yazi → senkron → ritim → yazi. İçerik grafikleri (cubuk,
+karsilastirma, akku, laufzeit, thermo, zonen, mah) yazıya karşı
+öncelikli. Yazı kutusu 4 tarz sırayla: çizgili, uyarı, dolu sarı,
+köşeli. Yazı/kutu yeri Flow ve maskesiz resimde netlik haritasıyla
+adamdan uzak seçilir (`yazi_yeri.ozne_engeli`).
+
 ### Bir planda ya yazı ya grafik
 
 İkisi birden olursa ekran doluyor — kullanıcının sözü: "ortalık cümbüş

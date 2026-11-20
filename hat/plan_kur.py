@@ -266,8 +266,12 @@ def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False) -> list[dict
     # "animasyon" yerine planin kendi kayma hareketi geciyor.
     # HOOK MUAF (04): kullanici "17-18 sn tek cumle olmaz, en 2-3 yerde
     # yazi" dedi; hook'ta her plan yazisini korur.
+    # RITIM 2 DOLU 1 BOS (04): eskiden ikide bir bostu, senkron da
+    # tasiyinca arka arkaya 6 bos gorsel cikti. Kullanici: "2 goruntude
+    # bir bosluk olsun". Senkrondan sonra hat/ritim.py ayni kurali
+    # yeniden saglar.
     for i, p in enumerate(planlar):
-        if i % 2 == 1 and not p.get("vurgu") and not hepsiYazili:
+        if i % 3 == 2 and not p.get("vurgu") and not hepsiYazili:
             p["yazi"] = None
 
     # ICERIK ANIMASYONU YAZIYI YENER (04): videoya ozel animasyonlar

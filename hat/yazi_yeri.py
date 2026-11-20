@@ -120,6 +120,28 @@ KART_AGIRLIK = 0.95                # neredeyse yasak
 ISARET_CAP = 520
 
 
+def ozne_engeli(goruntu: np.ndarray) -> np.ndarray:
+    """Karedeki NET bolge (adam) engel sayilir. Flow karelerinde maske
+    yok; yazi adamin kafasina biniyordu (04 part05 "S BIS XXL").
+    Arka plan sig alan derinliginden bulanik, adam net: Laplacian
+    enerjisinin ust %12'si, genisletilmis."""
+    g = cv2.cvtColor(cv2.resize(goruntu, (EN, BOY)), cv2.COLOR_BGR2GRAY).astype(np.float32)
+    lap = cv2.blur(np.abs(cv2.Laplacian(g, cv2.CV_32F, ksize=3)), (61, 61))
+    m = (lap >= np.percentile(lap, 88)).astype(np.uint8)
+    m = cv2.dilate(m, np.ones((41, 41), np.uint8))
+    return m.astype(np.float32)
+
+
+def klip_karesi(k: Path, ad: str, klip: str) -> np.ndarray | None:
+    for kok in ("flow", "klip"):
+        yol = k / kok / ad / Path(klip).name
+        if yol.exists():
+            c = cv2.VideoCapture(str(yol)); n = int(c.get(cv2.CAP_PROP_FRAME_COUNT))
+            c.set(cv2.CAP_PROP_POS_FRAMES, max(0, n // 2)); ok, fr = c.read(); c.release()
+            return fr if ok else None
+    return None
+
+
 def vurgu_engeli(plan: dict) -> np.ndarray:
     h = np.zeros((BOY, EN), np.float32)
     for v in plan.get("vurgu", []):
@@ -252,9 +274,19 @@ def main() -> int:
                 if resim.exists() and maske.exists():
                     engel, kenar = engel_haritasi(resim, maske, dedektor, p)
                     _, kose, ortulme = kose_sec(engel, kenar, kw, kh, son)
+                elif resim.exists():
+                    # Maske yok (04'te gorsel_hazirla calismiyor): adam
+                    # netlik haritasindan bulunur.
+                    img = cv2.imread(str(resim))
+                    engel = katman_engeli() + vurgu_engeli(p) + ozne_engeli(img)
+                    kenar = np.zeros((BOY, EN), np.float32)
+                    _, kose, ortulme = kose_sec(engel, kenar, kw, kh, son)
             else:
-                # Klip planinda maske yok: sabit katmanlara gore sec
+                # Klip planinda maske yok: sabit katmanlar + karedeki adam
                 engel = katman_engeli() + vurgu_engeli(p)
+                fr = klip_karesi(k, ad, p.get("klip") or "") if p.get("klip") else None
+                if fr is not None:
+                    engel = engel + ozne_engeli(fr)
                 kenar = np.zeros((BOY, EN), np.float32)
                 _, kose, ortulme = kose_sec(engel, kenar, kw, kh, son)
 
