@@ -31,5 +31,5 @@
 29 ;; KEINE GARANTIE ;; cagri 50,40 | - ;; The man scrolls through a product page on a tablet at a kitchen counter, shaking his head slightly. Medium close shot
 30 ;; ARBEITSWEG ;; cagri 50,40 | - ;; the camera follows slowly from behind as the man in the light heated jacket walks out of an apartment building into a cold morning street and heads toward the bus stop
 31 ;; UNTER DIE JACKE ;; cagri 50,40 | - ;; The man pulls a heavy winter coat on over the light heated jacket in a hallway, the thin jacket visible at the collar. Medium shot
-32 ;; BÜRO, HEIZUNG AUS ;; cagri 50,40 | - ;; The man sits at an office desk in the light jacket while colleagues in the background wear scarves, a cold radiator under the window. Medium wide shot
+32 ;; BÜRO, HEIZUNG AUS ;; cagri 50,40 | - ;; The man sits behind an office desk facing the camera, seen straight on from the other side of the desk, framed from the waist up with the desk edge across the bottom of the frame; his legs are under the desk and not visible. He wears the light jacket, a laptop open in front of him, colleagues softly out of focus in the background wearing scarves, a cold radiator under the window. Medium shot
 33 ;; NOCH VIER ;; cagri 50,40 | - ;; the camera rises slowly over a snowy bus stop at dawn where the man in the light heated jacket steps onto an arriving bus, its doors folding open
