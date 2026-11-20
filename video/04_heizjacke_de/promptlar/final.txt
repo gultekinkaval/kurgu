@@ -1,0 +1,149 @@
+# FINAL — Mincoo Beheizbare Jacke / CHANGEOWN Beheizbare Jacke / OCQOCQ Beheizbare Jacke / Hecusma Beheizbare Jacke / Brimekey Beheizbare Jacke
+# sure: 96.0 sn · 19 slot = 13 resim + 6 Flow plani + 0 urun videosu plani
+# Flow uretimi: 3 adet (8 sn, ikiye bolunur) = 36 kredi
+# dongu: resim · resim · FLOW   (bu urunun tanitim videosu YOK)
+#
+# BU BIR TASLAKTIR. 'prompt:' satirlarindaki <<...>> kismini
+# sahneyi anlatacak sekilde sen doldur. Gerisi hazir.
+#
+# KIYAFET her resim promptunda AYNEN durur; cikarilirsa model
+# her karede baska kiyafet uyduruyor.
+
+# ---------------------------------------------------------------- 1  R
+tur: resim
+kamera: iceri
+yazi: MINUS FÜNF GRAD
+vurgu: cagri 50,40 | -
+prompt: The same snowy city bus stop at night, the shelter glowing, the man waiting in the heated jacket with the battery display lit softly in his hand. Wide shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 2  R
+tur: resim
+kamera: soldan
+yazi: 20 MIN VERSPÄTUNG
+vurgu: cagri 50,40 | -
+prompt: Close shot of a frosted bus timetable frame, out of focus, with the man's gloved hand brushing snow off the glass. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 3  F
+tur: flow
+kamera: disari
+yazi: ALLE FÜNF WÄRMEN
+vurgu: cagri 50,40 | -
+# >>> YENI FLOW URETIMI (8 sn, 12 kredi). Ortadan bolunup bu slot ve bir sonraki flow slotu olacak. Dosya: f01
+prompt: The heated jacket from the reference image, in use. The shot has two distinct halves, both of them moving. First four seconds: the camera glides slowly along a cold industrial hall where five different heated jackets hang in a row on a steel rail, each glowing faintly warm from inside, and settles on the man standing at the end. Second four seconds: the camera moves slowly past the row of jackets and stops at the waterproof winter jacket with the storm hood, then drifts on toward the hooded fleece jacket. The jacket is exactly the product in the reference image: same colour, same cut, same panels and seams. Its wearer is the man in the person reference image, but seen from behind, in profile or out of focus — his face is never clearly visible. The camera moves slowly and smoothly on a gimbal, never stopping and never fast. The whole frame stays in crisp, sharp focus with no motion blur; nothing passes close to the lens and nothing crosses in front of the jacket. Other people stay in the background, small and calm. Lived-in location with depth, strong directional light, atmosphere in the air. Photoreal, cinematic, high production value, 16:9, 8 seconds. The man matches the first reference image, the product matches the second reference image. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 4  R
+tur: resim
+kamera: yukari
+yazi: WIE LANGE?
+vurgu: cagri 50,40 | -
+prompt: The man looks along the row of five hanging jackets, his arms folded, thoughtful. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 5  R
+tur: resim
+kamera: sagdan
+yazi: NUMMER EINS
+vurgu: cagri 50,40 | -
+prompt: The man lifts the winning jacket off the rail and holds up its power bank, the small display glowing. Medium close shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 6  F
+tur: flow
+kamera: yanlamasina
+yazi: ALLROUNDER
+vurgu: cagri 50,40 | -
+# >>> URETIM YOK — f01 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
+prompt: — (f01 ikinci yarisi)
+
+# ---------------------------------------------------------------- 7  R
+tur: resim
+kamera: iceri
+yazi: WERKSTATT
+vurgu: cagri 50,40 | -
+prompt: The man touches the sleeve of the hooded fleece jacket on the rail, a workbench softly visible behind. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 8  R
+tur: resim
+kamera: soldan
+yazi: PENDLER
+vurgu: cagri 50,40 | -
+prompt: The man taps the shoulder of the hooded commuter jacket on the rail, smiling slightly. Medium close shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 9  F
+tur: flow
+kamera: disari
+yazi: LEICHTE SCHICHT
+vurgu: cagri 50,40 | -
+# >>> YENI FLOW URETIMI (8 sn, 12 kredi). Ortadan bolunup bu slot ve bir sonraki flow slotu olacak. Dosya: f02
+prompt: The heated jacket from the reference image, in use. The shot has two distinct halves, both of them moving. First four seconds: the camera glides slowly to the end of the rail where the light jacket hangs, then rises to the man folding it over his arm. Second four seconds: the camera moves slowly along the row of five power banks on the table and rises to the man picking up the one with the glowing display. The jacket is exactly the product in the reference image: same colour, same cut, same panels and seams. Its wearer is the man in the person reference image, but seen from behind, in profile or out of focus — his face is never clearly visible. The camera moves slowly and smoothly on a gimbal, never stopping and never fast. The whole frame stays in crisp, sharp focus with no motion blur; nothing passes close to the lens and nothing crosses in front of the jacket. Other people stay in the background, small and calm. Lived-in location with depth, strong directional light, atmosphere in the air. Photoreal, cinematic, high production value, 16:9, 8 seconds. The man matches the first reference image, the product matches the second reference image. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 10  R
+tur: resim
+kamera: yukari
+yazi: JEDE HAT STÄRKEN
+vurgu: cagri 50,40 | -
+prompt: The man stands in front of all five jackets, open-handed, as if presenting them. Medium wide shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 11  R
+tur: resim
+kamera: sagdan
+yazi: MAH-FALLE
+vurgu: cagri 50,40 | -
+prompt: Five power banks of different sizes lie in a row on a table, the man's finger hovering over them. Top-down shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 12  F
+tur: flow
+kamera: yanlamasina
+yazi: LAUFZEIT PRO STUFE
+vurgu: cagri 50,40 | -
+# >>> URETIM YOK — f02 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
+prompt: — (f02 ikinci yarisi)
+
+# ---------------------------------------------------------------- 13  R
+tur: resim
+kamera: iceri
+yazi: DIE VERLÄSSLICHE ZAHL
+vurgu: cagri 50,40 | -
+prompt: Close shot of the man's hand holding the power bank with its small glowing display, no digits, four bars lit. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 14  R
+tur: resim
+kamera: soldan
+yazi: AKKU RAUS
+vurgu: cagri 50,40 | -
+prompt: The man pulls a power bank out of a jacket pocket over an open washing machine, laundry room light. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 15  F
+tur: flow
+kamera: disari
+yazi: AUF ALLEN FÜNF
+vurgu: cagri 50,40 | -
+# >>> YENI FLOW URETIMI (8 sn, 12 kredi). Ortadan bolunup bu slot ve bir sonraki flow slotu olacak. Dosya: f03
+prompt: The heated jacket from the reference image, in use. The shot has two distinct halves, both of them moving. First four seconds: the camera glides slowly past a row of washing machines and settles on the man setting five power banks on the counter before loading the jackets. Second four seconds: the camera rises slowly over the snowy bus stop at night as a bus pulls in and the man in the heated jacket steps aboard. The jacket is exactly the product in the reference image: same colour, same cut, same panels and seams. Its wearer is the man in the person reference image, but seen from behind, in profile or out of focus — his face is never clearly visible. The camera moves slowly and smoothly on a gimbal, never stopping and never fast. The whole frame stays in crisp, sharp focus with no motion blur; nothing passes close to the lens and nothing crosses in front of the jacket. Other people stay in the background, small and calm. Lived-in location with depth, strong directional light, atmosphere in the air. Photoreal, cinematic, high production value, 16:9, 8 seconds. The man matches the first reference image, the product matches the second reference image. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 16  R
+tur: resim
+kamera: yukari
+yazi: DIE MASCHINE DANKT
+vurgu: cagri 50,40 | -
+prompt: The man closes the washing machine door and gives it a light pat, a small smile. Medium close shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 17  R
+tur: resim
+kamera: sagdan
+yazi: UND DU?
+vurgu: cagri 50,40 | -
+prompt: The man stands at the snowy bus stop, looking straight ahead past the camera, the battery display glowing in his hand. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 18  F
+tur: flow
+kamera: yanlamasina
+yazi: WIE LANGE DRAUSSEN?
+vurgu: cagri 50,40 | -
+# >>> URETIM YOK — f03 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
+prompt: — (f03 ikinci yarisi)
+
+# ---------------------------------------------------------------- 19  R
+tur: resim
+kamera: iceri
+yazi: AKKU LADEN
+vurgu: cagri 50,40 | -
+prompt: The man plugs the power bank in to charge on a hallway shelf at night, its display lighting up, the jacket hanging on a hook beside it. Close shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.

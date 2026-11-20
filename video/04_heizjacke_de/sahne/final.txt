@@ -1,0 +1,20 @@
+# FINAL — 19 slot · flow 3,6,9,12,15,18 · urun referansi: Brimekey (kazanan)
+1 ;; MINUS FÜNF GRAD ;; cagri 50,40 | - ;; The same snowy city bus stop at night, the shelter glowing, the man waiting in the heated jacket with the battery display lit softly in his hand. Wide shot
+2 ;; 20 MIN VERSPÄTUNG ;; cagri 50,40 | - ;; Close shot of a frosted bus timetable frame, out of focus, with the man's gloved hand brushing snow off the glass
+3 ;; ALLE FÜNF WÄRMEN ;; cagri 50,40 | - ;; the camera glides slowly along a cold industrial hall where five different heated jackets hang in a row on a steel rail, each glowing faintly warm from inside, and settles on the man standing at the end
+4 ;; WIE LANGE? ;; cagri 50,40 | - ;; The man looks along the row of five hanging jackets, his arms folded, thoughtful. Medium shot
+5 ;; NUMMER EINS ;; cagri 50,40 | - ;; The man lifts the winning jacket off the rail and holds up its power bank, the small display glowing. Medium close shot
+6 ;; ALLROUNDER ;; cagri 50,40 | - ;; the camera moves slowly past the row of jackets and stops at the waterproof winter jacket with the storm hood, then drifts on toward the hooded fleece jacket
+7 ;; WERKSTATT ;; cagri 50,40 | - ;; The man touches the sleeve of the hooded fleece jacket on the rail, a workbench softly visible behind. Medium shot
+8 ;; PENDLER ;; cagri 50,40 | - ;; The man taps the shoulder of the hooded commuter jacket on the rail, smiling slightly. Medium close shot
+9 ;; LEICHTE SCHICHT ;; cagri 50,40 | - ;; the camera glides slowly to the end of the rail where the light jacket hangs, then rises to the man folding it over his arm
+10 ;; JEDE HAT STÄRKEN ;; cagri 50,40 | - ;; The man stands in front of all five jackets, open-handed, as if presenting them. Medium wide shot
+11 ;; MAH-FALLE ;; cagri 50,40 | - ;; Five power banks of different sizes lie in a row on a table, the man's finger hovering over them. Top-down shot
+12 ;; LAUFZEIT PRO STUFE ;; cagri 50,40 | - ;; the camera moves slowly along the row of five power banks on the table and rises to the man picking up the one with the glowing display
+13 ;; DIE VERLÄSSLICHE ZAHL ;; cagri 50,40 | - ;; Close shot of the man's hand holding the power bank with its small glowing display, no digits, four bars lit
+14 ;; AKKU RAUS ;; cagri 50,40 | - ;; The man pulls a power bank out of a jacket pocket over an open washing machine, laundry room light. Medium shot
+15 ;; AUF ALLEN FÜNF ;; cagri 50,40 | - ;; the camera glides slowly past a row of washing machines and settles on the man setting five power banks on the counter before loading the jackets
+16 ;; DIE MASCHINE DANKT ;; cagri 50,40 | - ;; The man closes the washing machine door and gives it a light pat, a small smile. Medium close shot
+17 ;; UND DU? ;; cagri 50,40 | - ;; The man stands at the snowy bus stop, looking straight ahead past the camera, the battery display glowing in his hand. Medium shot
+18 ;; WIE LANGE DRAUSSEN? ;; cagri 50,40 | - ;; the camera rises slowly over the snowy bus stop at night as a bus pulls in and the man in the heated jacket steps aboard
+19 ;; AKKU LADEN ;; cagri 50,40 | - ;; The man plugs the power bank in to charge on a hallway shelf at night, its display lighting up, the jacket hanging on a hook beside it. Close shot

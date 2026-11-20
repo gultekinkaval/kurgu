@@ -1,0 +1,43 @@
+# HOOK — 20,2 sn (olculdu) · 3 slot, UCU DE FLOW VIDEOSU
+# Flow uretimi: 3 adet (8 sn) = 36 kredi
+#
+# BU BOLUM BOLUNMEZ. Her video 8 sn uretilir, 6,73 sn'ye SIKISTIRILIR
+# (1,19 kat hizlanma). Uzatma yok -> ara kare uretilmez -> bulaniklik
+# ve hayalet riski yok:
+#
+#     python hat\klip_bol.py video\04_heizjacke_de hook --tur flow --tek --sure 6.73
+#
+# Uc yazi (kullanici: "17-18 sn tek cumle olmaz, en 2-3 yerde yazi"):
+#   1  MINUS FÜNF GRAD   — eksi bes derece
+#   2  NOCH SAFT?        — hala sarj var mi?
+#   3  WER HÄLT LÄNGER?  — hangisi daha uzun dayanir?
+#
+# TARZ: saşalı, yuksek produksiyon — ama kamera YAVAS ve AKICI, kadraj
+# NET. 03'te "hizli dolly, motion blur" yazilmisti; finalde bulanik
+# saniyeler atilmak zorunda kalindi. Lensin onunden hicbir sey gecmez.
+# Insan var ama YUZ YOK (Flow yuzu bozuyor): arkadan, siluet, eller.
+
+# ---------------------------------------------------------------- 1  F
+tur: flow
+kamera: iceri
+yazi: MINUS FÜNF GRAD
+vurgu: cagri 50,40 | -
+# >>> FLOW URETIMI 1/3 (8 sn, 12 kredi) — BOLUNMEZ, 6,73 sn'ye sikisir
+prompt: A city bus stop at night in heavy, slowly falling snow, minus five degrees, the glass shelter glowing cold white against a deep blue street. A digital departure board above the shelter flickers. The camera begins high and wide and descends slowly and smoothly on a crane through the falling snowflakes, gliding down to settle behind a man standing alone at the kerb in a heated jacket, his breath drifting in the light, a bus's distant headlights blurred far down the empty road. Majestic, cinematic, high production value, volumetric light through the snow, rich colour grade. The whole frame stays in crisp, sharp focus with no motion blur; nothing passes close to the lens. The man is seen only from behind, his face never visible. The jacket is exactly the product in the reference image: same colour, same cut, same panels and seams. Photoreal, 16:9, 8 seconds. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 2  F
+tur: flow
+kamera: disari
+yazi: NOCH SAFT?
+vurgu: cagri 50,40 | -
+# >>> FLOW URETIMI 2/3 (8 sn, 12 kredi) — BOLUNMEZ, 6,73 sn'ye sikisir
+prompt: Extreme close-up at night in falling snow: the back and shoulders of a heated jacket worn by a man standing at a bus stop. The camera moves slowly and smoothly around the shoulder as a warm orange glow rises from inside the fabric, spreading across the back panel and up into the collar, frost on the shoulder seams melting into fine steam that curls into the cold air, snowflakes sparkling as they pass through the warm light. The camera ends on the man's gloved hand lifting a slim battery pack from the jacket pocket, a small display on it glowing softly with four bars and no digits. Macro detail, shallow depth of field on the subject but crisp and sharp where it matters, no motion blur, nothing passes close to the lens. The man's face is never visible. The jacket is exactly the product in the reference image. Cinematic, high production value, rich colour grade, photoreal, 16:9, 8 seconds. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 3  F
+tur: flow
+kamera: yanlamasina
+yazi: WER HÄLT LÄNGER?
+vurgu: cagri 50,40 | -
+# >>> FLOW URETIMI 3/3 (8 sn, 12 kredi) — BOLUNMEZ, 6,73 sn'ye sikisir
+# Bes farkli mont: urun referansi KULLANMA, yalniz kisi referansi.
+prompt: A vast dark industrial hall at night, deep blacks and hard rim light, snow drifting slowly through a broken skylight. Five clearly different heated jackets hang spaced out in a row on steel cables at chest height — a light slim jacket, a hooded commuter jacket, a hooded fleece work jacket, a long waterproof winter jacket with a storm hood, and a padded jacket with a battery pack clipped at the hip. The camera tracks slowly and smoothly sideways along the row; as it passes each jacket, a warm orange glow switches on inside it, one after another, until all five are glowing. The camera settles on the last jacket, where the small display on its battery pack lights up softly. In the far background a man stands in silhouette, watching. Majestic, cinematic, high production value, volumetric light, rich colour grade. The whole frame stays in crisp, sharp focus with no motion blur; nothing passes close to the lens. No face is visible. Photoreal, 16:9, 8 seconds. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.

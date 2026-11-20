@@ -1,0 +1,17 @@
+# IMZA — the product
+# sure: 5.0 sn · 1 slot = 1 resim + 0 Flow plani + 0 urun videosu plani
+# Flow uretimi: 0 adet (8 sn, ikiye bolunur) = 0 kredi
+# dongu: resim · resim · FLOW   (bu urunun tanitim videosu YOK)
+#
+# BU BIR TASLAKTIR. 'prompt:' satirlarindaki <<...>> kismini
+# sahneyi anlatacak sekilde sen doldur. Gerisi hazir.
+#
+# KIYAFET her resim promptunda AYNEN durur; cikarilirsa model
+# her karede baska kiyafet uyduruyor.
+
+# ---------------------------------------------------------------- 1  R
+tur: resim
+kamera: iceri
+yazi: FÜNF JACKEN
+vurgu: cagri 50,40 | -
+prompt: Five different heated jackets laid out side by side on a long dark wooden table under a single soft overhead light, each with its power bank beside it, the man standing behind the table with his hands resting on its edge. Wide shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.

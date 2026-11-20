@@ -150,17 +150,26 @@ FLOW_KUYRUK = ("The jacket is exactly the product in the reference "
                "Its wearer is the man in the person reference image, "
                "but seen from behind, in profile or out of focus — "
                "his face is never clearly visible. "
-               "The camera never stops moving for a single frame. "
-               "Other people appear only as out-of-focus bodies, "
-               "silhouettes or hands. "
-               "Busy, lived-in location with depth and foreground "
-               "clutter, strong directional light, atmosphere in the "
-               "air. Photoreal, cinematic, high production value, "
+               "The camera moves slowly and smoothly on a gimbal, "
+               "never stopping and never fast. The whole frame stays "
+               "in crisp, sharp focus with no motion blur; nothing "
+               "passes close to the lens and nothing crosses in front "
+               "of the jacket. "
+               "Other people stay in the background, small and calm. "
+               "Lived-in location with depth, strong directional "
+               "light, atmosphere in the air. "
+               "Photoreal, cinematic, high production value, "
                "16:9, 8 seconds. The man matches the first reference "
                "image, the product matches the second reference image. "
                "No text, no letters, no numbers anywhere, and no logos, "
                "badges, seals, emblems or stickers anywhere, on the "
                "product or in the frame.")
+
+# 04'TE DEGISTI: "kamera hizli kossun, onunden insanlar/otlar gecsin"
+# Flow'da hareket bulanikligi yapiyordu; 03 finalinde mağaza ve tarla
+# cekimlerinin ilk saniyeleri atildi. Kullanici: "bana bir daha bulanik
+# video gonderme". Kamera yavas ve akici, kadraj net, lensin onunden
+# hicbir sey gecmiyor.
 
 # Flow videosu ortadan bolunup IKI plan olacak. Iki yari ayri ayri
 # anlamli olmali, yoksa ikisi ayni cekimin devami gibi duruyor ve goz
