@@ -131,6 +131,27 @@ yani yapışık her zaman yazılı plana denk gelir.
 Eğri yumuşak gir-çık (`bezier(0.6, 0, 0.3, 1)`): hızlı başlayıp
 yavaşlayan eğri itmeyi "fırlatma" gibi gösteriyordu.
 
+### Her videoya özel animasyon (KURAL, 2026-11-21)
+
+Kullanıcının kuralı: **"her videoya uygun animasyon üretilecek."**
+Hazır, genel grafiklerle (ok, kota, zoom kutusu) yetinilmez; her
+videonun kendi konusunu ÇİZEN animasyonlar o video için tasarlanır.
+
+Nasıl:
+- Promt yazılırken, metin okunarak kurulur — üretimden ÖNCE.
+  Hazır çekim (Pexels/Pixabay) seçimiyle aynı anda planlanır.
+- Animasyon bir şeyi işaret etmez, anlatılanı kendisi gösterir.
+  Örnek (heated jacket): batarya dolumu + sayan Wh, "59 Wh 15
+  bölgeye bölünür" çubuğu, süre sayacı, termometre, bölgelerin
+  yanması. Başka konuda başka şey: elektrikli şömine için alev
+  seviyesi, ısıtıcı için oda ısınma haritası, vb.
+- Part başına 4-5 tane, yalnız o söz söylenirken.
+- Genel işaretçi (ok/kota/zoom) YALNIZ kadrajda gerçekten
+  gösterilecek bir parça varsa (kumanda, düğme, batarya yuvası).
+- Yeni animasyon `animasyon/src/` altına bileşen olarak yazılır,
+  bir sonraki videoda uygunsa tekrar kullanılır ama körü körüne
+  kopyalanmaz.
+
 ### Ekran yazısı
 
 - **2-3 kelime.** Uzun yazıda `SahneYazi.tsx` puntoyu 72'den 48'e,
