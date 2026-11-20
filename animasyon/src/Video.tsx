@@ -201,7 +201,10 @@ export const GECIS_KARE = 13;
  * Ikisi sirayla doner: bir yapisik, bir yumusak.
  * Sure ikisinde de YAVAS — kullanicinin alti cizili sarti.
  */
-const YAPISIK_SURE = 0.95;
+/* 0,95 -> 1,8 sn. Kullanici: "gozle takip edilecek kadar yavas,
+ * bir resim digerini getirmeli". 0,95'te itme okunuyordu ama goz
+ * gelen resmi ve ustundeki yaziyi izleyemiyordu. */
+const YAPISIK_SURE = 1.8;
 const YUMUSAK_SURE = 0.80;
 
 /* Gecis yonleri: yukari, asagi, sola, saga — sirayla doner.
@@ -211,9 +214,24 @@ const YON: [number, number][] = [
   [0, -100], [0, 100], [-100, 0], [100, 0],
 ];
 
-export const planYapisikMi = (sira: number) => sira % 2 === 1;
+/* YAPISIK = CIFT SIRALI PLAN. Yazi da cift sirali planlarda
+ * (plan_kur.yazi_vurgu_ayir). Eskiden yapisik tek siradaydi ve yazi
+ * hicbir zaman itilen resimle birlikte gelmiyordu — kullanicinin
+ * "resim gelirken yazi da beraberinde gelmeli" istegi bu yuzden
+ * hic olmuyordu.
+ *
+ * HER YAZILI PLANDA DEGIL, IKISINDE BIR. Kullanici: "hep ayni
+ * degil, bazi gecisleri boyle yap, cesitlerden biri". Yazili planlar
+ * cift sirada; bunlarin yarisi (2, 6, 10...) yavas itmeyle gelir ve
+ * yazi resmin ustunde tasinir, digerleri (4, 8, 12...) yumusak gelir
+ * ve yazi kendi animasyonunu oynatir (daktilo, perde, kelime...).
+ * Yazisiz planlar hep yumusak. Sonuc: dort gecisten biri yavas itme. */
+export const planYapisikMi = (sira: number) => sira % 4 === 2;
+/* Yon, kacinci YAPISIK gecis oldugundan okunur — plan sirasindan
+ * degil. Yapisik dort planda bir oldugu icin sira/2 kullanilirsa
+ * hep ayni iki yon geliyordu. */
 export const planYon = (sira: number): [number, number] =>
-  YON[Math.floor(sira / 2) % YON.length];
+  YON[Math.floor(sira / 4) % YON.length];
 
 /* YAZI–GORUNTU BAGI — dort kalip, sirayla:
  *  0 birlikte  : yazi goruntuyle AYNI ANDA girer (gecikme yok)
@@ -278,7 +296,7 @@ export const PlanSahne: React.FC<{
   // GIRIS: kendi gecisinin yonunden kayarak gelir. Kaydiran gecis
   // SOLMAZ — solunca kayma okunmuyor, "bulanik bir sey oldu" oluyor.
   const g = ilk ? 1 : interpolate(frame, [0, GECIS_KARE], [0, 1],
-    { easing: Easing.bezier(0.22, 0.72, 0.2, 1),
+    { easing: Easing.bezier(0.6, 0, 0.3, 1),
       extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   // CIKIS: plan kendi suresinin sonunda, BIR SONRAKI plan ustune
@@ -295,7 +313,7 @@ export const PlanSahne: React.FC<{
   const cikisBas = Math.max(0, durationInFrames - cikisKare);
   const c = sonMu || !sonrakiYapisik ? 0
     : interpolate(frame, [cikisBas, durationInFrames], [0, 1],
-        { easing: Easing.bezier(0.22, 0.72, 0.2, 1),
+        { easing: Easing.bezier(0.6, 0, 0.3, 1),
           extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   // Giren: -yon'dan 0'a. Cikan: 0'dan +yon'a. Ayni vektor, yapisik.
@@ -767,9 +785,20 @@ export const PlanSahne: React.FC<{
         const kalip = YAZI_KALIP[sira % YAZI_KALIP.length];
         const kalipGecikme = [0, 0, planGecisKare(sira, fps) + S(0.15),
                               S(1.1)][kalip];
+        /* YAPISIK PLANDA YAZI RESMIN USTUNDE GELIR. Kullanici:
+           "resim gelirken yazi da beraberinde gelmeli". Yazi bu
+           AbsoluteFill'in icinde cizildigi icin planin kayma
+           donusumunu zaten tasiyor; yeter ki ilk kareden gorunur
+           olsun ve kendi giris animasyonunu oynatmasin — yoksa iki
+           hareket ust uste biner. Soze oturan yazida (yazi.bas)
+           capa onceliklidir. */
+        const yapisikPlan = planYapisikMi(sira) && !ilk;
         const gecikme = p.yazi.bas != null
           ? Math.min(S(p.yazi.bas), Math.max(0, durationInFrames - S(1.5)))
+          : yapisikPlan ? 0
           : Math.min(kalipGecikme, Math.max(0, durationInFrames - S(1.6)));
+        const yaziHareket = (yapisikPlan && p.yazi.bas == null)
+          ? "yapisik" : ((p.yazi.hareket as YaziHareket) ?? "kayan");
         return (
           <SahneYazi
             metin={p.yazi.metin}
@@ -778,7 +807,7 @@ export const PlanSahne: React.FC<{
             hedef={hedefNokta}
             fontNo={p.yazi.fontNo ?? 0}
             renkNo={p.yazi.renkNo ?? 0}
-            hareket={(p.yazi.hareket as YaziHareket) ?? "float_in"}
+            hareket={yaziHareket as YaziHareket}
             sira={p.yazi.sira ?? 0}
             bas={gecikme}
             sure={Math.max(S(1.2), durationInFrames - gecikme - S(0.3))}

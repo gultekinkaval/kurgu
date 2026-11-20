@@ -106,15 +106,26 @@ Bunların hepsi kullanıcının izleyip itiraz etmesiyle oluştu.
 
 ### Geçişler
 
-- **Hepsi yavaş.** Yapışık 0,95 sn, yumuşak 0,80 sn. Daha hızlısı
-  "kırpışma" gibi duruyor, göz yakalamıyor.
-- **Bir yapışık, bir yumuşak**, sırayla.
-- **Yapışıkta iki görüntü aynı vektörde birlikte kayar.** Giden
-  tamamen çıkar, gelen tam arkasından girer. Giden bir yöne gelen
-  başka yöne giderse "karman çorman" görünüyor — bu birebir
-  kullanıcının sözü.
-- **Yön çeşitlenir** (yukarı, aşağı, sola, sağa) ama **bir geçişin
-  içinde değişmez.**
+İki çeşit var, dört geçişten biri **yavaş itme**, gerisi yumuşak.
+
+- **Yavaş itme (yapışık)** — 1,8 sn, **gözle takip edilecek kadar
+  yavaş.** Bir resim diğerini iterek getirir: giden tamamen çıkar,
+  gelen tam arkasından girer, ikisi aynı vektörde birlikte kayar.
+  **Yazı gelen resmin üstünde onunla birlikte gelir** — kendi giriş
+  animasyonunu oynatmaz, resmi taşır. Yön dört şekilde döner
+  (yukarı, aşağı, sola, sağa) ama bir geçişin içinde değişmez; giden
+  bir yöne gelen başka yöne giderse "karman çorman" görünüyor.
+- **Yumuşak** — 0,8 sn. Kaydırma yok; önceki solarken yeni hafifçe
+  ölçekten oturur. Bu planlarda yazı kendi animasyonunu oynatır
+  (daktilo, perde, kelime...).
+
+Kullanıcının sözleri: "hepsi yavaş", "bir resim diğerini getirmeli,
+yazı da beraberinde gelmeli", ama "hep aynısı değil, çeşitlerden
+biri". Yapışık plan `sira % 4 == 2`; yazılı planlar çift sırada,
+yani yapışık her zaman yazılı plana denk gelir.
+
+Eğri yumuşak gir-çık (`bezier(0.6, 0, 0.3, 1)`): hızlı başlayıp
+yavaşlayan eğri itmeyi "fırlatma" gibi gösteriyordu.
 
 ### Ekran yazısı
 

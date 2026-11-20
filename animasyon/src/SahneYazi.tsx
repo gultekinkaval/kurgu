@@ -15,7 +15,8 @@ import { SAHNE_FONTLARI, SAHNE_RENKLERI } from "./Katmanlar";
  * ==================================================================== */
 
 export type YaziHareket =
-  "daktilo" | "perde" | "kelime" | "bulanik" | "sikisma" | "kayan";
+  "daktilo" | "perde" | "kelime" | "bulanik" | "sikisma" | "kayan"
+  | "yapisik";
 
 export const YAZI_HAREKETLERI: YaziHareket[] = [
   "daktilo", "perde", "kelime", "bulanik", "sikisma", "kayan",
@@ -154,7 +155,12 @@ const HEDEF_PUNTO = 80;
   }
   const kelimeAdet = kn + 1;
 
-  if (hareket === "daktilo") {
+  if (hareket === "yapisik") {
+    // Kendi hareketi yok: resimle birlikte kayarak gelir (planin
+    // donusumunu tasiyor). Ilk kareden tam gorunur; cikista da
+    // resimle gider, solmaz.
+    gorunurluk = 1;
+  } else if (hareket === "daktilo") {
     const giren = Math.floor(t / 0.055) + 1;
     const cikan = pout > 0
       ? Math.ceil(harfler.length * (1 - yum(pout))) : harfler.length;
