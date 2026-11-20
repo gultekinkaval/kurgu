@@ -108,11 +108,15 @@ Bunların hepsi kullanıcının izleyip itiraz etmesiyle oluştu.
 
 İki çeşit var, dört geçişten biri **yavaş itme**, gerisi yumuşak.
 
-- **Yavaş itme (yapışık)** — 1,8 sn, **gözle takip edilecek kadar
+- **Yavaş itme (yapışık)** — 2,6 sn, **gözle takip edilecek kadar
   yavaş.** Bir resim diğerini iterek getirir: giden tamamen çıkar,
   gelen tam arkasından girer, ikisi aynı vektörde birlikte kayar.
-  **Yazı gelen resmin üstünde onunla birlikte gelir** — kendi giriş
-  animasyonunu oynatmaz, resmi taşır. Yön dört şekilde döner
+  **Yazı gelen resmin üstünde onunla birlikte gelir, ama durmaz:**
+  plan boyunca yavaşça resmin aşağısına kayar, itme bitince üstünden
+  bir kez **sağdan sola parıltı** geçer (kullanıcının tarifi,
+  birebir). Düz gelen yazı "gözüme kötü geldi" dedirtti. Parıltı harf
+  harf renk karıştırarak veriliyor — `background-clip: text` denendi,
+  harfler ayrı katman olduğu için yazı parlayacağına karardı. Yön dört şekilde döner
   (yukarı, aşağı, sola, sağa) ama bir geçişin içinde değişmez; giden
   bir yöne gelen başka yöne giderse "karman çorman" görünüyor.
 - **Yumuşak** — 0,8 sn. Kaydırma yok; önceki solarken yeni hafifçe

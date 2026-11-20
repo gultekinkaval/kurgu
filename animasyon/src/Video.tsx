@@ -201,10 +201,10 @@ export const GECIS_KARE = 13;
  * Ikisi sirayla doner: bir yapisik, bir yumusak.
  * Sure ikisinde de YAVAS — kullanicinin alti cizili sarti.
  */
-/* 0,95 -> 1,8 sn. Kullanici: "gozle takip edilecek kadar yavas,
+/* 0,95 -> 1,8 -> 2,6 sn ("daha yavas"). Kullanici: "gozle takip edilecek kadar yavas,
  * bir resim digerini getirmeli". 0,95'te itme okunuyordu ama goz
  * gelen resmi ve ustundeki yaziyi izleyemiyordu. */
-const YAPISIK_SURE = 1.8;
+const YAPISIK_SURE = 2.6;
 const YUMUSAK_SURE = 0.80;
 
 /* Gecis yonleri: yukari, asagi, sola, saga — sirayla doner.

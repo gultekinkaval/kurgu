@@ -144,6 +144,7 @@ const HEDEF_PUNTO = 80;
   let bulanik = 0;
   let ekAralik = 0;
   let perde: string | undefined;
+  let parilti = -1;          // 0..1 arasi: sagdan sola parlama ilerlemesi
   const tabanAci = 0;
 
   // Harfin kacinci kelimede oldugu — "kelime" bicimi icin
@@ -156,9 +157,17 @@ const HEDEF_PUNTO = 80;
   const kelimeAdet = kn + 1;
 
   if (hareket === "yapisik") {
-    // Kendi hareketi yok: resimle birlikte kayarak gelir (planin
-    // donusumunu tasiyor). Ilk kareden tam gorunur; cikista da
-    // resimle gider, solmaz.
+    /* Kullanicinin tarifi, birebir: "yazi resimle gelsin ama
+       durmasin, resmin asagisina kaysin, sagdan sola parlasin."
+       - Resimle gelir: planin donusumunu tasiyor, ilk kareden gorunur.
+       - Durmaz: plan boyunca yavasca asagi kayar (dogrusal, ivmesiz;
+         ivme olunca "dustu" gibi duruyor).
+       - Parlar: itme bittikten sonra bir kez, sagdan sola, 1,3 sn.
+       Ilk denemede yazi kipirdamadan geliyordu ("duz, gozume kotu
+       geldi"); ikincisinde soldan aciliyordu, o da istenen degildi. */
+    dy = 8 + (t / Math.max(d, 0.1)) * 150;
+    const pb = 2.1, ps = 1.3;
+    if (t >= pb && t <= pb + ps) parilti = (t - pb) / ps;
     gorunurluk = 1;
   } else if (hareket === "daktilo") {
     const giren = Math.floor(t / 0.055) + 1;
@@ -325,6 +334,7 @@ const HEDEF_PUNTO = 80;
             filter: bulanik > 0.2 ? `blur(${bulanik.toFixed(1)}px)` : undefined,
             clipPath: perde,
             color: KUTULU ? kutuRenk : renk.yazi,
+            // parilti harf harf veriliyor, asagida (span rengi).
             textShadow: KUTULU ? "0 4px 10px rgba(0,0,0,0.65)" : isima,
             lineHeight: 1.08,
             // kutu: koyu zemin + solda renkli cubuk
@@ -359,6 +369,26 @@ const HEDEF_PUNTO = 80;
                 display: "inline-block",
                 transform: harfKaydir ? `translateY(${harfKaydir[i]}px)` : undefined,
                 opacity: harfSolma ? Math.max(0, Math.min(1, harfSolma[i])) : 1,
+                /* PARILTI — harf harf, sagdan sola gecen isik.
+                   Once background-clip:text denendi: harfler ayri
+                   katman (inline-block + transform) oldugu icin arka
+                   plan onlara kirpilmadi, dolgu saydam kaldi ve koyu
+                   golge gorundu — yazi parlayacagina KARARDI. */
+                ...(parilti >= 0 ? (() => {
+                  const n = Math.max(1, harfler.length - 1);
+                  const on = 1 - parilti;               // 1 -> 0: sagdan sola
+                  const b = Math.max(0, 1 - Math.abs(i / n - on) / 0.2);
+                  if (b <= 0) return {};
+                  const m = (renk.yazi.match(/\d+/g) || ["255","196","74"]).map(Number);
+                  const k = b * 0.85;
+                  const r = Math.round(m[0] + (255 - m[0]) * k);
+                  const gg = Math.round(m[1] + (250 - m[1]) * k);
+                  const bl = Math.round(m[2] + (232 - m[2]) * k);
+                  return {
+                    color: `rgb(${r},${gg},${bl})`,
+                    textShadow: `0 0 ${Math.round(18 * b)}px rgba(255,236,190,${(0.9 * b).toFixed(2)})`,
+                  };
+                })() : {}),
               }}
             >
               {h}
