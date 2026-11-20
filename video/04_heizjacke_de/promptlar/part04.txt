@@ -124,7 +124,7 @@ tur: resim
 kamera: yukari
 yazi: WINDABWEISEND
 vurgu: cagri 50,40 | -
-prompt: The man stands on a windy bridge, the jacket fabric pressed flat by the wind, his posture relaxed. Medium wide shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+prompt: The man stands at the railing of a city bridge on a cold windy day, the jacket zipped to the collar, hands in his pockets, relaxed, grey river and city behind him. Medium wide shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 17  R
 tur: resim
@@ -197,7 +197,7 @@ tur: resim
 kamera: soldan
 yazi: XS ODER S?
 vurgu: cagri 50,40 | -
-prompt: The man holds the jacket against himself in front of a mirror, checking the fit at the shoulders. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+prompt: The man, wearing the jacket zipped, stands in front of a tall bedroom mirror and tugs the jacket's hem down with both hands to check the fit at the shoulders; one man, one jacket, no second jacket anywhere, he has exactly two arms and two hands. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 27  F
 tur: flow

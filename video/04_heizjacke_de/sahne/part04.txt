@@ -14,7 +14,7 @@
 13 ;; SILBERFUTTER ;; cagri 50,40 | - ;; The man opens the front of the jacket to show the silver reflective lining inside, soft studio light catching the metallic sheen. Medium close shot
 14 ;; 100 % NYLON ;; cagri 50,40 | - ;; Close shot of the man's hand running over the smooth outer shell of the jacket, light raking across the quilted panels
 15 ;; KAPUZE AB ;; cagri 50,40 | - ;; the camera glides slowly around the man in a quiet hallway as he unzips the hood from the collar of the heated jacket and tucks it under his arm
-16 ;; WINDABWEISEND ;; cagri 50,40 | - ;; The man stands on a windy bridge, the jacket fabric pressed flat by the wind, his posture relaxed. Medium wide shot
+16 ;; WINDABWEISEND ;; cagri 50,40 | - ;; The man stands at the railing of a city bridge on a cold windy day, the jacket zipped to the collar, hands in his pockets, relaxed, grey river and city behind him. Medium wide shot
 17 ;; 1,37 KG ;; cagri 50,40 | - ;; The man holds the jacket up by the collar with one hand at arm's length, easily, in a bright room. Medium shot
 18 ;; 10.000 MAH ;; cagri 50,40 | - ;; the camera moves slowly across a wooden table where two slim power banks lie side by side, then rises to the man in the heated jacket looking down at them
 19 ;; 3,7 V STATT 5 V ;; mah 6,20 | 10000|3,7|10000|5|GLEICHE MAH? ;; Close shot of the man holding one power bank in each hand, comparing them, his eyes moving between the two
@@ -24,7 +24,7 @@
 23 ;; NUR LAUFZEIT ;; cagri 50,40 | - ;; The man checks his watch on a cold station staircase, the jacket zipped to the chin. Medium shot
 24 ;; AKKU RAUS ;; cagri 50,40 | - ;; the camera glides slowly through a bright laundry room and stops on the man pulling the power bank out of the jacket's inner pocket in front of an open washing machine
 25 ;; ZUM ZWEITEN MAL ;; cagri 50,40 | - ;; The man drops the jacket into a washing machine drum, the power bank set aside on the counter. Medium shot
-26 ;; XS ODER S? ;; cagri 50,40 | - ;; The man holds the jacket against himself in front of a mirror, checking the fit at the shoulders. Medium shot
+26 ;; XS ODER S? ;; cagri 50,40 | - ;; The man, wearing the jacket zipped, stands in front of a tall bedroom mirror and tugs the jacket's hem down with both hands to check the fit at the shoulders; one man, one jacket, no second jacket anywhere, he has exactly two arms and two hands. Medium shot
 27 ;; GRÖSSENTABELLE ;; cagri 50,40 | - ;; the camera moves slowly across a desk with a measuring tape and a laptop and finds the man in the heated jacket measuring his chest with the tape
 28 ;; KEINE GARANTIE ;; cagri 50,40 | - ;; The man reads the product page on a tablet at a café table, the jacket hanging on the back of his chair. Medium close shot
 29 ;; GEWÄHRLEISTUNG GILT ;; cagri 50,40 | - ;; The man nods slightly and puts the tablet down, the café window cold and grey behind him. Close shot
