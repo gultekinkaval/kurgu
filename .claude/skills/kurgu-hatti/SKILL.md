@@ -112,7 +112,7 @@ Bunların hepsi kullanıcının izleyip itiraz etmesiyle oluştu.
   yavaş.** Bir resim diğerini iterek getirir: giden tamamen çıkar,
   gelen tam arkasından girer, ikisi aynı vektörde birlikte kayar.
   **Yazı gelen resmin üstünde onunla birlikte gelir, ama durmaz:**
-  plan boyunca yavaşça resmin aşağısına kayar, itme bitince üstünden
+  **resim durduktan SONRA** yavaşça aşağı kayar (itme sırasında kayarsa resim yukarı giderken yazı aşağı gider, hareketler çarpışır — kullanıcı bunu düzeltti), resim durunca üstünden
   bir kez **sağdan sola parıltı** geçer (kullanıcının tarifi,
   birebir). Düz gelen yazı "gözüme kötü geldi" dedirtti. Parıltı harf
   harf renk karıştırarak veriliyor — `background-clip: text` denendi,

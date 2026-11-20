@@ -165,8 +165,15 @@ const HEDEF_PUNTO = 80;
        - Parlar: itme bittikten sonra bir kez, sagdan sola, 1,3 sn.
        Ilk denemede yazi kipirdamadan geliyordu ("duz, gozume kotu
        geldi"); ikincisinde soldan aciliyordu, o da istenen degildi. */
-    dy = 8 + (t / Math.max(d, 0.1)) * 150;
-    const pb = 2.1, ps = 1.3;
+    /* DUZELTME (kullanici): "resim dursun, YAZI SONRA asagi kaysin".
+       Ilk halinde yazi resim daha kayarken asagi inmeye basliyordu:
+       resim yukari giderken yazi asagi gidince iki hareket carpisti.
+       Simdi itme boyunca yazi resme yapisik ve hareketsiz; resim
+       DURDUKTAN sonra (2,6 sn = Video.tsx YAPISIK_SURE) asagi kayar.
+       Henuz ornekle dogrulanmadi. */
+    const itme = 2.6;
+    dy = t < itme ? 0 : ((t - itme) / Math.max(d - itme, 0.1)) * 150;
+    const pb = itme, ps = 1.3;
     if (t >= pb && t <= pb + ps) parilti = (t - pb) / ps;
     gorunurluk = 1;
   } else if (hareket === "daktilo") {
