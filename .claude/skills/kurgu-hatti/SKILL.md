@@ -137,6 +137,13 @@ yavaşlayan eğri itmeyi "fırlatma" gibi gösteriyordu.
 
 ### Her videoya özel animasyon (KURAL, 2026-11-21)
 
+**KULLANICIYA VERİLEN DOSYA `uret\` KLASÖRÜDÜR.** Promptlar bitince
+`hat\prompt_doku.py <klasör> --hepsi` çalıştır: `uret\<bölüm>_RESIM.txt`
+ve `_VIDEO.txt` yalnız numara + prompt içerir, kullanıcı komple
+kopyalayıp yapıştırıyor. `promptlar\` makinenin dosyası (tür, kamera,
+yazı, vurgu karışık); kullanıcıya onu gösterme (04'te gösterildi,
+"önceki gibi sadece sayı ve prompt yaz" dedi).
+
 **PROMPT AŞAMASININ BİTİŞ ŞARTI.** Promptlar teslim edilmeden önce
 `video/<klasör>/promptlar/ANIMASYON_PLANI.md` yazılmış olmalı: bu
 videoya özel 4-5 animasyon, hangi partta hangi sözde girdiği, bileşen
