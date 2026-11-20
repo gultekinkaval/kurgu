@@ -211,7 +211,7 @@ def vurgu_bantla(planlar: list[dict]) -> list[dict]:
     return planlar
 
 
-def yazi_vurgu_ayir(planlar: list[dict]) -> list[dict]:
+def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False) -> list[dict]:
     """Bir planda YA yazi YA animasyon olur, ikisi birden olmaz.
 
     03'un part05'i boyle cikti: 41 planin hepsinde hem ekran yazisi
@@ -264,8 +264,10 @@ def yazi_vurgu_ayir(planlar: list[dict]) -> list[dict]:
     # YAZI, BIR PLAN SADECE GORUNTU olarak kaliyor. Kullanici "her
     # resimde tek yazi ya da tek animasyon" demisti; ok gidince
     # "animasyon" yerine planin kendi kayma hareketi geciyor.
+    # HOOK MUAF (04): kullanici "17-18 sn tek cumle olmaz, en 2-3 yerde
+    # yazi" dedi; hook'ta her plan yazisini korur.
     for i, p in enumerate(planlar):
-        if i % 2 == 1 and not p.get("vurgu"):
+        if i % 2 == 1 and not p.get("vurgu") and not hepsiYazili:
             p["yazi"] = None
 
     for i, p in enumerate(planlar):
@@ -552,7 +554,7 @@ def planlari_kur(kayitlar, hedefler, bas, bit, bolumAdi,
         })
         t0 = t1
 
-    planlar = yazi_vurgu_ayir(vurgu_bantla(planlar))
+    planlar = yazi_vurgu_ayir(vurgu_bantla(planlar), hepsiYazili=(bolumAdi == "hook"))
 
     if uyusmaz:
         print(f"    ! dongu ile prompt uyusmuyor ({len(uyusmaz)}):")
