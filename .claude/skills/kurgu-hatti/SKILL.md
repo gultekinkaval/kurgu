@@ -39,6 +39,10 @@ oturdu" raporu verdim, videoda hiçbiri tutmuyordu — çapayı buluyordum
 ama yazının nereye düştüğüne bakmıyordum. Teslimden önce kareyi aç,
 gözünle bak.
 
+**Render'a girmeden sor.** Kullanıcı açıkça "render et" demediyse
+render başlatma. Uzun sürecek bir işe başlamadan önce ne yaptığını ve
+ne kadar süreceğini söyle — uzun sessizlikte render'a girdin sanıyor.
+
 **Uzun işi arka plana al.** Efekt ve render 10-20 dakika sürer,
 `run_in_background` ile çalıştır. Kısa kontrol için `render.py --bas
 --bit` ile 3-15 saniyelik örnek çıkar, tam render bekleme.
