@@ -213,7 +213,8 @@ beğenilmedi. Şimdi iki tarz sırayla döner (`SahneYazi.tsx`, `TARZ`):
 
 Kullanıcı: "ardarda 6 görsele hiçbir şey yok, böyle olmaz; 2 görüntüde
 bir boşluk olsun, çeşitlendir". `plan_kur` her 3. planı boş bırakır
-(grafik yoksa); senkrondan sonra `hatitim.py <klasör> <bölüm>` art
+(grafik yoksa); senkrondan sonra `hat
+itim.py <klasör> <bölüm>` art
 arda iki boşu doldurur, sonra `yazi` aşaması yeniden çalışır. Sıra:
 plan → yazi → senkron → ritim → yazi. İçerik grafikleri (cubuk,
 karsilastirma, akku, laufzeit, thermo, zonen, mah) yazıya karşı
@@ -295,6 +296,16 @@ gidiyor, kol kopuyor, zeminde leke kalıyordu.
 ---
 
 ## 5. Bilinen tuzaklar
+
+**Bir özelliği kapatınca verdiğini geri koy.** 04'te derinlik efekti
+kapatıldı; efektle gelen kamera hareketi (güçlü), ışık hüzmesi ve
+vinyet de gitti, kullanıcıya söylenmedi. Kullanıcı "resimler kaymıyor,
+ışık hüzmesi nerde" dedi. Şimdi düz resimde: güçlü KAMERA hareketi
+(Video.tsx, kenar açılmaz kuralıyla), çapraz sıcak hüzme + vinyet.
+
+**Hareketi ölçerken üst katmanları dışla.** Faz korelasyonu tüm karede
+yapılınca sabit yazılar/etiket 0 kayma gösterdi; ortadan kırpınca
+gerçek değer çıktı. Ölçüm: kare ortası, ORB + estimateAffinePartial2D.
 
 **`public\plan.json`'u kopyalamayı unutma.** `remotion still` ile kare
 çekerken `render.py` çalışmadığı için plan dosyası güncellenmez; eski

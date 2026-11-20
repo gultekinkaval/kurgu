@@ -162,14 +162,15 @@ export type PlanDosyasi = {
 // Daha uzun planlarda hareket otomatik yayilir, bu yuzden plan suresi
 // 5-6 sn'yi gecmemeli.
 const KAMERA: Record<string, { a0: number; a1: number; dx: number; dy: number }> = {
-  iceri:       { a0: 1.02, a1: 1.20, dx: -34, dy: 10 },
-  disari:      { a0: 1.20, a1: 1.02, dx: 30, dy: -8 },
-  yanlamasina: { a0: 1.10, a1: 1.16, dx: 96, dy: 4 },
-  yukari:      { a0: 1.06, a1: 1.17, dx: -10, dy: 54 },
-  // Duz resimde yan kayma (efekt klibi olmayan plan). Olcek kaymanin
-  // kenarda bosluk birakmamasi icin yeterli: 1,10 -> 96 px pay.
-  soldan:      { a0: 1.10, a1: 1.12, dx: 70, dy: 0 },
-  sagdan:      { a0: 1.10, a1: 1.12, dx: -70, dy: 0 },
+  // 04'TE GUCLENDI: duz resimde hareket 3 sn'de %5'ti, kullanici
+  // "resimler kaymiyor" dedi. Kural: (olcek-1)/2*kenar >= |kayma|*olcek,
+  // yani hicbir an resmin kenari acilmaz.
+  iceri:       { a0: 1.00, a1: 1.25, dx: -50, dy: 15 },
+  disari:      { a0: 1.25, a1: 1.04, dx: 18, dy: -6 },
+  yanlamasina: { a0: 1.14, a1: 1.20, dx: 150, dy: 6 },
+  yukari:      { a0: 1.10, a1: 1.24, dx: -12, dy: 90 },
+  soldan:      { a0: 1.18, a1: 1.20, dx: 130, dy: 0 },
+  sagdan:      { a0: 1.18, a1: 1.20, dx: -130, dy: 0 },
 };
 
 const YAZI_RENK: Record<string, string> = {
@@ -258,7 +259,12 @@ export const PlanSahne: React.FC<{
   const { fps, durationInFrames } = useVideoConfig();
   const k = KAMERA[p.kamera] ?? KAMERA.iceri;
 
-  const t = interpolate(frame / Math.max(1, durationInFrames), [0, 1], [0, 1], {
+  // HAREKET PLANIN KENDI SURESINE GORE (04). useVideoConfig().durationInFrames
+  // burada BUTUN kompozisyonun boyuydu; t ~0 kaliyor, duz resim hic
+  // kaymiyordu (efekt klibinde hareket klibin icinde oldugu icin
+  // gorunmuyordu). Kullanici: "resimler kaymiyor hareket etmiyor".
+  const planKare = Math.max(1, Math.round((p.bit - p.bas) * fps));
+  const t = interpolate(frame / planKare, [0, 1], [0, 1], {
     easing: yum,
   });
   const aOlcek = interpolate(t, [0, 1], [k.a0, k.a1]);
@@ -376,6 +382,24 @@ export const PlanSahne: React.FC<{
                  : p.gorsel && p.gorsel.includes("/") ? `hazir/${p.gorsel}`
                  : `hazir/tam_${kok}.png`)}
                style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </AbsoluteFill>
+      ) : null}
+
+      {/* ISIK HUZMESI + VINYET (duz resim planlari). Derinlik efektiyle
+          birlikte gitmisti; kullanici "isik huzmesi nerde" dedi. Resim
+          kesilmez: huzme butun karenin uzerinden capraz suzulur. */}
+      {!p.efekt && !p.klip && kok ? (
+        <AbsoluteFill style={{ pointerEvents: "none" }}>
+          <AbsoluteFill style={{
+            mixBlendMode: "screen",
+            opacity: 0.9,
+            background: `linear-gradient(115deg, rgba(255,190,110,0) ${(-30 + t * 70).toFixed(1)}%, ` +
+              `rgba(255,190,110,0.45) ${(-12 + t * 70).toFixed(1)}%, rgba(255,214,150,0.6) ${(-4 + t * 70).toFixed(1)}%, ` +
+              `rgba(255,190,110,0.42) ${(4 + t * 70).toFixed(1)}%, rgba(255,190,110,0) ${(22 + t * 70).toFixed(1)}%)`,
+          }} />
+          <AbsoluteFill style={{
+            background: "radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)",
+          }} />
         </AbsoluteFill>
       ) : null}
 

@@ -111,7 +111,10 @@ export const AkkuDisplay: React.FC<{ yer: Nokta; parca: string[]; bas: number; s
           </svg>
           <div style={{ fontFamily: FONT, fontVariationSettings: SIKI, fontSize: 52,
             color: "rgba(255,255,255,0.98)", textShadow: golge, lineHeight: 1 }}>
-            {Math.round(A(6, 30, 0, dolu * 25) - (1 - bosalma) * 25 * 0.75)}%
+            {Math.round([0, 1, 2, 3].reduce((top, i) => {
+              const yan = A(6 + i * 6, 14 + i * 6, 0, 1) * (i < dolu ? 1 : 0);
+              return top + 25 * (i === dolu - 1 ? yan * (0.44 + 0.56 * bosalma) : yan);
+            }, 0))}%
           </div>
         </div>
         {parca[2] && <div style={{ fontFamily: FONT, fontVariationSettings: ORTA, fontSize: 18,
