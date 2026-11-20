@@ -152,6 +152,22 @@ Nasıl:
   bir sonraki videoda uygunsa tekrar kullanılır ama körü körüne
   kopyalanmaz.
 
+### Yazı–ses senkronu (KURAL, 2026-11-21)
+
+**Her partta 4-5 yazı, o söz söylenirken ekrana gelir — özellikle
+önemli bir şey söylendiğinde.** Yazıyla da olabilir, içerik
+animasyonuyla da (batarya dolumu vb. aynı kelime zamanına bağlanır).
+
+- `yazi_senkron.py --capa-sayisi 5` (varsayılan). Hepsini söze
+  oturtmak ekranı tekrar eden altyazıya çeviriyordu; 2-3 de azdı.
+- **Önemli söz öncelikli:** sayı taşıyan yazı öne geçer. Promt
+  yazarken bir yazının başına **`!`** koy → o yazı zorla söze oturur,
+  `!` ekranda görünmez. Her partın 1-2 kilit iddiasını böyle işaretle.
+- Söz yazının kendi planı dışında söyleniyorsa ve o plan **boşsa**
+  (yazı da grafik de yok) yazı oraya taşınır. Dolu plana taşımak
+  zincirleme kayma yapıyordu.
+- Kontrol: `scratchpad\senkron_denetle.py`.
+
 ### Ekran yazısı
 
 - **2-3 kelime.** Uzun yazıda `SahneYazi.tsx` puntoyu 72'den 48'e,

@@ -105,11 +105,12 @@ def main() -> int:
     ap.add_argument("klasor")
     ap.add_argument("--bolum", default=None)
     ap.add_argument("--esik", type=float, default=0.34)
-    ap.add_argument("--capa-sayisi", dest="capa_sayisi", type=int, default=3,
-                    help="bolum basina EN COK kac yazi soze oturtulacak. "
-                         "Kullanici 'sadece 2-3 yerde adamin dedigiyle "
-                         "yazi ayni olsun' dedi; hepsini oturtmak metni "
-                         "tekrar eden altyaziya ceviriyordu. 0 = hic.")
+    ap.add_argument("--capa-sayisi", dest="capa_sayisi", type=int, default=5,
+                    help="bolum basina kac yazi soze oturtulacak. "
+                         "Kullanici once 2-3 dedi, sonra (2026-11-21) "
+                         "'her partta 4-5 olmali, ozellikle onemli bir "
+                         "sey soylendiginde' dedi. Hepsini oturtmak "
+                         "metni tekrar eden altyaziya ceviriyordu. 0 = hic.")
     ap.add_argument("--ayrinti", action="store_true")
     a = ap.parse_args()
 
@@ -169,17 +170,74 @@ def main() -> int:
         #    Secim PARTA YAYILIR: bolum esit dilimlere bolunur, her
         #    dilimden en iyi eslesen BIR yazi alinir. Yalniz puana
         #    bakinca ucu de partin ilk on saniyesine toplaniyordu.
+        #    ONEMLI SOZ ONCELIKLI. Kullanici: "ozellikle onemli bir sey
+        #    soylendiginde olmali". Onem iki yerden gelir:
+        #     - Yazi "!" ile baslarsa (promt yazilirken isaretlenir)
+        #       ZORUNLU secilir, "!" ekrandan silinir.
+        #     - Sayi tasiyan yazi (rakam ya da sayi sozcugu) onemli
+        #       sayilir: bu videolarin iddialari sayiyla kuruluyor
+        #       (59 watt-saat, 15 bolge, 4 saat).
         n = len(capalar)
-        secilen = set()
+        SAYI_SOZ = {"one","two","three","four","five","six","seven",
+                    "eight","nine","ten","eleven","twelve","fifteen",
+                    "sixteen","twenty","thirty","forty","fifty","hundred",
+                    "thousand","eins","zwei","drei","vier","fünf","sechs",
+                    "sieben","acht","neun","zehn","elf","zwölf","fünfzehn",
+                    "zwanzig","dreißig","vierzig","fünfzig","hundert",
+                    "tausend"}
+        def onem(i):
+            y, t, puan = capalar[i]
+            m = y["metin"].lower()
+            sayili = bool(re.search(r"\d", m)) or bool(
+                set(re.findall(r"[a-zäöüß]+", m)) & SAYI_SOZ)
+            return puan + (0.6 if sayili else 0.0)
+        zorunlu = set()
+        for i, (y, t, puan) in enumerate(capalar):
+            if y["metin"].lstrip().startswith("!"):
+                y["metin"] = y["metin"].lstrip()[1:].strip()
+                if t is not None:
+                    zorunlu.add(i)
+        # Yalniz KENDI PLANINA oturabilen yazi aday olur: soz, yazinin
+        # planinin icinde (son 1,5 sn haric) soylenmeli. Bunu secimden
+        # sonra kontrol edince bes secilenden ancak ikisi uygulanabiliyordu.
+        planlar = b["planlar"]
+        def hedef_plan(i):
+            """Sozun soylendigi an: kendi plani mi, bos bir plan mi?
+            (planIndeksi, yerelSaniye) ya da None."""
+            t = capalar[i][1]
+            if t is None:
+                return None
+            mutlak = bolumBas + t
+            for k, pl in enumerate(planlar):
+                if pl["bas"] <= mutlak < pl["bit"]:
+                    yerel = mutlak - pl["bas"]
+                    if yerel > (pl["bit"] - pl["bas"]) - 1.5:
+                        return None
+                    kendi = pl is planlarYazili[i]
+                    bos = (not pl.get("yazi")) and (not pl.get("vurgu"))
+                    return (k, yerel) if (kendi or bos) else None
+            return None
+        def oturur(i):
+            return hedef_plan(i) is not None
+        gecerli = [i for i in range(n) if oturur(i)]
+        secilen = {i for i in zorunlu if i in gecerli}
         kac = max(0, a.capa_sayisi)
-        if kac and n:
-            boy = (bolumBit - bolumBas) / kac
-            for d in range(kac):
+        if kac and gecerli and len(secilen) < kac:
+            # Kontenjan parta yayilir: her dilimden en onemli olan...
+            kalan = kac - len(secilen)
+            boy = (bolumBit - bolumBas) / kalan
+            for d in range(kalan):
                 alt, ust = d * boy, (d + 1) * boy
-                aday = [i for i in range(n) if capalar[i][1] is not None
+                aday = [i for i in gecerli if i not in secilen
                         and alt <= capalar[i][1] < ust]
                 if aday:
-                    secilen.add(max(aday, key=lambda i: capalar[i][2]))
+                    secilen.add(max(aday, key=onem))
+            # ...bos kalan dilim olursa kalan kontenjan en onemlilerle dolar.
+            for i in sorted((i for i in gecerli if i not in secilen),
+                            key=onem, reverse=True):
+                if len(secilen) >= kac:
+                    break
+                secilen.add(i)
         zaman = [capalar[i][1] if i in secilen else planBas[i]
                  for i in range(n)]
 
@@ -198,20 +256,36 @@ def main() -> int:
         # oraya donuldu. Senkron artik PLAN ICI KAYMA olarak duruyor:
         # capa o planin suresine dusuyorsa yazi o saniyede girer,
         # dusmuyorsa planin basinda girer. Yazi plan degistirmez.
+        # Soz BASKA bir planda soyleniyorsa ve o plan BOSSA (yazi da
+        # grafik de yok) yazi oraya tasinir. Yalniz bos plana: dolu
+        # plana tasimak zincirleme kaydirma yapiyordu (bir keresinde
+        # butun yazilar bir plan geri kalmisti). Ayni bos plana iki
+        # yazi gitmez.
         b["yazilar"] = []
+        dolanBos = set()
         for i, (y, t, puan) in enumerate(capalar):
             p = planlarYazili[i]
             y.pop("bas", None)
-            if i in secilen and t is not None:
-                yerel = (bolumBas + t) - p["bas"]
-                if 0.0 <= yerel <= (p["bit"] - p["bas"]) - 1.5:
+            hp = hedef_plan(i) if i in secilen else None
+            if hp is not None:
+                k, yerel = hp
+                hedef = planlar[k]
+                if hedef is p:
                     y["bas"] = round(yerel, 2)
+                    p["yazi"] = y
+                    capali += 1
+                elif k not in dolanBos and not hedef.get("yazi"):
+                    dolanBos.add(k)
+                    y["bas"] = round(yerel, 2)
+                    hedef["yazi"] = y
+                    p["yazi"] = None
                     capali += 1
                 else:
+                    p["yazi"] = y
                     serbest += 1
             else:
+                p["yazi"] = y
                 serbest += 1
-            p["yazi"] = y
             if a.ayrinti:
                 im = "SOZE" if y.get("bas") is not None else "plan"
                 print(f"      {im} +{y.get('bas', 0.0):4.1f} sn  "
