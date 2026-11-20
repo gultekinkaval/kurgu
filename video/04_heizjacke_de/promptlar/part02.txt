@@ -1,5 +1,5 @@
 # PART02 — Hecusma Beheizbare Jacke
-# sure: 216.0 sn · 43 slot = 29 resim + 14 Flow plani + 0 urun videosu plani
+# sure: 209.5 sn · 42 slot = 28 resim + 14 Flow plani + 0 urun videosu plani
 # Flow uretimi: 7 adet (8 sn, ikiye bolunur) = 84 kredi
 # dongu: resim · resim · FLOW   (bu urunun tanitim videosu YOK)
 #
@@ -298,16 +298,16 @@ prompt: The heated jacket from the reference image, in use. The shot has two dis
 # ---------------------------------------------------------------- 40  R
 tur: resim
 kamera: yukari
-yazi: RUNDESTE AUSSTATTUNG
+yazi: DIE LETZTE
 vurgu: cagri 50,40 | -
-prompt: The man stands at the trailhead again, fully zipped, hood down, calm and ready. Medium shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+prompt: The man looks over his shoulder down a snowy path, breath visible, late afternoon light. Medium close shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 41  R
 tur: resim
 kamera: sagdan
-yazi: DIE LETZTE
+yazi: MIT ANZEIGE
 vurgu: cagri 50,40 | -
-prompt: The man looks over his shoulder down a snowy path, breath visible, late afternoon light. Medium close shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+prompt: The man opens the car door in the snowy car park at dusk, the interior light glowing. Medium wide shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 42  F
 tur: flow
@@ -316,10 +316,3 @@ yazi: GRÖSSTE ZAHL
 vurgu: cagri 50,40 | -
 # >>> URETIM YOK — f07 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
 prompt: — (f07 ikinci yarisi)
-
-# ---------------------------------------------------------------- 43  R
-tur: resim
-kamera: iceri
-yazi: MIT ANZEIGE
-vurgu: cagri 50,40 | -
-prompt: The man opens the car door in the snowy car park at dusk, the interior light glowing. Medium wide shot. The man is bald with thin-rimmed glasses. He wears the heated jacket from the reference image, zipped, over a grey crew-neck base layer, dark jeans and brown leather boots. Photoreal, cinematic, 16:9. The man matches the first reference image, the product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.

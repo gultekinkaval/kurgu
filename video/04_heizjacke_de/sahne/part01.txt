@@ -1,44 +1,40 @@
-# PART01 — Brimekey · 43 slot · urun videosu 3,9,15,21,27,33,39 · flow 6,12,...,42
+# PART01 — seslendirmeye gore yeniden dizildi (43 -> 39 slot); atilan eski slotlar: [29, 23, 41, 30]
 1 ;; FÜNF STUNDEN ;; karsilastirma 24,62 | BRIMEKEY|5|HECUSMA|4|STD. AUF HOCH ;; A city bus stop at night in falling snow, the shelter glowing. The man stands in the heated jacket, zipped to the chin, calm, looking down the road. Medium wide shot
 2 ;; AM LÄNGSTEN ;; cagri 50,40 | - ;; Close shot of the man's face in profile at the snowy bus stop, breath drifting, the shelter light warm on his glasses
 3 ;; DAS DETAIL ;; cagri 50,40 | - ;; -
 4 ;; AKKU MIT DISPLAY ;; cagri 50,40 | - ;; Close shot of the man holding the jacket's power bank in his gloved palm, a small lit display on its face glowing softly with four bars and no digits
 5 ;; EIN BLICK ;; cagri 50,40 | - ;; The man glances down at the glowing battery display at the bus stop, then back up the road, relaxed. Medium close shot
-6 ;; REICHT'S NOCH? ;; cagri 50,40 | - ;; the camera glides slowly along a snowy bus shelter at night past the timetable frame and settles behind the man in the heated jacket as he checks the softly glowing battery in his hand
+6 ;; 10 · 8 · 5 STD. ;; cagri 50,40 | - ;; -
 7 ;; 20.000 MAH ;; cubuk 24,74 | 20000|MAH|GRÖSSTE ZAHL|1.0 ;; The man sets the power bank on a wooden table beside a coffee mug, its small display lit. Close shot
 8 ;; KEINE VOLTANGABE ;; cagri 50,40 | - ;; The man turns the power bank over in his fingers, looking at its plain back side. Close shot
-9 ;; 10 · 8 · 5 STD. ;; cagri 50,40 | - ;; -
+9 ;; REICHT'S NOCH? ;; cagri 50,40 | - ;; the camera glides slowly along a snowy bus shelter at night past the timetable frame and settles behind the man in the heated jacket as he checks the softly glowing battery in his hand
 10 ;; MITTEL: +2 STD. ;; karsilastirma 24,62 | BRIMEKEY|8|ANDERE|6|STD. AUF MITTEL ;; The man presses the control button on the jacket's chest at a frosty tram stop, the small light glowing. Medium close shot
 11 ;; AKKU WECHSELN ;; cagri 50,40 | - ;; The man slides a second power bank into the jacket's inner pocket, standing in a warm hallway. Medium close shot
-12 ;; ZWEITER AKKU ;; cagri 50,40 | - ;; the camera moves slowly across a hallway shelf with two power banks charging side by side and rises to the man in the heated jacket picking one up and zipping it into his pocket
+12 ;; HÄNDE AM BAUCH ;; cagri 50,40 | - ;; -
 13 ;; SECHS GROSSE ZONEN ;; cubuk 24,74 | 6|ZONEN|GROSSFLÄCHIG|0.4 ;; The man stands side-on in a dim room, a broad warm glow across his back, at the neck and on both sleeves. Medium shot
 14 ;; RÜCKENPANEEL ;; cagri 50,40 | - ;; Close shot of the back of the jacket, a wide warm glow spreading under the fabric across the shoulder blades
-15 ;; HÄNDE AM BAUCH ;; cagri 50,40 | - ;; -
+15 ;; ZWEITER AKKU ;; cagri 50,40 | - ;; the camera moves slowly across a hallway shelf with two power banks charging side by side and rises to the man in the heated jacket picking one up and zipping it into his pocket
 16 ;; +45 % FLÄCHE? ;; cagri 50,40 | - ;; The man warms his bare hands against the front of the jacket at the abdomen, standing outside in the cold. Close shot
 17 ;; EINZELN SCHALTBAR ;; cagri 50,40 | - ;; Close shot of the man pressing a control on the jacket and the glow on one sleeve fading while the back stays warm
-18 ;; BIS 65 °C ;; cagri 50,40 | - ;; the camera circles slowly around the man standing still on a frozen lakeshore at dusk, the heated jacket glowing faintly warm on the back and sleeves
+18 ;; BLAU · SCHWARZ · GRAU ;; cagri 50,40 | - ;; -
 19 ;; WASSER- & WINDDICHT ;; cagri 50,40 | - ;; Sleet runs off the shoulders of the jacket as the man walks along a cold harbour wall. Medium shot
 20 ;; FLEECEFUTTER ;; cagri 50,40 | - ;; The man opens the jacket front to show the soft fleece lining inside, warm indoor light. Medium close shot
-21 ;; BLAU · SCHWARZ · GRAU ;; cagri 50,40 | - ;; -
+21 ;; BIS 65 °C ;; cagri 50,40 | - ;; the camera circles slowly around the man standing still on a frozen lakeshore at dusk, the heated jacket glowing faintly warm on the back and sleeves
 22 ;; 2,09 KG ;; karsilastirma 24,62 | BRIMEKEY|2,09|MINCOO|0,95|KG ;; The man holds the jacket up by the collar with a straight arm, the weight showing in his shoulder. Medium shot
-23 ;; KEINE LEICHTE SCHICHT ;; cagri 50,40 | - ;; The man pulls the heavy jacket on in a cold hallway and zips it up fully. Medium shot
-24 ;; FÜR LANGE TAGE ;; cagri 50,40 | - ;; the camera follows slowly from behind as the man in the heated jacket walks out of a mountain hut into a long snowy valley in the morning light
-25 ;; AKKU RAUS ;; cagri 50,40 | - ;; Close shot of the man pulling the power bank with its lit display out of the jacket pocket in front of a washing machine
-26 ;; DISPLAY ZEIGT'S ;; cagri 50,40 | - ;; The man looks at the glowing display of the power bank resting on a laundry counter, nodding. Close shot
-27 ;; 4,4 STERNE ;; cagri 50,40 | - ;; -
-28 ;; PLATZ 114 ;; cagri 50,40 | - ;; The man reads a tablet on a sofa with the jacket over the armrest, warm lamp light. Medium shot
-29 ;; UNTER DER HECUSMA ;; cagri 50,40 | - ;; The man puts the tablet aside and picks up the jacket, looking it over. Medium close shot
-30 ;; KEINE GARANTIE ;; cagri 50,40 | - ;; the camera moves slowly across a desk with a printed product sheet and a pen and rises to the man in the heated jacket reading it carefully by the window
-31 ;; WARUM SIE GEWINNT ;; cagri 50,40 | - ;; The man stands at the snowy bus stop again, the battery display glowing in his hand, a bus approaching in the distance. Medium wide shot
-32 ;; JEDE STUFE VORNE ;; cagri 50,40 | - ;; Close shot of the man pocketing the power bank with a small confident smile as the bus lights grow
-33 ;; WIE LANGE NOCH? ;; cagri 50,40 | - ;; -
-34 ;; LANGE DRAUSSEN ;; cagri 50,40 | - ;; The man sits on a wooden hunting stand at the edge of a snowy forest at dawn, binoculars in hand, the jacket zipped. Medium wide shot
-35 ;; JAGD · ANSITZ ;; cagri 50,40 | - ;; Close shot of the man's gloved hands resting on the railing of the hunting stand, frost on the wood
-36 ;; SKIFAHREN ;; cagri 50,40 | - ;; the camera glides slowly behind the man in the heated jacket as he walks with skis on his shoulder across a snowy slope at a quiet resort, the frame sharp and calm
-37 ;; WINTERWANDERUNG ;; cagri 50,40 | - ;; The man walks a snowy forest trail with trekking poles, steady pace, low sun. Medium wide shot
-38 ;; SCHICHT IM FREIEN ;; cagri 50,40 | - ;; The man stands at a frosty outdoor work site at night under floodlights, hard hat in hand, warm and relaxed. Medium shot
-39 ;; WEIHNACHTSMARKT ;; cagri 50,40 | - ;; -
-40 ;; NICHT NACHRECHNEN ;; cagri 50,40 | - ;; The man holds a cup of mulled wine at a busy Christmas market at night, warm lights behind him. Medium shot
-41 ;; DEINE JACKE ;; cagri 50,40 | - ;; Close shot of the man glancing at the glowing battery display in his hand among the market lights
-42 ;; KURZ AUFS DISPLAY ;; cagri 50,40 | - ;; the camera rises slowly over a Christmas market at night as the man in the heated jacket walks calmly between the warm stalls and out toward the snowy street
-43 ;; AUSDAUER ;; cagri 50,40 | - ;; The man stands alone at the snowy bus stop at night, a bus arriving behind him, the battery display glowing in his hand. Medium wide shot
+23 ;; AKKU RAUS ;; cagri 50,40 | - ;; Close shot of the man pulling the power bank with its lit display out of the jacket pocket in front of a washing machine
+24 ;; 4,4 STERNE ;; cagri 50,40 | - ;; -
+25 ;; DISPLAY ZEIGT'S ;; cagri 50,40 | - ;; The man looks at the glowing display of the power bank resting on a laundry counter, nodding. Close shot
+26 ;; PLATZ 114 ;; cagri 50,40 | - ;; The man reads a tablet on a sofa with the jacket over the armrest, warm lamp light. Medium shot
+27 ;; FÜR LANGE TAGE ;; cagri 50,40 | - ;; the camera follows slowly from behind as the man in the heated jacket walks out of a mountain hut into a long snowy valley in the morning light
+28 ;; WARUM SIE GEWINNT ;; cagri 50,40 | - ;; The man stands at the snowy bus stop again, the battery display glowing in his hand, a bus approaching in the distance. Medium wide shot
+29 ;; JEDE STUFE VORNE ;; cagri 50,40 | - ;; Close shot of the man pocketing the power bank with a small confident smile as the bus lights grow
+30 ;; WIE LANGE NOCH? ;; cagri 50,40 | - ;; -
+31 ;; LANGE DRAUSSEN ;; cagri 50,40 | - ;; The man sits on a wooden hunting stand at the edge of a snowy forest at dawn, binoculars in hand, the jacket zipped. Medium wide shot
+32 ;; JAGD · ANSITZ ;; cagri 50,40 | - ;; Close shot of the man's gloved hands resting on the railing of the hunting stand, frost on the wood
+33 ;; SKIFAHREN ;; cagri 50,40 | - ;; the camera glides slowly behind the man in the heated jacket as he walks with skis on his shoulder across a snowy slope at a quiet resort, the frame sharp and calm
+34 ;; WINTERWANDERUNG ;; cagri 50,40 | - ;; The man walks a snowy forest trail with trekking poles, steady pace, low sun. Medium wide shot
+35 ;; SCHICHT IM FREIEN ;; cagri 50,40 | - ;; The man stands at a frosty outdoor work site at night under floodlights, hard hat in hand, warm and relaxed. Medium shot
+36 ;; WEIHNACHTSMARKT ;; cagri 50,40 | - ;; -
+37 ;; NICHT NACHRECHNEN ;; cagri 50,40 | - ;; The man holds a cup of mulled wine at a busy Christmas market at night, warm lights behind him. Medium shot
+38 ;; AUSDAUER ;; cagri 50,40 | - ;; The man stands alone at the snowy bus stop at night, a bus arriving behind him, the battery display glowing in his hand. Medium wide shot
+39 ;; KURZ AUFS DISPLAY ;; cagri 50,40 | - ;; the camera rises slowly over a Christmas market at night as the man in the heated jacket walks calmly between the warm stalls and out toward the snowy street
