@@ -528,10 +528,15 @@ def planlari_kur(kayitlar, hedefler, bas, bit, bolumAdi,
         # kapatiyordu, hicbiri videoya girmiyordu.
         onKlip = (f"{bolumAdi}/{Path(k['dosya']).stem}_on"
                   if tur == "resim" else None)
+        # DERINLIK EFEKTI KAPALI (2026-11-20). efekt.py ozneyi rembg
+        # maskesiyle kesip arkasini inpaint ile boyuyordu; maske yanlis
+        # kesince burun gidiyor, kol kopuyor, zeminde leke kaliyordu
+        # (03 final). Resim TEK PARCA hareket eder (Video.tsx KAMERA).
         planlar.append({
             "gorsel": k["dosya"] if tur == "resim" else None,
-            "efekt": efekt,
-            "onKlip": onKlip,
+            "dizin": bolumAdi,
+            "efekt": None,
+            "onKlip": None,
             "klip": None if tur == "resim" else f"{bolumAdi}/{k['dosya']}",
             "klipTuru": tur if tur != "resim" else None,
             "bas": round(t0, 2),

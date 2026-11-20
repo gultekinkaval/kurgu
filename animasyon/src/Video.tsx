@@ -368,8 +368,10 @@ export const PlanSahne: React.FC<{
         </AbsoluteFill>
       ) : kok ? (
         <AbsoluteFill style={{ transform: `scale(${aOlcek}) translate(${aX}px, ${aY}px)` }}>
-          <Img src={staticFile(p.gorsel && p.gorsel.includes("/")
-                 ? `hazir/${p.gorsel}` : `hazir/tam_${kok}.png`)}
+          <Img src={staticFile(
+                 (p as { dizin?: string }).dizin ? `hazir/${(p as { dizin?: string }).dizin}/${p.gorsel}`
+                 : p.gorsel && p.gorsel.includes("/") ? `hazir/${p.gorsel}`
+                 : `hazir/tam_${kok}.png`)}
                style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </AbsoluteFill>
       ) : null}

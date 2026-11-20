@@ -234,8 +234,13 @@ def main() -> int:
     ap.add_argument("--sure", type=float, default=5.0,
                     help="her planin suresi (4 verilirse yeniden "
                          "zamanlama yapilmaz, kayipsiz olur)")
-    ap.add_argument("--mci", action="store_true",
-                    help="hareket kestirimli yavaslatma; cok daha yavas")
+    # MCI VARSAYILAN (2026-11-20). blend iki kareyi ust uste bindirip
+    # hayalet yapiyordu (03 final: yuruyen adamin etrafinda ikinci
+    # siluet). Hizli ama hayaletli eski yol icin --blend.
+    ap.add_argument("--mci", action="store_true", default=True,
+                    help="hareket kestirimli yavaslatma (varsayilan)")
+    ap.add_argument("--blend", dest="mci", action="store_false",
+                    help="hizli kare karistirma; hayalet yapar")
     ap.add_argument("--kirp", type=float, default=0.0,
                     help="urun videosunun sol ust kosesinden bu "
                          "oranda kes; uretici logosunu kadrajdan "

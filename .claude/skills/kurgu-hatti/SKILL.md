@@ -230,6 +230,18 @@ rozeti çıkıyor.
 Bunların hepsi bir kez kullanıcının bulduğu hatalar. Teslimden önce
 sen bul.
 
+**İLK ADIM, HER BÖLÜMDE:** `hat	eslim_tara.py <klasör> <bölüm>` — dil,
+rakam biçimi, taşan grafik, yüze giden çizgi, açık derinlik efekti,
+saniye saniye keskinlik; sonunda `uretim	arama\<bölüm>_pafta.jpg`
+(her 2 sn bir kare). Paftaya GÖZLE bak, sonra teslim et. 03'te bu
+yapılmadığı için kullanıcı hataları teslimden sonra buldu, 3 saat
+düzeltmeye gitti.
+
+**Derinlik efekti kapalı** (2026-11-20): `montaj.py` SIRA'sında `efekt`
+yok, `plan_kur` her resim planına `efekt: None, dizin: <bölüm>` yazar.
+Efekt rembg maskesiyle özneyi kesip arkayı inpaint ediyordu; burun
+gidiyor, kol kopuyor, zeminde leke kalıyordu.
+
 1. **Donma** — `scratchpad\donma.py <klasör> partNN`. Eşiği aşan
    klipte gerçekten donma mı var yoksa yavaş hareket mi, `%birebir`
    oranına bak: 125 karede 1 ise sorun yok.
