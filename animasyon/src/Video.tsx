@@ -766,9 +766,14 @@ export const PlanSahne: React.FC<{
         // cizgiyle geliyor". Hedef, plandaki ilk vurgunun noktasi.
         const kartNoktasi = undefined;
         const ilkVurgu = p.vurgu.find(v => (v.noktalar?.length ?? 0) > 0);
-        const hedefNokta = ilkVurgu
+        /* Cizginin ucu once YAZININ KENDI noktasi (plan_kur.yazi.hedef,
+           silinen grafigin noktasindan gelir), yoksa plandaki ilk
+           grafigin noktasi. Eskiden yalniz grafige bakiliyordu; yazili
+           planlarda grafik olmadigi icin cizgi hic cizilmiyordu. */
+        const yh = (p.yazi as { hedef?: { x: number; y: number } }).hedef;
+        const hedefNokta = yh ?? (ilkVurgu
           ? { x: ilkVurgu.noktalar[0][0], y: ilkVurgu.noktalar[0][1] }
-          : undefined;
+          : undefined);
         /* KELIME SENKRONU — yazi, o sozcuk agizdan cikarken girsin.
            plan.json'daki yazi.bas, planin BASINDAN kac saniye sonra
            girecegini soyler; hat\yazi_senkron.py onu kelime kelime

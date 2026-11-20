@@ -77,7 +77,20 @@ export const SahneYazi: React.FC<{
   const d = sure / fps;
   if (t < 0 || t > d) return null;
 
-  const font = SAHNE_FONTLARI[fontNo % SAHNE_FONTLARI.length];
+  /* IKI KUTU TARZI, SIRAYLA (Elektrokamin'deki hali):
+       cizgili — sari kalin yazi, koyu kutu, solunda sari cubuk; ince
+                 sari cizgiyle bir noktaya baglanir, cizgi kutuyla
+                 birlikte hareket eder
+       uyari   — koyu kutu, solunda sari-siyah serit, beyaz kalin yazi
+     Kullanici bir Elektrokamin karesini gosterip "yazi tarzim bu,
+     cesitlendir" dedi. Bu videoda serif/el yazisi fontlari denendi,
+     begenilmedi; kutu icinde Archivo dar kalin kullaniliyor. */
+  const TARZ: "cizgili" | "uyari" = sira % 2 === 0 ? "cizgili" : "uyari";
+  const KUTU_FONT = { aile: "Archivo", varyasyon: "'wght' 820, 'wdth' 76",
+                      agirlik: 800, punto: 112, aralik: 1.5, egik: false,
+                      bicim: "buyuk" };
+  const font = KUTU_FONT as unknown as typeof SAHNE_FONTLARI[number];
+  void fontNo;
   const renk = SAHNE_RENKLERI[renkNo % SAHNE_RENKLERI.length];
 
   /* El yazisi ve italik fontlar BUYUK HARFTE okunmuyor: Dancing'in
@@ -219,8 +232,8 @@ const HEDEF_PUNTO = 80;
      kutu, solunda renkli cubuk, icinde BUYUK HARF yazi. Isiltili
      serif tek basina suslu duruyor ama bilgi gibi okunmuyor.
      Renk sirayla sari ve buz mavisi arasinda doner. */
-  const KUTU_RENK = ["rgba(255,206,84,0.98)", "rgba(150,224,255,0.98)"];
-  const kutuRenk = KUTU_RENK[sira % KUTU_RENK.length];
+  const kutuRenk = "rgba(255,206,84,0.98)";       // sari; cizgi de bu renk
+  const kutuYazi = TARZ === "cizgili" ? kutuRenk : "rgba(255,255,255,0.97)";
 
   /* Bu videoda KAPALI. Part 1 isiltili serif tarziyla render edildi ve
      kabul edildi; final kutulu olsaydi ayni video icinde iki ayri tarz
@@ -231,7 +244,7 @@ const HEDEF_PUNTO = 80;
      koseye oturur — cizginin ucuna degil. */
   /* Hepsi kutulu olunca da tekduze: kimi kutuda, kimi referanstaki
      gibi kutusuz, cizgisiyle gelir. Sirayla doner. */
-  const KUTULU = sira % 2 === 0;
+  const KUTULU = true;
 
   /* Kutulu olanlar IKI SIRA olabilir: metinde " · " ya da ", "
      varsa oradan bolunur, ustte kalin baslik altta ince satir. */
@@ -286,10 +299,24 @@ const HEDEF_PUNTO = 80;
      uzerinden geciyor ve yaziyi cizik gibi gosteriyordu
      (part05 1. plan: kutu solda, hedef %30,%44 — tam yazinin
      ustunden). Uzaktaysa cizgi anlamli, yakindaysa gurultu. */
+  /* Nokta kutunun dibine dustuyse cizgiyi silmek yerine AYNI YONDE
+     uzatiyoruz: Elektrokamin'de her cizgili kutunun bir cizgisi
+     vardi, kullanici "cizgiyle geliyor" diye bu tarzi istedi. Yon
+     hic yoksa ozneye dogru (kadraj ortasi) gider. */
+  if (hedef) {
+    let vx = hedef.x - tut.x, vy = hedef.y - tut.y;
+    const boy0 = Math.hypot(vx, vy * 0.56);
+    if (boy0 < 26) {
+      if (boy0 < 0.5) { vx = 50 - tut.x; vy = 42 - tut.y; }
+      const k = 26 / Math.max(0.5, Math.hypot(vx, vy * 0.56));
+      hedef = { x: Math.min(92, Math.max(8, tut.x + vx * k)),
+                y: Math.min(86, Math.max(10, tut.y + vy * k)) };
+    }
+  }
   const uzaklik = hedef
     ? Math.hypot(hedef.x - tut.x, (hedef.y - tut.y) * 0.56)
     : 0;
-  const cizgiVar = !!hedef && uzaklik > 18;
+  const cizgiVar = TARZ === "cizgili" && !!hedef && uzaklik > 18;
 
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
@@ -299,7 +326,7 @@ const HEDEF_PUNTO = 80;
                       opacity: Math.max(0, gorunurluk) }}>
           <g style={{ filter: `drop-shadow(0 0 10px ${kutuRenk})` }}>
             <line
-              x1={(tut.x / 100) * kadrajEn} y1={(tut.y / 100) * kadrajBoy}
+              x1={(tut.x / 100) * kadrajEn + dx} y1={(tut.y / 100) * kadrajBoy + dy}
               x2={(tut.x + (hedef.x - tut.x) * cizgiCiz) / 100 * kadrajEn}
               y2={(tut.y + (hedef.y - tut.y) * cizgiCiz) / 100 * kadrajBoy}
               stroke={kutuRenk} strokeWidth={3} strokeLinecap="round" />
@@ -340,7 +367,7 @@ const HEDEF_PUNTO = 80;
             letterSpacing: `${font.aralik + ekAralik}px`,
             filter: bulanik > 0.2 ? `blur(${bulanik.toFixed(1)}px)` : undefined,
             clipPath: perde,
-            color: KUTULU ? kutuRenk : renk.yazi,
+            color: KUTULU ? kutuYazi : renk.yazi,
             // parilti harf harf veriliyor, asagida (span rengi).
             textShadow: KUTULU ? "0 4px 10px rgba(0,0,0,0.65)" : isima,
             lineHeight: 1.08,
@@ -349,12 +376,21 @@ const HEDEF_PUNTO = 80;
               background: "rgba(8,12,18,0.80)",
               // Kutu bicimi de cesitlensin: hep ayni sol cubuk
               // sikici oluyor. Uc bicim sirayla doner.
-              ...(sira % 3 === 0
-                ? { borderLeft: `6px solid ${kutuRenk}` }
-                : sira % 3 === 1
-                  ? { borderBottom: `5px solid ${kutuRenk}` }
-                  : { outline: `2px solid ${kutuRenk}`, outlineOffset: -8 }),
-              padding: `${Math.round(punto * 0.17)}px ${Math.round(punto * 0.3)}px`,
+              ...(TARZ === "cizgili"
+                ? { borderLeft: `6px solid ${kutuRenk}`,
+                    padding: `${Math.round(punto * 0.17)}px ${Math.round(punto * 0.3)}px` }
+                : (() => {
+                    // solda sari-siyah uyari seridi, sonra yazi
+                    const sw = Math.round(punto * 0.78);
+                    return {
+                      background:
+                        `repeating-linear-gradient(135deg, rgb(245,196,0) 0 ${Math.round(sw * 0.22)}px, ` +
+                        `rgb(14,14,14) ${Math.round(sw * 0.22)}px ${Math.round(sw * 0.44)}px) ` +
+                        `left center / ${sw}px 100% no-repeat, rgba(10,12,16,0.88)`,
+                      padding: `${Math.round(punto * 0.17)}px ${Math.round(punto * 0.34)}px ` +
+                               `${Math.round(punto * 0.17)}px ${sw + Math.round(punto * 0.3)}px`,
+                    };
+                  })()),
               boxShadow: `0 ${Math.round(punto * 0.08)}px ${Math.round(punto * 0.22)}px rgba(0,0,0,0.45)`,
               backdropFilter: "blur(3px)",
             } : {}),
@@ -386,7 +422,11 @@ const HEDEF_PUNTO = 80;
                   const on = 1 - parilti;               // 1 -> 0: sagdan sola
                   const b = Math.max(0, 1 - Math.abs(i / n - on) / 0.2);
                   if (b <= 0) return {};
-                  const m = (renk.yazi.match(/\d+/g) || ["255","196","74"]).map(Number);
+                  // Yazinin o anki rengi: kutuda kutuYazi (sari ya da
+                  // beyaz). Eskiden hep altin baz aliniyordu; beyaz
+                  // yazi parlarken sariya donuyordu.
+                  const taban = KUTULU ? kutuYazi : renk.yazi;
+                  const m = (taban.match(/\d+/g) || ["255","196","74"]).map(Number);
                   const k = b * 0.85;
                   const r = Math.round(m[0] + (255 - m[0]) * k);
                   const gg = Math.round(m[1] + (250 - m[1]) * k);

@@ -219,6 +219,19 @@ def yazi_vurgu_ayir(planlar: list[dict]) -> list[dict]:
     # GOSTERMIYOR, veriyi KENDI icinde tasiyor — onlar kaliyor.
     GOSTEREN = {"cagri", "kota", "detay", "nisan", "tarama", "tik",
                 "damga", "uyari", "puan", "sure", "liste"}
+    # CIZGININ UCU, grafik silinmeden ONCE alinir. Yazi kutusu bu
+    # noktaya ince sari cizgi ceker (Elektrokamin tarzi: "yazi
+    # cizgiyle geliyor, cizgiyle hareket ediyor"). Eskiden once
+    # grafikler siliniyor, sonra nokta araniyordu — nokta hic
+    # bulunmuyor, yazilarin cogu cizgisiz kaliyordu.
+    for p in planlar:
+        y = p.get("yazi")
+        if y and y.get("metin") and not y.get("hedef"):
+            for v in (p.get("vurgu") or []):
+                n = (v.get("noktalar") or [None])[0]
+                if n:
+                    y["hedef"] = {"x": n[0], "y": n[1]}
+                    break
     for p in planlar:
         p["vurgu"] = [v for v in (p.get("vurgu") or [])
                       if v.get("tip") not in GOSTEREN]

@@ -172,20 +172,28 @@ animasyonuyla da (batarya dolumu vb. aynı kelime zamanına bağlanır).
   zincirleme kayma yapıyordu.
 - Kontrol: `scratchpad\senkron_denetle.py`.
 
-### Ekran yazısı
+### Ekran yazısı — iki kutu tarzı (Elektrokamin tarzı)
 
-- **2-3 kelime.** Uzun yazıda `SahneYazi.tsx` puntoyu 72'den 48'e,
-  adamın kafasını kapatıyorsa daha da düşürüyor; "bazı yazılar
-  küçülmüş" şikâyetinin sebebi bu.
-- **Punto 72.** `yazi_yeri.py`'deki `PUNTO` ile `SahneYazi.tsx`'teki
-  `HEDEF_PUNTO` aynı olmalı, ayrışırsa Python yazıyı olduğundan küçük
-  sanıp özneye bindiriyor.
-- **Altı hareket biçimi**, her biri girdiği gibi çıkar: `daktilo`,
-  `perde`, `kelime`, `bulanik`, `sikisma`, `kayan`.
-- **Sarı, beyaz değil.** Zemin kutusu koyu; sarı-siyah duruyor.
-- **Yazı kutudan vurgunun noktasına ince bir çizgi çeker.** Nokta
-  kutunun dibindeyse çizgi harflerin üstünden geçiyor, orada
-  çizilmez.
+Kullanıcı bir Elektrokamin karesi gösterip "yazı tarzım bu,
+çeşitlendir" dedi. Serif ve el yazısı fontlar bu videoda denendi,
+beğenilmedi. Şimdi iki tarz sırayla döner (`SahneYazi.tsx`, `TARZ`):
+
+- **Çizgili** — sarı, Archivo dar kalın yazı, koyu kutu, solunda sarı
+  çubuk. Kutudan **ince sarı çizgi + uçta halka** bir noktaya gider;
+  çizgi kutuyla birlikte hareket eder. Nokta **montun göğsü/önü**:
+  `vurgu_hedefle.py` yazılı planlar için de netlik haritasından
+  hesaplar (gövdenin üstünden 1/3 aşağı — ortalama alınca boydan
+  çekimde pantolonu gösteriyordu). Nokta kutuya çok yakınsa çizgi
+  aynı yönde uzatılır.
+- **Uyarı** — koyu kutu, solunda sarı-siyah şerit, beyaz kalın yazı,
+  çizgisiz.
+
+- **2-3 kelime.** Punto 80 (`HEDEF_PUNTO` = `yazi_yeri.PUNTO`).
+- Giriş animasyonları (daktilo, perde, kelime...) kutunun içindeki
+  yazıya uygulanır; yapışık planda yazı resimle gelir, resim durunca
+  aşağı kayar ve sağdan sola parlar.
+- Parıltı yazının **kendi rengini** baz alır; beyaz yazıyı sarıya
+  boyuyordu.
 
 ### Bir planda ya yazı ya grafik
 
