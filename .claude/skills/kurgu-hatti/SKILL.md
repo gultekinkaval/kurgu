@@ -97,7 +97,7 @@ devam edilirse bütün eşleştirme kayar.
 ### Vurgu koordinatları
 
 Koordinatları scriptten uydurma, **resme bakarak** hesapla.
-`scratchpad\vurgu_hedefle.py` netlik haritasıyla adamı bulur
+`hat\vurgu_hedefle.py` netlik haritasıyla adamı bulur
 (arka plan sığ alan derinliğiyle bulanık, adam net), göğsü kütlenin
 biraz üstüne alır, göstereni montun üstüne, paneli adamın ters
 tarafına koyar.

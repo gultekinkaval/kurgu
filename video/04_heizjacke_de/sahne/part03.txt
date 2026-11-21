@@ -28,7 +28,7 @@
 27 ;; DER ORT ZÄHLT ;; cagri 50,40 | - ;; -
 28 ;; STECKDOSE NAH ;; cagri 50,40 | - ;; The man plugs the jacket's charging cable into a wall socket above the workbench during a short break. Close shot
 29 ;; ARME WARM ;; cagri 50,40 | - ;; The man tightens a bolt on a bicycle frame with both arms working, the fleece sleeves pushed slightly up, focused. Medium shot
-30 ;; KEINE GARANTIE ;; cagri 50,40 | - ;; the camera glides slowly through a utility room past shelves of detergent and stops on the man placing the fleece jacket into an open washing machine drum
+30 ;; KEINE GARANTIE ;; cagri 50,40 | - ;; the camera glides slowly through a utility room past shelves of detergent and settles on the man in the hooded fleece jacket standing upright beside an open washing machine, the power bank resting on top of the machine, looking down at it, standing still
 31 ;; GARAGE · LAGER ;; cagri 50,40 | - ;; The man carries a box between tall shelves in a cold storage room, the fleece hood up. Medium wide shot
 32 ;; WO KEINE HEIZUNG ;; cagri 50,40 | - ;; The man stands in an unheated shed doorway with snow outside, warm and relaxed in the fleece jacket. Medium shot
 33 ;; VOLL BEWEGLICH ;; cagri 50,40 | - ;; -
@@ -37,5 +37,5 @@
 36 ;; FAST DOPPELT ;; cagri 50,40 | - ;; -
 37 ;; HÖCHSTE NOTE ;; cagri 50,40 | - ;; The man switches off the garage light and steps out into the cold evening, closing the door behind him. Medium wide shot
 38 ;; EINE ZAHL ;; cagri 50,40 | - ;; The man pauses in the snowy driveway and looks up at the dark sky, breath visible, the fleece hood up. Medium shot
-39 ;; FÜR DIE HÄNDE ;; cagri 50,40 | - ;; the camera moves slowly along a workbench past spanners and a vice and rises to the man in the hooded fleece jacket working with both hands on a small engine part
+39 ;; FÜR DIE HÄNDE ;; cagri 50,40 | - ;; the camera moves slowly along a workbench past spanners and a vice and rises to the man in the hooded fleece jacket standing upright at the bench, facing it squarely, both hands resting on a small engine part on the bench; he stands, he does not sit, there is no chair or stool
 40 ;; WEITER ;; cagri 50,40 | - ;; The man opens the front door, warm light spilling out onto the snowy step. Medium wide shot
