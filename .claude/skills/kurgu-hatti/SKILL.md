@@ -254,6 +254,16 @@ rozeti çıkıyor.
 
 ## 4. Teslim öncesi kontrol
 
+**SABİT TEST KLİBİ — KODA HER DOKUNUŞTAN SONRA, İSTİSNASIZ:**
+`hat	est_klip.py` (~2 dk). Dondurulmuş 10 sn (video\_test): iki resim,
+yazı + termometre. Ölçer: hareket plan boyunca sürüyor mu, kenar
+açılıyor mu, ışıltı genişliği, yazı/grafik görünür mü, kadrajdan
+taşma. "TEST KALDI" ise kullanıcıya HİÇBİR ŞEY gösterilmez, önce
+düzeltilir. Sebep: her değişiklikte başka bir yer bozuluyordu ve
+kullanıcı hatayı izleyerek buluyordu ("kuralları neden sabit
+kullanamıyorsun"). Test eski yavaşlayan hareketi yakaladığı doğrulandı.
+Yeni bir hata türü çıkarsa ona da bir ölçüm eklenir.
+
 Bunların hepsi bir kez kullanıcının bulduğu hatalar. Teslimden önce
 sen bul.
 

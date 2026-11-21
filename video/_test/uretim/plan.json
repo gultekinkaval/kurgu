@@ -1,0 +1,95 @@
+{
+  "video": {
+    "ad": "_test",
+    "fps": 25,
+    "en": 1920,
+    "boy": 1080,
+    "dil": "de",
+    "sure": 195.0
+  },
+  "bolumler": [
+    {
+      "tur": "part",
+      "ad": "PRODUCT 5: MINCOO BEHEIZBARE JACKE",
+      "bas": 23.92,
+      "bit": 191.0,
+      "ses": "ses/part05.mp3",
+      "planlar": [
+        {
+          "gorsel": "p13.png",
+          "dizin": "part05",
+          "efekt": null,
+          "onKlip": null,
+          "klipTuru": null,
+          "bas": 84.68,
+          "bit": 89.74,
+          "kamera": "iceri",
+          "derinlik": 1.0,
+          "yazi": {
+            "metin": "ARME OHNE",
+            "hareket": "sikisma",
+            "yer": "ML",
+            "hedef": {
+              "x": 68.0,
+              "y": 75.0
+            },
+            "fontNo": 4,
+            "renkNo": 3,
+            "sira": 4
+          },
+          "vurgu": []
+        },
+        {
+          "gorsel": "p14.png",
+          "dizin": "part05",
+          "efekt": null,
+          "onKlip": null,
+          "klipTuru": null,
+          "bas": 89.74,
+          "bit": 94.8,
+          "kamera": "soldan",
+          "derinlik": 1.0,
+          "yazi": null,
+          "vurgu": [
+            {
+              "tip": "thermo",
+              "noktalar": [
+                [
+                  70,
+                  20.0
+                ]
+              ],
+              "metin": "40|50|60|DREI STUFEN"
+            }
+          ]
+        }
+      ],
+      "no": "05",
+      "urun": "Mincoo Beheizbare Jacke",
+      "rol": "LEICHT",
+      "etiket": [
+        "* 5 Heizzonen (Taille, Nacken, Rücken)",
+        "* 3 Stufen: 40 / 50 / 60 °C",
+        "* Powerbank 10.000 mAh · bis 8 Std.",
+        "* USB-C + Micro-USB",
+        "* 950 g · wasser- & winddicht",
+        "* maschinenwaschbar (Akku raus)"
+      ],
+      "katmanlar": [],
+      "yazilar": []
+    }
+  ],
+  "muzik": {
+    "dosya": null,
+    "yukselmeler": [
+      [
+        19.92,
+        23.92
+      ],
+      [
+        191.0,
+        195.0
+      ]
+    ]
+  }
+}

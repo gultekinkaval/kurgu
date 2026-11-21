@@ -44,3 +44,11 @@ __pycache__/
 kit/ortak/*.mp4
 kit/ortak/*.jpg
 kit/ortak/*.png
+
+# Sabit test klibinin verisi (hat/test_klip.py) gitte durur
+!video/_test/
+!video/_test/gorsel/
+!video/_test/gorsel/**
+!video/_test/uretim/
+!video/_test/uretim/plan.json
+!video/_test/logo_kose.png
