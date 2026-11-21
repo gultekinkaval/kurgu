@@ -266,13 +266,27 @@ def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False) -> list[dict
     # "animasyon" yerine planin kendi kayma hareketi geciyor.
     # HOOK MUAF (04): kullanici "17-18 sn tek cumle olmaz, en 2-3 yerde
     # yazi" dedi; hook'ta her plan yazisini korur.
+    # URUN VIDEOSU PLANI YAZISIZ (04): ureticinin videosunda kendi yazilari
+    # basili ("15 Heizzonen", "Step 1 ..."); ustune bizimki binmesin.
+    for p in planlar:
+        if p.get("klipTuru") == "klip":
+            p["yazi"] = None
+            p["vurgu"] = []
+
     # RITIM 2 DOLU 1 BOS (04): eskiden ikide bir bostu, senkron da
     # tasiyinca arka arkaya 6 bos gorsel cikti. Kullanici: "2 goruntude
     # bir bosluk olsun". Senkrondan sonra hat/ritim.py ayni kurali
     # yeniden saglar.
-    for i, p in enumerate(planlar):
-        if i % 3 == 2 and not p.get("vurgu") and not hepsiYazili:
+    # Urun videosu planlari (kendi yazili) sayilmaz: bosluk resim/Flow
+    # planlari arasinda her ucuncude bir. Saymak, bosu hep urun planina
+    # dusuruyordu ve butun resimler yazili kaliyordu (04 part03).
+    j = 0
+    for p in planlar:
+        if p.get("klipTuru") == "klip":
+            continue
+        if j % 3 == 2 and not p.get("vurgu") and not hepsiYazili:
             p["yazi"] = None
+        j += 1
 
     # ICERIK ANIMASYONU YAZIYI YENER (04): videoya ozel animasyonlar
     # (batarya, sure, termometre, bolge, mAh) ve sayan grafikler planin

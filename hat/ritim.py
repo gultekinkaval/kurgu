@@ -25,7 +25,10 @@ b = next(x for x in plan["bolumler"]
 ham = (k / "promptlar" / f"{ad}.txt").read_text(encoding="utf-8")
 yazilar = [m.group(1).strip() for m in re.finditer(r"(?m)^yazi:\s*(.*)$", ham)]
 pl = b["planlar"]
-bos = lambda p: not (p.get("yazi") or {}).get("metin") and not p.get("vurgu")
+# Urun videosu planinda ureticinin kendi yazilari var: dolu sayilir,
+# uzerine bizim yazimiz konmaz (04 part03 OCQOCQ).
+bos = lambda p: (not (p.get("yazi") or {}).get("metin") and not p.get("vurgu")
+                 and p.get("klipTuru") != "klip")
 mevcut = {(p.get("yazi") or {}).get("metin") for p in pl}
 dolan = 0
 for i in range(1, len(pl)):

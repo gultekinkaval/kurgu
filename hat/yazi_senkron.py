@@ -214,7 +214,7 @@ def main() -> int:
                     if yerel > (pl["bit"] - pl["bas"]) - 1.5:
                         return None
                     kendi = pl is planlarYazili[i]
-                    bos = (not pl.get("yazi")) and (not pl.get("vurgu"))
+                    bos = (not pl.get("yazi")) and (not pl.get("vurgu")) and pl.get("klipTuru") != "klip"
                     return (k, yerel) if (kendi or bos) else None
             return None
         def oturur(i):

@@ -281,6 +281,11 @@ export const TeknikEtiket: React.FC<{
           bottom: height * 0.055,
           maxWidth: width * 0.52,
           textAlign: "right",
+          // Arkada yari saydam koyu zemin (04): urun videosunun beyaz
+          // studyo karelerinde beyaz satirlar okunmuyordu (part03).
+          background: "linear-gradient(270deg, rgba(8,10,14,0.62), rgba(8,10,14,0.38))",
+          padding: `${Math.round(height * 0.012)}px ${Math.round(width * 0.012)}px`,
+          borderRadius: 4,
           fontFamily: SANS,
           fontWeight: 400,
           fontSize: punto,

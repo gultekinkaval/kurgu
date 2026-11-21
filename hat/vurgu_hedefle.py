@@ -154,6 +154,10 @@ for i, p in enumerate(b["planlar"]):
         # adamin ustune biniyordu (part05 ve part04'te). Sol kenara.
         if tip in ("akku", "laufzeit", "thermo", "zonen", "mah") and px == ax:
             px = 4.0
+        # Cubuk/karsilastirma soldan saga acilir: %72'den baslayinca rakam
+        # ekrandan cikiyordu (04 part04, part03). Sag tarafta %52.
+        if tip in ("cubuk", "karsilastirma") and px == bx:
+            px = 52.0
         py = nokta[0][1] if nokta else 70.0
         yeniNokta = [[px, min(by, max(ay, py))]]
     yeni[i] = (tip, yeniNokta)
