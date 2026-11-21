@@ -57,12 +57,17 @@ def kare_getir(p: dict) -> np.ndarray | None:
         if not yol.exists():
             yol = k / "klip" / bolum / Path(p["klip"]).name
         if yol.exists():
-            c = cv2.VideoCapture(str(yol))
-            c.set(cv2.CAP_PROP_POS_FRAMES, 25)
-            ok, fr = c.read()
+            # Uc karenin (%20/%50/%80) ortalamasi: adam hareket edince
+            # tek kareye gore konan grafik onun ustune biniyordu.
+            c = cv2.VideoCapture(str(yol)); n = int(c.get(cv2.CAP_PROP_FRAME_COUNT))
+            kl = []
+            for o in (0.2, 0.5, 0.8):
+                c.set(cv2.CAP_PROP_POS_FRAMES, max(0, int(n * o))); ok, fr = c.read()
+                if ok:
+                    kl.append(fr.astype(np.float32))
             c.release()
-            if ok:
-                return fr
+            if kl:
+                return [x.astype(np.uint8) for x in kl]
     return None
 
 
@@ -118,7 +123,11 @@ for i, p in enumerate(b["planlar"]):
     if img is None:
         print(f"  plan {i:>3}: kare yok, atlandi")
         continue
-    gx, gy, ox = govde_bul(img)
+    # Flow'da uc kare: her birinde adam ayri bulunur, konum ortalanir.
+    kareler = img if isinstance(img, list) else [img]
+    olcum = [govde_bul(x) for x in kareler]
+    gx = float(np.mean([o[0] for o in olcum])); gy = float(np.mean([o[1] for o in olcum]))
+    ox = float(np.mean([o[2] for o in olcum]))
     if not vl:
         # YAZILI PLAN: yazi kutusunun cizgisi bu noktaya gider. Cizgi
         # montu gostersin diye nokta gogus/govde uzerine konur

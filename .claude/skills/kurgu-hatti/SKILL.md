@@ -254,6 +254,12 @@ rozeti çıkıyor.
 
 ## 4. Teslim öncesi kontrol
 
+**ÇAKIŞMA KONTROLÜ (teslim_tara içinde):** her yazı kutusu baş
+bölgesine (adamın üst %35'i) %15'ten, her grafik adama %30'dan fazla
+binerse "CAKISMA" der. Flow'da üç kare (%20/%50/%80) birden bakılır;
+yazi_yeri baş bölgesini 4 kat ağır engel sayar. Sebep: 04 part03'te
+"4,4 STERNE" adamın tam yüzüne düştü, kullanıcı buldu.
+
 **SABİT TEST KLİBİ — KODA HER DOKUNUŞTAN SONRA, İSTİSNASIZ:**
 `hat	est_klip.py` (~2 dk). Dondurulmuş 10 sn (video\_test): iki resim,
 yazı + termometre. Ölçer: hareket plan boyunca sürüyor mu, kenar

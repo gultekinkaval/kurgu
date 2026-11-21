@@ -22,6 +22,8 @@ import json
 import re
 import subprocess
 import sys
+
+import numpy as np
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -98,6 +100,68 @@ def plan_tara(k: Path, ad: str) -> list[str]:
     return sorun
 
 
+# Grafik dikdortgenleri (1920x1080, piksel): (sol, ust) noktadan acilir.
+GRAFIK_OLCU = {"cubuk": (640, 90, -50), "karsilastirma": (780, 150, 0),
+               "akku": (609, 305, 0), "laufzeit": (624, 342, 0),
+               "thermo": (479, 435, 0), "zonen": (609, 479, 0), "mah": (725, 300, 0)}
+
+
+def cakisma_tara(k: Path, ad: str) -> list[str]:
+    """Yazi kutusu yuze, grafik adama biniyor mu? (04 part03: 'yazi adamin
+    yuzune denk gelmis'). Kaynak kare uzerinde: adam = netlik haritasi,
+    bas = adamin ust %35'i. Flow'da uc kare."""
+    import cv2
+    import yazi_yeri as yy
+    plan = json.loads((k / "uretim" / "plan.json").read_text(encoding="utf-8-sig"))
+    b = bolum_bul(plan, ad)
+    sorun = []
+    for i, p in enumerate(b.get("planlar", []), 1):
+        y = p.get("yazi") or {}
+        v = (p.get("vurgu") or [None])[0]
+        if not y.get("metin") and not v:
+            continue
+        if p.get("klipTuru") == "klip":
+            continue
+        if p.get("gorsel"):
+            img = cv2.imread(str(k / "gorsel" / ad / p["gorsel"]))
+            kareler = [img] if img is not None else []
+        else:
+            kareler = yy.klip_kareleri(k, ad, p.get("klip") or "")
+        if not kareler:
+            continue
+        ozne = np.zeros((yy.BOY, yy.EN), bool); bas = np.zeros((yy.BOY, yy.EN), bool)
+        for fr in kareler:
+            e = yy.ozne_engeli(fr)
+            ozne |= e > 0
+            bas |= e > 1.5          # ozne_engeli bas bolgesini 4 kat agirlikla isaretler
+        def oran(x0, y0, w, h, m):
+            x0, y0 = max(0, int(x0)), max(0, int(y0))
+            x1, y1 = min(yy.EN, int(x0 + w)), min(yy.BOY, int(y0 + h))
+            if x1 <= x0 or y1 <= y0:
+                return 0.0
+            return float(m[y0:y1, x0:x1].mean())
+        if y.get("metin") and y.get("yer"):
+            kw, kh = yy.kutu_olcusu(y["metin"], y.get("fontNo", 0))
+            K_ = yy.KENAR
+            yer = {"TL": (K_, K_), "TC": ((yy.EN - kw) // 2, K_), "TR": (yy.EN - kw - K_, K_),
+                   "ML": (K_, (yy.BOY - kh) // 2), "MR": (yy.EN - kw - K_, (yy.BOY - kh) // 2),
+                   "BL": (K_, yy.BOY - kh - K_), "BC": ((yy.EN - kw) // 2, yy.BOY - kh - K_),
+                   "BR": (yy.EN - kw - K_, yy.BOY - kh - K_)}.get(y["yer"])
+            if yer:
+                ob = oran(yer[0] + yy.PAY, yer[1] + yy.PAY, kw - 2 * yy.PAY, kh - 2 * yy.PAY, bas)
+                if ob > 0.15:
+                    sorun.append(f"CAKISMA p{i:02d} yazi '{y['metin']}' ({y['yer']}): yuz/bas bolgesine %{ob*100:.0f} biniyor")
+        if v and v.get("tip") in GRAFIK_OLCU and v.get("noktalar"):
+            w, h, dy = GRAFIK_OLCU[v["tip"]]
+            x = v["noktalar"][0][0] / 100 * yy.EN; yv = v["noktalar"][0][1] / 100 * yy.BOY + dy
+            if v["tip"] not in ("cubuk", "karsilastirma"):
+                x = min(max(x, 40), yy.EN - w - 40); yv = min(max(yv, 40), yy.BOY - h - 40)
+            oo = oran(x, yv, w, h, ozne)
+            if oo > 0.30:
+                sorun.append(f"CAKISMA p{i:02d} grafik {v['tip']}: adamin ustune %{oo*100:.0f} biniyor")
+    return sorun
+
+
 def dosya_tara(dosya: Path, cikti: Path) -> list[str]:
     import cv2
     c = cv2.VideoCapture(str(dosya))
@@ -138,6 +202,7 @@ def main() -> int:
     a = ap.parse_args()
     k = Path(a.klasor)
     sorun = plan_tara(k, a.bolum)
+    sorun += cakisma_tara(k, a.bolum)
     dosya = Path(a.dosya) if a.dosya else k / "teslim" / a.bolum / f"{a.bolum}_tam.mp4"
     if dosya.exists():
         sorun += dosya_tara(dosya, k / "uretim" / "tarama" / f"{a.bolum}_pafta.jpg")

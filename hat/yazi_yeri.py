@@ -129,17 +129,37 @@ def ozne_engeli(goruntu: np.ndarray) -> np.ndarray:
     lap = cv2.blur(np.abs(cv2.Laplacian(g, cv2.CV_32F, ksize=3)), (61, 61))
     m = (lap >= np.percentile(lap, 88)).astype(np.uint8)
     m = cv2.dilate(m, np.ones((41, 41), np.uint8))
-    return m.astype(np.float32)
+    e = m.astype(np.float32)
+    # BAS BOLGESI 4 KAT AGIR (04): yazi yuze biniyordu. Oznenin dikey
+    # uzanticisinin ust %35'i bas sayilir.
+    ys, xs = np.nonzero(m)
+    if len(ys):
+        ust, alt = np.percentile(ys, 3), np.percentile(ys, 97)
+        sinir = int(ust + 0.35 * (alt - ust))
+        e[:sinir] *= 4.0
+    return e
 
 
-def klip_karesi(k: Path, ad: str, klip: str) -> np.ndarray | None:
+def klip_kareleri(k: Path, ad: str, klip: str) -> list:
+    """Videonun %20, %50, %80'inden uc kare: adam yer degistirince tek
+    kareye bakmak yaziyi onun ustune birakiyordu (04 part03)."""
     for kok in ("flow", "klip"):
         yol = k / kok / ad / Path(klip).name
         if yol.exists():
             c = cv2.VideoCapture(str(yol)); n = int(c.get(cv2.CAP_PROP_FRAME_COUNT))
-            c.set(cv2.CAP_PROP_POS_FRAMES, max(0, n // 2)); ok, fr = c.read(); c.release()
-            return fr if ok else None
-    return None
+            out = []
+            for o in (0.2, 0.5, 0.8):
+                c.set(cv2.CAP_PROP_POS_FRAMES, max(0, int(n * o))); ok, fr = c.read()
+                if ok:
+                    out.append(fr)
+            c.release()
+            return out
+    return []
+
+
+def klip_karesi(k: Path, ad: str, klip: str) -> np.ndarray | None:
+    kl = klip_kareleri(k, ad, klip)
+    return kl[len(kl) // 2] if kl else None
 
 
 def vurgu_engeli(plan: dict) -> np.ndarray:
@@ -284,8 +304,7 @@ def main() -> int:
             else:
                 # Klip planinda maske yok: sabit katmanlar + karedeki adam
                 engel = katman_engeli() + vurgu_engeli(p)
-                fr = klip_karesi(k, ad, p.get("klip") or "") if p.get("klip") else None
-                if fr is not None:
+                for fr in (klip_kareleri(k, ad, p.get("klip") or "") if p.get("klip") else []):
                     engel = engel + ozne_engeli(fr)
                 kenar = np.zeros((BOY, EN), np.float32)
                 _, kose, ortulme = kose_sec(engel, kenar, kw, kh, son)
