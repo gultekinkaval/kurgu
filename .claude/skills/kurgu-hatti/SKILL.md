@@ -280,10 +280,19 @@ saniye saniye keskinlik; sonunda `uretim	arama\<bölüm>_pafta.jpg`
 yapılmadığı için kullanıcı hataları teslimden sonra buldu, 3 saat
 düzeltmeye gitti.
 
-**Derinlik efekti kapalı** (2026-11-20): `montaj.py` SIRA'sında `efekt`
-yok, `plan_kur` her resim planına `efekt: None, dizin: <bölüm>` yazar.
-Efekt rembg maskesiyle özneyi kesip arkayı inpaint ediyordu; burun
-gidiyor, kol kopuyor, zeminde leke kalıyordu.
+**Derinlik efekti AÇIK** (2026-11-21). 20'sinde lekeler yüzünden
+kapatılmıştı; kullanıcı "resimler kendi içinde hareket etmiyor" dedi —
+istenen hareket buydu: adam bir hızda, arka plan başka hızda kayar.
+Kapatınca resim tek parça kaydı ve fark yakın çekimde değil, UZAK
+ayakta çekimde görüldü. Örnek gösterirken uzak çekim seç.
+Düzeltilenler (`hat/efekt.py`): boşluk en yakın renkle dolar
+(`yakin_doldur`, inpaint değil — leke yok), kafa kadrajda kalır
+(`kadraj_ayari`; gerekirse "up" yerine yakınlaşma), hız sabit,
+özne farkı %60 (`FK_UST`), ışık huzmesi yarı genişlik.
+Bölüm için: `efekt.py <klasör> --bolum partNN` — klipleri üretir ve
+YALNIZ o bölümün planında efekt/onKlip'i açar (onaylı partlara dokunmaz).
+Koda dokununca: `test_klip.py --efekt` (render yok) — kafa, paralaks,
+hareket, sabit hız, kenar. Leke ölçülemez: başlangıç/son karesine GÖZLE bak.
 
 1. **Donma** — `scratchpad\donma.py <klasör> partNN`. Eşiği aşan
    klipte gerçekten donma mı var yoksa yavaş hareket mi, `%birebir`

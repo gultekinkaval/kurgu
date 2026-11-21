@@ -10,7 +10,7 @@ burada bir kontrol:
     ekran disinda kaliyordu)
   * yazi cizgisinin hedefi yuz bolgesinde (yakin cekimde "gogus"
     tahmini agza dusuyordu)
-  * derinlik efekti acik plan (burun/kol yirtigi)
+  * derinlik efekti KAPALI resim plani (resim kendi icinde hareket etmez)
   * render edilmis dosyada: saniye saniye keskinlik ve her 2 sn'de
     bir kare iceren kontrol paftasi -> GOZLE bak
 
@@ -88,8 +88,11 @@ def plan_tara(k: Path, ad: str) -> list[str]:
         if dil == "de" and re.search(r"(?<![\d.,])\d+\.\d{1,2}(?!\d)", mg) and "|" in m:
             sorun.append(f"RAKAM {yer}: ondalik nokta (de'de virgul olmali): {m}")
     for i, p in enumerate(b.get("planlar", []), 1):
-        if p.get("efekt"):
-            sorun.append(f"EFEKT p{i:02d}: derinlik efekti acik ({p['efekt']}) — yirtik riski")
+        # Derinlik efekti 2026-11-21'de yeniden acildi (leke ve kafa
+        # kesilmesi efekt.py'de duzeltildi). Resim planinda efekt
+        # YOKSA resim kendi icinde hareket etmez — onu bildir.
+        if p.get("gorsel") and not p.get("efekt"):
+            sorun.append(f"EFEKT p{i:02d}: derinlik efekti yok — resim tek parca kayar (efekt.py --bolum)")
         for v in p.get("vurgu") or []:
             n = v.get("noktalar") or []
             if v["tip"] in ("cubuk", "karsilastirma") and n and n[0][0] > 60:

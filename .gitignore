@@ -52,3 +52,5 @@ kit/ortak/*.png
 !video/_test/uretim/
 !video/_test/uretim/plan.json
 !video/_test/logo_kose.png
+!video/_test/efekt_veri/
+!video/_test/efekt_veri/**

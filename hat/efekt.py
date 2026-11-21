@@ -105,10 +105,13 @@ def _hareket(hareket: str, t: float):
     return 1.20, 1.26, 0, 0, 100 - 200 * t, 150 - 300 * t   # "up"
 
 
-def _matrisler(hareket: str, t: float, taban: float,
-               eksenX: float, eksenY: float):
-    """O andaki arka plan (Mb) ve on katman (Mf) donusumleri."""
+def _ham_matrisler(hareket, t, taban, eksenX, eksenY, fk, oy):
     sb, sf, dxb, dxf, dyb, dyf = _hareket(hareket, t)
+    sf = sb + (sf - sb) * fk
+    dxf = dxb + (dxf - dxb) * fk
+    dyf = dyb + (dyf - dyb) * fk
+    dyb += oy
+    dyf += oy
     kb = taban * sb
     Mb = np.float32([[kb, 0, EN / 2 - kb * TUVAL_EN / 2 + dxb],
                      [0, kb, BOY / 2 - kb * TUVAL_BOY / 2 + dyb]])
@@ -118,6 +121,100 @@ def _matrisler(hareket: str, t: float, taban: float,
     Mf = np.float32([[kf, 0, ex - kf * eksenX + (dxf - dxb)],
                      [0, kf, ey - kf * eksenY + (dyf - dyb)]])
     return Mb, Mf
+
+
+def _kafa_itmesi(hareket, t, taban, eksenX, eksenY, fk, ust):
+    """t anindaki asagi itme: kafayi KAFA_PAYI'na indirmek icin gereken
+    kadar, ama arka plan tuvalinin ust payini asmadan. Bas ve son
+    degerin arasi DOGRUSAL — hareket sabit hizda kalsin."""
+    def uc(tt):
+        Mb, Mf = _ham_matrisler(hareket, tt, taban, eksenX, eksenY, fk, 0.0)
+        gerek = KAFA_PAYI - (Mf[1, 1] * ust + Mf[1, 2])
+        pay = -float(Mb[1, 2])                 # tuvalin kadraj ustundeki payi
+        return min(max(gerek, 0.0), max(pay, 0.0))
+    d0, d1 = uc(0.0), uc(1.0)
+    return d0 + (d1 - d0) * t
+
+
+def _matrisler(hareket: str, t: float, taban: float,
+               eksenX: float, eksenY: float, ayar=(1.0, None, False)):
+    """O andaki arka plan (Mb) ve on katman (Mf) donusumleri.
+
+    ayar = (fk, ust): fk oznenin arka plandan FARKLI hareketini (ek
+    olcek, ek kayma) kisar; ust (oznenin tuvaldeki tepesi) verilirse
+    iki katman birlikte, kafa kadrajda kalacak kadar asagi itilir.
+    Ikisi kadraj_ayari()'ndan gelir: 04 uzak cekimde ozne buyuyunce /
+    yukari kayinca kafasi kadrajin ustunden cikiyordu."""
+    fk, ust = ayar[0], ayar[1]
+    if len(ayar) > 2 and ayar[2]:          # yedek hareket (bkz. kadraj_ayari)
+        hareket = ayar[2]
+    oy = (_kafa_itmesi(hareket, t, taban, eksenX, eksenY, fk, ust)
+          if ust is not None else 0.0)
+    return _ham_matrisler(hareket, t, taban, eksenX, eksenY, fk, oy)
+
+
+FK_UST = 0.6
+KAFA_PAYI = 24     # oznenin tepesi kadraj ustunden en az bu kadar asagida
+
+
+def kadraj_ayari(hareket: str, taban: float, eksenX: float, eksenY: float,
+                 sert) -> tuple:
+    """Ozne butun klip boyunca kadrajin icinde kalsin (kafa kesilmesin).
+
+    Iki katman, arka planin tuval payi yettigi kadar asagi itilir
+    (_kafa_itmesi); yetmezse oznenin farkli hareketi (fk) kisilir. Hic
+    biri yetmezse kafanin en az kesildigi secilir. Kaynak resimde kafa
+    zaten kenara degiyorsa yapilacak bir sey yok.
+
+    FK_UST: oznenin farkli hareketi tam degerin %60'i. Tam degerde
+    ozne kayinca acilan doldurulmus serit 80 px'e cikiyor ve leke gibi
+    okunuyordu (04 kulube, garaj)."""
+    ys, xs = np.nonzero(sert)
+    if not len(ys) or ys.min() <= 2:
+        return FK_UST, None, False
+    ust = float(ys.min())
+    zamanlar = np.linspace(0, 1, 11)
+
+    def tepe(fk, yedek):
+        return min(float(M[1][1, 1] * ust + M[1][1, 2]) for M in
+                   (_matrisler(hareket, t, taban, eksenX, eksenY, (fk, ust, yedek))
+                    for t in zamanlar))
+
+    # "up" (resim yukari kayar) kafasi ustte olan resimde kafayi
+    # kadrajdan cikarir; asagi itme onu telafi edince resim yerinde
+    # sayiyordu (test: 4 px hareket). O resimde "up" yerine yakinlasma.
+    yedek = None
+    if hareket == "up" and max(_kafa_itmesi(hareket, tt, taban, eksenX, eksenY,
+                                            FK_UST, ust) for tt in (0.0, 1.0)) > 1.0:
+        yedek = "in"
+    en_iyi = None
+    for fk in (FK_UST, 0.45, 0.3, 0.15, 0.0):
+        tp = tepe(fk, yedek)
+        if tp >= KAFA_PAYI - 0.5:
+            return fk, ust, yedek
+        if en_iyi is None or tp > en_iyi[0] + 1:
+            en_iyi = (tp, fk)
+    return en_iyi[1], ust, yedek
+
+
+def yakin_doldur(img, delik):
+    """Deligi, her pikselin EN YAKIN delik-disi pikselinin rengiyle
+    doldurur, sonra yumusatir.
+
+    Neden inpaint degil: ozne kayinca acilan serit oznenin hemen
+    kenarinda ve en fazla ~50 px. Orada gorunmesi gereken, kenarin
+    hemen disindaki arka planin devami. Telea/NS uzaktaki renkleri de
+    karistirip capraz cizgiler cekiyordu (04 kulube: kapi direginin
+    acik rengi karanlik ice akti, leke gibi durdu)."""
+    dis = (delik == 0).astype(np.uint8)
+    _, lab = cv2.distanceTransformWithLabels(1 - dis, cv2.DIST_L2, 5,
+                                             labelType=cv2.DIST_LABEL_PIXEL)
+    ys, xs = np.nonzero(dis)
+    tablo = np.zeros((int(lab.max()) + 1, 3), np.uint8)
+    tablo[lab[ys, xs]] = img[ys, xs]
+    dolu = np.where(delik[..., None] > 0, tablo[lab], img)
+    yumusak = cv2.GaussianBlur(dolu, (0, 0), 5)
+    return np.where(delik[..., None] > 0, yumusak, img)
 
 
 def kapla(a, interp):
@@ -169,12 +266,11 @@ def klip_yap(resimYol: Path, maskeYol: Path, hareket: str,
     # inpaint ediliyor, ama alfa onlari geri getirmiyor; arada kirli bir
     # bant kaliyordu. Iki esik ayni yerde olmali.
     sert = (m > 90).astype(np.uint8) * 255
-    genis = cv2.dilate(sert, np.ones((25, 25), np.uint8))
-    kucuk = cv2.resize(img, (TUVAL_EN // 2, TUVAL_BOY // 2))
-    kucukMaske = cv2.resize(genis, (TUVAL_EN // 2, TUVAL_BOY // 2))
-    arkaKucuk = cv2.inpaint(kucuk, kucukMaske, 9, cv2.INPAINT_TELEA)
-    arka = cv2.resize(arkaKucuk, (TUVAL_EN, TUVAL_BOY),
-                      interpolation=cv2.INTER_CUBIC)
+    # 04: yarim cozunurlukte 25 px genisletmeyle inpaint kulube
+    # sahnesinde adamin yaninda leke biraktiriyordu. Dar genisletme +
+    # en yakin renkle doldurma (yakin_doldur).
+    genis = cv2.dilate(sert, np.ones((13, 13), np.uint8))
+    arka = yakin_doldur(img, genis)
     # Oznenin disinda orijinal keskin goruntu kalsin
     arka = np.where(genis[..., None] > 0, arka, img)
 
@@ -188,6 +284,9 @@ def klip_yap(resimYol: Path, maskeYol: Path, hareket: str,
         eksenX, eksenY = float(xs.mean()), float(ys.max())
     else:
         eksenX, eksenY = TUVAL_EN / 2, TUVAL_BOY
+
+    taban = EN / TUVAL_EN
+    ayar = kadraj_ayari(hareket, taban, eksenX, eksenY, sert)
 
     kare = int(round(sure * FPS))
     on = img.astype(np.float32)
@@ -214,8 +313,6 @@ def klip_yap(resimYol: Path, maskeYol: Path, hareket: str,
         stdin=subprocess.PIPE,
     )
 
-    taban = EN / TUVAL_EN
-
     # --- Ozne katmaninin SABIT kirpma kutusu ---------------------------
     # Hareket tek yonlu; basi ve sonu kapsayan birlesim butun arayi da
     # kapsar. Sabit kutu Remotion tarafini basitlestiriyor: tek konum,
@@ -228,7 +325,7 @@ def klip_yap(resimYol: Path, maskeYol: Path, hareket: str,
                                [xs0.min(), ys0.max()], [xs0.max(), ys0.max()]])
             hep = []
             for tt in (0.0, 1.0):
-                _, Mf_ = _matrisler(hareket, tt, taban, eksenX, eksenY)
+                _, Mf_ = _matrisler(hareket, tt, taban, eksenX, eksenY, ayar)
                 hep.append(kose @ Mf_[:, :2].T + Mf_[:, 2])
             hep = np.concatenate(hep)
             pay = 12
@@ -246,11 +343,13 @@ def klip_yap(resimYol: Path, maskeYol: Path, hareket: str,
         onCikti.mkdir(parents=True, exist_ok=True)
 
     for i in range(kare):
-        t = yumusat(i / max(kare - 1, 1))
-        sb, sf, dxb, dxf, dyb, dyf = _hareket(hareket, t)
+        # SABIT HIZ (04): yumusat() hareketin cogunu ilk yarida
+        # bitiriyordu, resim ikinci yarida duruyor gibiydi. Eski
+        # videodaki olcum de dogrusal (her 0,25 sn'de ayni adim).
+        t = i / max(kare - 1, 1)
 
         # On katman kendi ayak noktasindan olceklenir
-        Mb, Mf = _matrisler(hareket, t, taban, eksenX, eksenY)
+        Mb, Mf = _matrisler(hareket, t, taban, eksenX, eksenY, ayar)
 
         # Arka plan zaten inpaint'ten yumusak geliyor; CUBIC yerine
         # LINEAR gorunurde fark yaratmiyor ama kare basina olcülebilir
@@ -266,7 +365,9 @@ def klip_yap(resimYol: Path, maskeYol: Path, hareket: str,
 
         # Capraz sicak isik huzmesi
         yer = -600 + (EN * 0.8 + BOY * 0.6 + 1200) * (i / max(kare - 1, 1))
-        bantK = np.exp(-((caprazK - yer) / 260.0) ** 2)
+        # Huzme yari genislikte (kullanici: "isilti cok buyuk, yarisi
+        # olmali"); Video.tsx'teki 18 birimlik bantla ayni olcude.
+        bantK = np.exp(-((caprazK - yer) / 130.0) ** 2)
         bant = cv2.resize(bantK, (EN, BOY), interpolation=cv2.INTER_LINEAR)[..., None]
         isik = bant * np.array([20, 28, 36], np.float32)
         fr = (fr + isik) * vinyet
@@ -364,6 +465,8 @@ def main() -> int:
 
     if not kuyruk:
         print(f"\nuretilen: 0   atlanan: {atlanan}")
+        plan_efekt_ac(k, a.bolum)
+        plan_onklip_esitle(k)
         return 0
 
     # 2) Klipleri paralel uret
@@ -386,8 +489,41 @@ def main() -> int:
                 print(f"  ! {do}: {e}")
 
     print(f"\nuretilen: {yapilan}   atlanan: {atlanan}")
+    plan_efekt_ac(k, a.bolum)
     plan_onklip_esitle(k)
     return 0
+
+
+def plan_efekt_ac(k: Path, yalniz: str | None) -> None:
+    """Klibi diskte olan resim planlarina efekt/onKlip yolunu yazar.
+
+    04'te plan.json efekt KAPALIYKEN kuruldu (efekt: None); planlar
+    elle duzeltildigi icin yeniden kurulmuyor. Bu yuzden efekt.py
+    URETTIGI bolumun planini kendisi acar. YALNIZ --bolum ile verilen
+    bolume dokunur: onayli partlarin plani degismesin."""
+    if not yalniz:
+        return
+    yol = k / "uretim" / "plan.json"
+    plan = plan_oku(yol)
+    kok = k / "uretim" / "efekt"
+    acilan = 0
+    for b in plan.get("bolumler", []):
+        ad = (f"part{b['no']}" if b.get("tur") == "part" and b.get("no")
+              else b.get("tur", ""))
+        if ad != yalniz:
+            continue
+        for p in b.get("planlar", []):
+            if not p.get("gorsel"):
+                continue
+            kokAd = Path(p["gorsel"]).stem
+            if (kok / ad / f"{kokAd}.mp4").exists():
+                p["efekt"] = f"{ad}/{kokAd}.mp4"
+                if not isinstance(p.get("onKlip"), dict):
+                    p["onKlip"] = f"{ad}/{kokAd}_on"
+                acilan += 1
+    yol.write_text(json.dumps(plan, ensure_ascii=False, indent=2),
+                   encoding="utf-8")
+    print(f"plan.json: {yalniz} — {acilan} resim planinda efekt acik")
 
 
 def plan_onklip_esitle(k: Path) -> None:

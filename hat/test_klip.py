@@ -20,8 +20,19 @@ Olculenler:
   5 GRAFIK    termometre paneli gorunur ve kadrajdan tasmaz
   6 TASMA     sari/amber grafik pikseli kare kenarina degmez
 
-    test_klip.py            # render + olc
-    test_klip.py --olc      # render etmeden son test videosunu olc
+DERINLIK EFEKTI (efekt.py; render gerekmez, matrislerden olculur.
+Veri: video/_test/efekt_veri/uzak.png = 04 part03 kollari acik garaj):
+  7 KAFA      ozne butun klip boyunca kadraj ustunden >= KAFA_PAYI asagida
+              (04: buyuyunce kafa kadrajdan cikiyordu)
+  8 PARALAKS  ozne arka plandan en az 30 px farkli kayar ("resim kendi
+              icinde hareket etmiyor" sikayeti)
+  9 SABIT HIZ her adim ayni boyda (yavaslayip duran egri yakalanir)
+ 10 KENAR     arka plan tuvali kadraji her an tam kaplar
+Leke (ozne kayinca acilan serit) olculemiyor: ornek karede GOZLE bak.
+
+    test_klip.py            # render + olc + efekt
+    test_klip.py --olc      # render etmeden son test videosunu olc + efekt
+    test_klip.py --efekt    # yalniz efekt olcumleri (render YOK)
 """
 import re
 import subprocess
@@ -119,13 +130,62 @@ def olc() -> list[tuple[str, bool, str]]:
     return s
 
 
+def efekt_olc() -> list[tuple[str, bool, str]]:
+    sys.path.insert(0, str(KOK / "hat"))
+    import efekt as E
+    V = K / "efekt_veri"
+    # cv2.imread Turkce harfli yolu (MSİ) acamiyor
+    ham = cv2.imdecode(np.fromfile(str(V / "uzak_maske.png"), np.uint8), 0)
+    m = E.kapla(ham, cv2.INTER_LINEAR)
+    sert = (m > 90).astype(np.uint8) * 255
+    ys, xs = np.nonzero(sert)
+    ex, ey, ust = float(xs.mean()), float(ys.max()), float(ys.min())
+    taban = E.EN / E.TUVAL_EN
+
+    def nokta(Mx, x, y):
+        return np.array([Mx[0, 0] * x + Mx[0, 2], Mx[1, 1] * y + Mx[1, 2]])
+
+    s = []
+    for har in ("lr", "rl", "in", "out", "up"):
+        ayar = E.kadraj_ayari(har, taban, ex, ey, sert)
+        M = [E._matrisler(har, t, taban, ex, ey, ayar) for t in np.linspace(0, 1, 11)]
+        tepe = min(Mf[1, 1] * ust + Mf[1, 2] for _, Mf in M)
+        # ozne TEPESININ arka plana gore yer degistirmesi: yakinlasmada
+        # paralaks olcek farkidir, ayak ekseninden uzaklastikca buyur
+        fark = [nokta(Mf, ex, ust) - nokta(Mb, ex, ust) for Mb, Mf in M]
+        paralaks = float(np.hypot(*(fark[-1] - fark[0])))
+        adim = [float(np.hypot(*(nokta(M[i + 1][0], 300, 300) - nokta(M[i][0], 300, 300))))
+                for i in range(10)]
+        sabit = max(adim) - min(adim) <= 0.15 * max(adim) + 0.5
+        olcek = abs(M[-1][0][0, 0] - M[0][0][0, 0]) * E.EN
+        toplam = sum(adim) + olcek       # kamera hareketi: kayma + yakinlasma
+        kenar = all(Mb[0, 2] <= 0.5 and Mb[1, 2] <= 0.5
+                    and Mb[0, 0] * E.TUVAL_EN + Mb[0, 2] >= E.EN - 0.5
+                    and Mb[1, 1] * E.TUVAL_BOY + Mb[1, 2] >= E.BOY - 0.5
+                    for Mb, _ in M)
+        s.append((f"KAFA {har}", tepe >= E.KAFA_PAYI - 0.5,
+                  f"tepe {tepe:.0f} px (en az {E.KAFA_PAYI}), ayar {ayar}"))
+        s.append((f"PARALAKS {har}", paralaks >= 30, f"{paralaks:.0f} px (en az 30)"))
+        s.append((f"HAREKET {har}", toplam >= 100, f"{toplam:.0f} px (en az 100)"))
+        s.append((f"SABIT HIZ {har}", sabit, f"adim {min(adim):.1f}-{max(adim):.1f} px"))
+        s.append((f"KENAR {har}", kenar, "tuval kadraji kapliyor" if kenar else "KENAR ACILIYOR"))
+    return s
+
+
 def main() -> int:
+    if "--efekt" in sys.argv:
+        sonuc = efekt_olc()
+        for ad, ok, ayrinti in sonuc:
+            print(f"  {'GECTI' if ok else 'KALDI'}  {ad:<30} {ayrinti}")
+        hepsi = all(ok for _, ok, _ in sonuc)
+        print("\nEFEKT TESTI " + ("GECTI" if hepsi else "KALDI"))
+        return 0 if hepsi else 1
     if "--olc" not in sys.argv:
         print("test klibi render ediliyor (~1-2 dk)...")
         if not render():
             print("KALDI: render basarisiz")
             return 1
-    sonuc = olc()
+    sonuc = olc() + efekt_olc()
     for ad, ok, ayrinti in sonuc:
         print(f"  {'GECTI' if ok else 'KALDI'}  {ad:<30} {ayrinti}")
     hepsi = all(ok for _, ok, _ in sonuc)

@@ -266,10 +266,10 @@ ASAMALAR = {
 # 'senkron' YAZI'dan SONRA durur: yazi_yeri.py koseyi planin
 # resmine bakarak seciyor, senkron o secimi aynen tasiyip yalniz
 # zamani degistiriyor ve yaziyi bolum katmanina aliyor.
-# 'efekt' asamasi da SIRA'da yok (2026-11-20): derinlik efekti resmi
-# yirtiyordu. Gerekirse elle: montaj.py <klasor> efekt
+# 'efekt' 2026-11-20'de cikarilmisti (leke), 21'inde duzeltilip geri
+# kondu: resimler kendi icinde hareket etmeli (adam/arka plan ayri).
 SIRA = ["seslendir", "zamanla", "kelime", "plan",
-        "yazi", "senkron", "kontrol"]
+        "efekt", "yazi", "senkron", "kontrol"]
 
 
 def main() -> int:
