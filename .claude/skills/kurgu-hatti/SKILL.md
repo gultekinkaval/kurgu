@@ -303,6 +303,10 @@ vinyet de gitti, kullanıcıya söylenmedi. Kullanıcı "resimler kaymıyor,
 ışık hüzmesi nerde" dedi. Şimdi düz resimde: güçlü KAMERA hareketi
 (Video.tsx, kenar açılmaz kuralıyla), çapraz sıcak hüzme + vinyet.
 
+**Resim hareketi SABİT HIZDA.** Yavaşlayan eğri (yum) hareketin %85'ini
+planın ilk yarısında bitiriyordu; kullanıcı "resimler sabit" dedi.
+Işık hüzmesi bandı karenin ~%26'sı (kullanıcı: "yarısı olmalı").
+
 **Hareketi ölçerken üst katmanları dışla.** Faz korelasyonu tüm karede
 yapılınca sabit yazılar/etiket 0 kayma gösterdi; ortadan kırpınca
 gerçek değer çıktı. Ölçüm: kare ortası, ORB + estimateAffinePartial2D.

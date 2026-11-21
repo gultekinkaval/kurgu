@@ -264,8 +264,13 @@ export const PlanSahne: React.FC<{
   // kaymiyordu (efekt klibinde hareket klibin icinde oldugu icin
   // gorunmuyordu). Kullanici: "resimler kaymiyor hareket etmiyor".
   const planKare = Math.max(1, Math.round((p.bit - p.bas) * fps));
+  // SABIT HIZ (04): yum egrisiyle hareketin %85'i planin ilk yarisinda
+  // bitiyor, son %40'ta resim 7 px kayiyordu; baslangic da gecise denk
+  // geldigi icin kullanici "resimler hareket etmiyor, sabit" dedi.
+  // Olculdu (part05 p13: %75 -> %95 arasi +7 px). Dogrusal: plan boyunca
+  // ayni hizda kayar.
   const t = interpolate(frame / planKare, [0, 1], [0, 1], {
-    easing: yum,
+    extrapolateLeft: "clamp", extrapolateRight: "clamp",
   });
   const aOlcek = interpolate(t, [0, 1], [k.a0, k.a1]);
   const aX = interpolate(t, [0, 1], [0, k.dx]);
@@ -393,9 +398,11 @@ export const PlanSahne: React.FC<{
           <AbsoluteFill style={{
             mixBlendMode: "screen",
             opacity: 0.9,
-            background: `linear-gradient(115deg, rgba(255,190,110,0) ${(-30 + t * 70).toFixed(1)}%, ` +
-              `rgba(255,190,110,0.45) ${(-12 + t * 70).toFixed(1)}%, rgba(255,214,150,0.6) ${(-4 + t * 70).toFixed(1)}%, ` +
-              `rgba(255,190,110,0.42) ${(4 + t * 70).toFixed(1)}%, rgba(255,190,110,0) ${(22 + t * 70).toFixed(1)}%)`,
+            // Bant genisligi YARIYA indi (52 -> 26 birim): kullanici "onden
+            // gecen isilti cok buyuk, yarisi olmali" dedi.
+            background: `linear-gradient(115deg, rgba(255,190,110,0) ${(-15 + t * 85).toFixed(1)}%, ` +
+              `rgba(255,190,110,0.45) ${(-6 + t * 85).toFixed(1)}%, rgba(255,214,150,0.6) ${(-2 + t * 85).toFixed(1)}%, ` +
+              `rgba(255,190,110,0.42) ${(2 + t * 85).toFixed(1)}%, rgba(255,190,110,0) ${(11 + t * 85).toFixed(1)}%)`,
           }} />
           <AbsoluteFill style={{
             background: "radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)",
