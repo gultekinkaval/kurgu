@@ -15,7 +15,7 @@ Olculenler:
               en az yarisi (yavaslayip duran egri yakalanir), toplam
               kayma yeterli
   2 KENAR     hicbir anda resmin kenari acilmaz (kare kenari siyah degil)
-  3 ISILTI    Video.tsx'teki huzme bandi genisligi 26 (+-3)
+  3 ISILTI    Video.tsx'teki huzme bandi genisligi 18 (+-2)
   4 YAZI      "ARME OHNE" kutusu gorunur (sari piksel sol ustte)
   5 GRAFIK    termometre paneli gorunur ve kadrajdan tasmaz
   6 TASMA     sari/amber grafik pikseli kare kenarina degmez
@@ -101,7 +101,7 @@ def olc() -> list[tuple[str, bool, str]]:
     m = re.search(r"linear-gradient\(115deg, rgba\(255,190,110,0\) \$\{\((-?\d+) \+ t \* \d+\)", v)
     m2 = re.search(r"rgba\(255,190,110,0\) \$\{\((\d+) \+ t \* \d+\)\.toFixed\(1\)\}%\)`", v)
     gen = (int(m2.group(1)) - int(m.group(1))) if (m and m2) else None
-    s.append(("ISILTI bant genisligi", gen is not None and abs(gen - 26) <= 3, f"{gen} (hedef 26)"))
+    s.append(("ISILTI bant genisligi", gen is not None and abs(gen - 18) <= 2, f"{gen} (hedef 18)"))
     # 4 YAZI
     f = kare(3.0)
     sol = sari_maske(f)[100:700, 0:900].mean() if f is not None else 0
