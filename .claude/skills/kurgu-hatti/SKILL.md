@@ -355,6 +355,13 @@ uydurmadır, ses temizdir.
 başlayınca Flow marka adını kumaşın üzerine yazıyor. "The heated
 jacket from the reference image, in use." de.
 
+**Flow promptunda adam TARİF EDİLİR, yüzü net istenir** (2026-11-21,
+kullanıcı onayladı: "adam direkt görseldeki çıktı"). Eski şablon "yüzü
+görünmesin" diyordu, Flow başka adam uydurdu. Şablon:
+`prompt_taslak.FLOW_ADAM`. Montu da rengi ve kesimiyle yaz ("plain black
+hooded shell, no fur trim") — yalnız "reference image" demek yetmedi.
+Araca binme (otobüs) sahnesi yazma, defalarca bozuldu.
+
 **Flow promtunda referans cümlesi olmalı.** Resim promtlarında vardı,
 Flow'da yoktu; başka adam ve başka ürün çıktı.
 

@@ -145,11 +145,24 @@ KUYRUK = ("Photoreal, cinematic, 16:9. The man matches the first reference "
 # bambaska bir adam cikti. Flow'da YUZ istemiyoruz (bozuyor), ama
 # URUN referanstan gelmeli, kiyafeti giyen kisi de referans kisiyle
 # ayni govde/giyim olmali — arkadan, profilden, yuzu secilmeden.
-FLOW_KUYRUK = ("The jacket is exactly the product in the reference "
+# 2026-11-21 DEGISTI (kullanici: "bu yazma seklini kaydet, adam direkt
+# gorseldeki cikti"). "Yuzu hic gorunmesin" deyince Flow yuzu referansa
+# benzetmek zorunda kalmiyor, kendi adamini uyduruyordu (04 final, part02
+# v5: beyaz ceketli baska adam). Simdi adam TARIF EDILIR ve yuzu net,
+# referansla ayni istenir; az hareket eder, hareketi kamera yapar.
+# URUN de sahne cumlesinde RENK ve KESIMIYLE yazilir ("a plain black
+# hooded shell, no fur trim"); "reference image" demek yetmiyor —
+# part02'de gri mont ve kurklu parka cikti.
+FLOW_ADAM = ("The man is exactly the man in the first reference image: "
+             "same face, completely bald head with no hair at all, "
+             "thin-rimmed rectangular glasses, clean-shaven, mid-forties, "
+             "stocky build. His face is clearly visible in every medium "
+             "shot and must match the reference face. He is the only "
+             "person in focus and wears no other coat or blazer. "
+             "He moves very little and calmly; the camera does the moving. ")
+FLOW_KUYRUK = ("The jacket is exactly the product in the second reference "
                "image: same colour, same cut, same panels and seams. "
-               "Its wearer is the man in the person reference image, "
-               "but seen from behind, in profile or out of focus — "
-               "his face is never clearly visible. "
+               + FLOW_ADAM +
                "The camera moves slowly and smoothly on a gimbal, "
                "never stopping and never fast. The whole frame stays "
                "in crisp, sharp focus with no motion blur; nothing "

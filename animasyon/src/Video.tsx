@@ -397,14 +397,16 @@ export const PlanSahne: React.FC<{
         <AbsoluteFill style={{ pointerEvents: "none" }}>
           <AbsoluteFill style={{
             mixBlendMode: "screen",
-            opacity: 0.75,
+            opacity: 0.45,
             // Bant genisligi YARIYA indi (52 -> 26 birim): kullanici "onden
             // gecen isilti cok buyuk, yarisi olmali" dedi.
             // Bir kez daha kisildi (26 -> 18 birim, opaklik 0.9 -> 0.75):
             // kullanici part04'ten sonra "biraz daha kisalim" dedi.
-            background: `linear-gradient(115deg, rgba(255,190,110,0) ${(-10 + t * 90).toFixed(1)}%, ` +
-              `rgba(255,190,110,0.45) ${(-4 + t * 90).toFixed(1)}%, rgba(255,214,150,0.6) ${(-1 + t * 90).toFixed(1)}%, ` +
-              `rgba(255,190,110,0.42) ${(2 + t * 90).toFixed(1)}%, rgba(255,190,110,0) ${(8 + t * 90).toFixed(1)}%)`,
+            // Ucuncu kez (18 -> 12 birim, opaklik 0.75 -> 0.45): "isik
+            // huzmesi hala cok fazla, onu da kis" (2026-11-21).
+            background: `linear-gradient(115deg, rgba(255,190,110,0) ${(-7 + t * 90).toFixed(1)}%, ` +
+              `rgba(255,190,110,0.45) ${(-3 + t * 90).toFixed(1)}%, rgba(255,214,150,0.6) ${(-1 + t * 90).toFixed(1)}%, ` +
+              `rgba(255,190,110,0.42) ${(1 + t * 90).toFixed(1)}%, rgba(255,190,110,0) ${(5 + t * 90).toFixed(1)}%)`,
           }} />
           <AbsoluteFill style={{
             background: "radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)",

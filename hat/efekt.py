@@ -170,8 +170,16 @@ def kadraj_ayari(hareket: str, taban: float, eksenX: float, eksenY: float,
     ozne kayinca acilan doldurulmus serit 80 px'e cikiyor ve leke gibi
     okunuyordu (04 kulube, garaj)."""
     ys, xs = np.nonzero(sert)
-    if not len(ys) or ys.min() <= 2:
-        return FK_UST, None, False
+    if not len(ys):
+        return FK_UST, None, None
+    if ys.min() <= 2:
+        # Kafa kaynak resimde zaten ust kenara degiyor (yakin cekim).
+        # Ozne ayak ekseninden ek buyurse yuz kesiliyordu (04 part02
+        # p10/p22/p25: kas hizasindan). Ozne arka planla birlikte
+        # hareket eder (fk=0); yakin cekimde paralaks zaten okunmuyor.
+        # Kadraj, arka planin payi yettigi kadar asagi itilir (ust=0:
+        # kafa tepeye degiyor say); "up" kafayi disari tasir -> "in".
+        return 0.0, 0.0, ("in" if hareket == "up" else None)
     ust = float(ys.min())
     zamanlar = np.linspace(0, 1, 11)
 
@@ -367,9 +375,11 @@ def klip_yap(resimYol: Path, maskeYol: Path, hareket: str,
         yer = -600 + (EN * 0.8 + BOY * 0.6 + 1200) * (i / max(kare - 1, 1))
         # Huzme yari genislikte (kullanici: "isilti cok buyuk, yarisi
         # olmali"); Video.tsx'teki 18 birimlik bantla ayni olcude.
-        bantK = np.exp(-((caprazK - yer) / 130.0) ** 2)
+        bantK = np.exp(-((caprazK - yer) / 90.0) ** 2)
         bant = cv2.resize(bantK, (EN, BOY), interpolation=cv2.INTER_LINEAR)[..., None]
-        isik = bant * np.array([20, 28, 36], np.float32)
+        # 2026-11-21 bir kez daha kisildi (genislik 130 -> 90, guc %55):
+        # kullanici "isik huzmesi hala cok fazla" dedi.
+        isik = bant * np.array([11, 15, 20], np.float32)
         fr = (fr + isik) * vinyet
         p.stdin.write(np.clip(fr, 0, 255).astype(np.uint8).tobytes())
 
