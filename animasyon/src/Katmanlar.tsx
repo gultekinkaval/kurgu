@@ -1,3 +1,4 @@
+import { tema } from "./tema";
 ﻿import React from "react";
 import {
   AbsoluteFill,
@@ -206,7 +207,7 @@ export const PartBasligi: React.FC<{
             width: `calc(${serit * 100}% + ${punto * 1.6}px)`,
             maxWidth: width * 0.62,
             background:
-              "linear-gradient(90deg, rgba(40,150,230,0) 0%, rgba(58,170,245,0.85) 12%, rgba(80,195,255,0.95) 44%, rgba(120,215,255,1) 92%, rgba(190,240,255,0.9) 100%)",
+              `linear-gradient(90deg, rgba(0,0,0,0) 0%, ${tema().bantA} 12%, ${tema().bantB} 92%, rgba(230,255,245,0.9) 100%)`,
             filter: `blur(${punto * 0.1}px)`,
             opacity: 0.94,
             boxShadow: serit < 1 ? `${punto * 0.5}px 0 ${punto * 1.1}px rgba(130,215,255,0.75)` : "none",
@@ -281,9 +282,8 @@ export const TeknikEtiket: React.FC<{
           bottom: height * 0.055,
           maxWidth: width * 0.52,
           textAlign: "right",
-          // Arkada yari saydam koyu zemin (04): urun videosunun beyaz
-          // studyo karelerinde beyaz satirlar okunmuyordu (part03).
-          background: "linear-gradient(270deg, rgba(8,10,14,0.62), rgba(8,10,14,0.38))",
+          // Koyu zemin YOK (05 part02, kullanici: "etiketin altina karalti
+          // koymussun, normalde bos oluyordu"). Okunurluk golgeyle.
           padding: `${Math.round(height * 0.012)}px ${Math.round(width * 0.012)}px`,
           borderRadius: 4,
           fontFamily: SANS,
@@ -291,7 +291,7 @@ export const TeknikEtiket: React.FC<{
           fontSize: punto,
           lineHeight: 1.44,
           color: "#ffffff",
-          textShadow: "0 0 11px rgba(0,0,0,0.95), 0 2px 6px rgba(0,0,0,0.9)",
+          textShadow: "0 0 10px rgba(0,0,0,1), 0 0 22px rgba(0,0,0,0.85), 0 2px 6px rgba(0,0,0,1)",
         }}
       >
         {maddeler.map((m, i) => {
@@ -381,7 +381,7 @@ export const AltBant: React.FC<{
             whiteSpace: "nowrap",
             background:
               "linear-gradient(90deg, rgba(4,10,20,0) 0%, rgba(4,10,20,0.72) 16%, rgba(4,10,20,0.82) 50%, rgba(4,10,20,0.72) 84%, rgba(4,10,20,0) 100%)",
-            textShadow: `0 0 ${12 + 14 * nefes}px rgba(90,190,255,0.95), 0 0 ${34 + 20 * nefes}px rgba(50,150,235,0.6), 0 2px 7px rgba(0,0,0,0.95)`,
+            textShadow: `0 0 ${12 + 14 * nefes}px rgba(${tema().bantIsilti},0.95), 0 0 ${34 + 20 * nefes}px rgba(${tema().bantIsilti},0.6), 0 2px 7px rgba(0,0,0,0.95)`,
           }}
         >
           {metin}

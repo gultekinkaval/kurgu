@@ -94,6 +94,18 @@ göre sırala. Eşleştirme **numaraya** göre yapılır, bir numara eksikse
 (bir kez 10.jpg eksik geldi) betik durur ve haklı olarak durur: eksikle
 devam edilirse bütün eşleştirme kayar.
 
+**Büyütme Real-ESRGAN ile (KURAL, 2026-11-23, kullanıcı "yeni yöntem").**
+Flow resimleri 1376 px gelir; `yerlestir_toplu.py` onları `hat\buyut.py`
+ile (Real-ESRGAN x4plus, GTX 1650'de ~24 sn/resim, %25 lanczos harmanı)
+2752'ye çıkarır. Elle yerleştirirken de lanczos değil bu kullanılır;
+bulanık resmi kırpmak gerekirse `hat\buyut.py GİRİŞ ÇIKIŞ --kirp w:h:x:y`
+(kaynak pikseliyle) — önce kırpar, sonra büyütür. Araç
+`kit\araclar\realesrgan\` içinde (git dışı); yoksa betik lanczos'a düşer.
+
+**Ürün dekupajı:** `hat\dekupe.py` (rembg + BiRefNet, ~9 sn/resim) ürün
+fotoğrafının arka planını siler. Flow ürünü bozduğunda gerçek ürün
+fotoğrafı dekupe edilip kendi animasyonumuzda kullanılabilir.
+
 ### Vurgu koordinatları
 
 Koordinatları scriptten uydurma, **resme bakarak** hesapla.
@@ -361,6 +373,12 @@ görünmesin" diyordu, Flow başka adam uydurdu. Şablon:
 `prompt_taslak.FLOW_ADAM`. Montu da rengi ve kesimiyle yaz ("plain black
 hooded shell, no fur trim") — yalnız "reference image" demek yetmedi.
 Araca binme (otobüs) sahnesi yazma, defalarca bozuldu.
+
+**Resim ikiye bölünmesin** (05, 2026-11-22): ürün referansı Amazon'un
+beyaz zeminli/kolaj resmi olunca model adamın yanına ayrı ürün paneli
+koydu. KUYRUK'ta "one single continuous photograph … not a collage, not a
+split screen" kuralı var; ürün yalnız sahnenin içinde, elde. Resim
+promptuna marka adı yazma (Braun).
 
 **Flow promtunda referans cümlesi olmalı.** Resim promtlarında vardı,
 Flow'da yoktu; başka adam ve başka ürün çıktı.

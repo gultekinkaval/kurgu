@@ -94,10 +94,13 @@ def _hareket(hareket: str, t: float):
     # Simdi: zoom %4 -> %10, yanal 200 -> 360 piksel, dikey 110 -> 200.
     # Tuval payi: sb=1.20'de yatayda +-192, dikeyde +-108 piksel yer
     # var; degerler bunun icinde kaliyor, kenar bosa dusmuyor.
+    # Yakinlasma/uzaklasmada da ozne YANA kayar (arka plan kaymaz):
+    # yalniz olcek farki varken kafa korumasi fk'yi kisinca paralaks
+    # sifira iniyordu (05 Vital ornegi: "adam yine hareket etmiyor").
     if hareket == "in":
-        return 1 + .10 * t, 1 + .18 * t, 0, 0, 0, 0
+        return 1 + .10 * t, 1 + .18 * t, 0, -70 + 140 * t, 0, 0
     if hareket == "out":
-        return 1.10 - .10 * t, 1.18 - .18 * t, 0, 0, 0, 0
+        return 1.10 - .10 * t, 1.18 - .18 * t, 0, 70 - 140 * t, 0, 0
     if hareket == "lr":
         return 1.20, 1.26, -180 + 360 * t, -260 + 520 * t, 0, 0
     if hareket == "rl":
@@ -108,7 +111,9 @@ def _hareket(hareket: str, t: float):
 def _ham_matrisler(hareket, t, taban, eksenX, eksenY, fk, oy):
     sb, sf, dxb, dxf, dyb, dyf = _hareket(hareket, t)
     sf = sb + (sf - sb) * fk
-    dxf = dxb + (dxf - dxb) * fk
+    # Yana paralaks fk'den BAGIMSIZ: kafayi yukari itmez, kirpmaz.
+    # fk yalniz olcek ve dikey farki kisar (kafa korumasi).
+    dxf = dxb + (dxf - dxb) * FK_UST
     dyf = dyb + (dyf - dyb) * fk
     dyb += oy
     dyf += oy
@@ -154,6 +159,7 @@ def _matrisler(hareket: str, t: float, taban: float,
 
 
 FK_UST = 0.6
+KAFA_ITME_SINIRI = 40   # px; ustu alttan fazla kirpar
 KAFA_PAYI = 24     # oznenin tepesi kadraj ustunden en az bu kadar asagida
 
 
@@ -191,9 +197,14 @@ def kadraj_ayari(hareket: str, taban: float, eksenX: float, eksenY: float,
     # "up" (resim yukari kayar) kafasi ustte olan resimde kafayi
     # kadrajdan cikarir; asagi itme onu telafi edince resim yerinde
     # sayiyordu (test: 4 px hareket). O resimde "up" yerine yakinlasma.
+    # Yana/yukari kaymada (taban olcek 1,20) kafayi korumak icin kadraj
+    # cok asagi itilirse alttan da o kadar gidiyor: 05 Vital ornegi,
+    # masadaki tablet kadrajdan cikti. Itme KAFA_ITME_SINIRI'ni gecerse
+    # bastan tam kareyle baslayan yakinlasma ("in") kullanilir.
     yedek = None
-    if hareket == "up" and max(_kafa_itmesi(hareket, tt, taban, eksenX, eksenY,
-                                            FK_UST, ust) for tt in (0.0, 1.0)) > 1.0:
+    itme = max(_kafa_itmesi(hareket, tt, taban, eksenX, eksenY, FK_UST, ust)
+               for tt in (0.0, 1.0))
+    if (hareket == "up" and itme > 1.0) or             (hareket in ("lr", "rl") and itme > KAFA_ITME_SINIRI):
         yedek = "in"
     en_iyi = None
     for fk in (FK_UST, 0.45, 0.3, 0.15, 0.0):

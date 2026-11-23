@@ -14,7 +14,9 @@ import { AltBant, FontTanimi, PartBasligi, TeknikEtiket } from "./Katmanlar";
 import { SahneYazi, YaziHareket } from "./SahneYazi";
 import { AboneOl } from "./AboneOl";
 import { dilAyarla, sayiOku } from "./dil";
+import { temaAyarla } from "./tema";
 import { heizAnimasyon } from "./Heiz";
+import { vitalAnimasyon } from "./Vital";
 import {
   AkisOku, Elektrik, Isaret, IsiAkisi, IsikSisi, Kor,
   OlcuCizgi, SesDalgasi, VurguHalka,
@@ -46,7 +48,9 @@ const ARKA_TUR = ["isi", "kor"];
 const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
                  "uyari", "damga", "sayac", "gosterge",
                  // 04_heizjacke_de: videoya ozel animasyonlar (Heiz.tsx)
-                 "akku", "laufzeit", "thermo", "zonen", "mah"];
+                 "akku", "laufzeit", "thermo", "zonen", "mah",
+                 // 05 Premium Vital (Vital.tsx)
+                 "fieber", "messzeit", "speicher", "datenblatt", "abstand", "modus", "vielseitig"];
 
 /** Her vurgu tipinin varsayilan rengi. Planda "renk" verilirse o kullanilir. */
 const VARSAYILAN_RENK: Record<string, string> = {
@@ -746,7 +750,8 @@ export const PlanSahne: React.FC<{
         // Cagri'nin yalniz PANELI; halka ve cizgi yukarida, oznenin
         // altinda cizildi. Kart bitkinin/adamin arkasinda kalmasin.
         {
-          const hz = heizAnimasyon(v.tip, `u${i}`, yer, parca, bas, s);
+          const hz = heizAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? vitalAnimasyon(v.tip, `u${i}`, yer, parca, bas, s);
           if (hz) return hz;
         }
         if (v.tip === "cagri") {
@@ -917,6 +922,7 @@ const KatmanCiz: React.FC<{ k: Katman; b: Bolum; fps: number }> = ({ k, b, fps }
 export const Video: React.FC<{ plan: PlanDosyasi; kaydir: number }> = ({ plan, kaydir }) => {
   const { fps } = useVideoConfig();
   dilAyarla(plan.video.dil);
+  temaAyarla((plan.video as { tema?: string }).tema);
   const F = (sn: number) => Math.round((sn - kaydir) * fps);
 
   return (

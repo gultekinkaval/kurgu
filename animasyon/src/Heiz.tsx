@@ -21,13 +21,15 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { sayiOku, sayiYaz } from "./dil";
+import { tema } from "./tema";
 
 const SIKI = "'wght' 800, 'wdth' 68";
 const ORTA = "'wght' 500, 'wdth' 88";
 const ALT = "'wght' 600, 'wdth' 72";
 const FONT = "Archivo, Arial, sans-serif";
 const E = Easing.bezier(0.16, 1, 0.3, 1);
-const AMBER = "rgba(255,186,64,0.98)";
+// amberRenk() artik temadan (tema.ts): Vital yesil, digerleri amber.
+const amberRenk = () => tema().amber;
 const SICAK = "rgba(255,120,40,0.98)";
 const SOLUK = "rgba(255,255,255,0.32)";
 const golge = "0 2px 10px rgba(0,0,0,0.9)";
@@ -66,12 +68,12 @@ const Zemin: React.FC<{ en: number; boy: number; op: number; children: React.Rea
     position: "absolute", left, top, width: en, height: boy,
     transform: `scale(${OLCEK})`, transformOrigin: "top left",
     background: "linear-gradient(135deg, rgba(8,10,14,0.84), rgba(8,10,14,0.66))",
-    borderLeft: `3px solid ${AMBER}`, opacity: op, padding: "18px 22px",
+    borderLeft: `3px solid ${amberRenk()}`, opacity: op, padding: "18px 22px",
     boxSizing: "border-box",
   }}>{children}</div>
 );
 
-const Baslik: React.FC<{ t: string; renk?: string }> = ({ t, renk = AMBER }) => (
+const Baslik: React.FC<{ t: string; renk?: string }> = ({ t, renk = amberRenk() }) => (
   <div style={{ fontFamily: FONT, fontVariationSettings: ALT, fontSize: 15,
     letterSpacing: "0.22em", color: renk, textShadow: golge, marginBottom: 12 }}>{t}</div>
 );
@@ -105,7 +107,7 @@ export const AkkuDisplay: React.FC<{ yer: Nokta; parca: string[]; bas: number; s
               const yan = A(6 + i * 6, 14 + i * 6, 0, 1) * (i < dolu ? 1 : 0.12);
               const op = i === dolu - 1 ? yan * bosalma : yan;
               return <rect key={i} x={14 + i * 41} y={14} width={34} height={68} rx={5}
-                           fill={i === 0 && dolu === 1 ? "rgba(255,110,110,0.98)" : AMBER}
+                           fill={i === 0 && dolu === 1 ? "rgba(255,110,110,0.98)" : amberRenk()}
                            opacity={op} />;
             })}
           </svg>
@@ -154,11 +156,11 @@ export const LaufzeitUhr: React.FC<{ yer: Nokta; parca: string[]; bas: number; s
               marginBottom: 12, opacity: A(i * 5, 8 + i * 5, 0, 1) }}>
               <div style={{ width: 92, fontFamily: FONT, fontVariationSettings: ALT,
                 fontSize: 15, letterSpacing: "0.16em", textShadow: golge,
-                color: i === 2 ? AMBER : "rgba(255,255,255,0.7)" }}>{ad}</div>
+                color: i === 2 ? amberRenk() : "rgba(255,255,255,0.7)" }}>{ad}</div>
               <div style={{ width: 190, height: 16, background: "rgba(0,0,0,0.55)",
                 border: `1px ${bilinmez ? "dashed" : "solid"} rgba(255,255,255,0.3)` }}>
                 <div style={{ width: `${g * 100}%`, height: "100%",
-                  background: i === 2 ? AMBER : "rgba(255,255,255,0.55)" }} />
+                  background: i === 2 ? amberRenk() : "rgba(255,255,255,0.55)" }} />
               </div>
               <div style={{ fontFamily: FONT, fontVariationSettings: SIKI, fontSize: 32,
                 fontVariantNumeric: "tabular-nums", textShadow: golge,
@@ -208,18 +210,18 @@ export const Thermometer: React.FC<{ yer: Nokta; parca: string[]; bas: number; s
             {st.map((t, i) => {
               const y = TUP_Y + TUP_B * (1 - (t - MIN) / (MAX - MIN));
               return <line key={i} x1={56} x2={72} y1={y} y2={y}
-                           stroke={AMBER} strokeWidth={3} opacity={adim(i)} />;
+                           stroke={amberRenk()} strokeWidth={3} opacity={adim(i)} />;
             })}
           </svg>
           <div>
             <div style={{ fontFamily: FONT, fontVariationSettings: SIKI, fontSize: 64,
               color: "rgba(255,255,255,0.98)", textShadow: golge, lineHeight: 1 }}>
-              {Math.round(deger)}<span style={{ fontSize: 30, color: AMBER }}>°C</span>
+              {Math.round(deger)}<span style={{ fontSize: 30, color: amberRenk() }}>°C</span>
             </div>
             {st.map((t, i) => (
               <div key={i} style={{ fontFamily: FONT, fontVariationSettings: ALT, fontSize: 17,
                 letterSpacing: "0.14em", marginTop: i ? 6 : 16, textShadow: golge,
-                color: i === 2 ? AMBER : "rgba(255,255,255,0.75)", opacity: adim(i) }}>
+                color: i === 2 ? amberRenk() : "rgba(255,255,255,0.75)", opacity: adim(i) }}>
                 STUFE {i + 1} · {t} °C
               </div>
             ))}
@@ -289,7 +291,7 @@ export const ZonenKarte: React.FC<{ yer: Nokta; parca: string[]; bas: number; su
               {Math.min(n, Math.floor(A(10, 10 + n * 4 + 8, 0, n + 0.99)))}
             </div>
             <div style={{ fontFamily: FONT, fontVariationSettings: ALT, fontSize: 17,
-              letterSpacing: "0.18em", color: AMBER, textShadow: golge }}>ZONEN</div>
+              letterSpacing: "0.18em", color: amberRenk(), textShadow: golge }}>ZONEN</div>
             <div style={{ fontFamily: FONT, fontVariationSettings: ALT, fontSize: 15,
               letterSpacing: "0.14em", marginTop: 10, textShadow: golge,
               color: arme ? "rgba(126,235,170,0.98)" : "rgba(255,110,110,0.98)",
@@ -331,8 +333,8 @@ export const MahFalle: React.FC<{ yer: Nokta; parca: string[]; bas: number; sure
               <span style={{ fontVariationSettings: SIKI, fontSize: 40, color: "rgba(255,255,255,0.98)" }}>
                 {sayiYaz(mah)}</span>
               <span style={{ fontVariationSettings: ORTA, fontSize: 18, color: SOLUK }}>mAh</span>
-              <span style={{ fontVariationSettings: ORTA, fontSize: 30, color: AMBER }}>×</span>
-              <span style={{ fontVariationSettings: SIKI, fontSize: 40, color: AMBER }}>
+              <span style={{ fontVariationSettings: ORTA, fontSize: 30, color: amberRenk() }}>×</span>
+              <span style={{ fontVariationSettings: SIKI, fontSize: 40, color: amberRenk() }}>
                 {sayiYaz(volt.deger, volt.ondalik)}</span>
               <span style={{ fontVariationSettings: ORTA, fontSize: 18, color: SOLUK }}>V</span>
               <span style={{ fontVariationSettings: ORTA, fontSize: 30, color: "rgba(255,255,255,0.7)" }}>=</span>

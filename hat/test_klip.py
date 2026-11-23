@@ -24,7 +24,7 @@ DERINLIK EFEKTI (efekt.py; render gerekmez, matrislerden olculur.
 Veri: video/_test/efekt_veri/uzak.png = 04 part03 kollari acik garaj):
   7 KAFA      ozne butun klip boyunca kadraj ustunden >= KAFA_PAYI asagida
               (04: buyuyunce kafa kadrajdan cikiyordu)
-  8 PARALAKS  ozne arka plandan en az 30 px farkli kayar ("resim kendi
+  8 PARALAKS  ozne arka plandan en az 60 px farkli kayar ("resim kendi
               icinde hareket etmiyor" sikayeti)
   9 SABIT HIZ her adim ayni boyda (yavaslayip duran egri yakalanir)
  10 KENAR     arka plan tuvali kadraji her an tam kaplar
@@ -165,7 +165,7 @@ def efekt_olc() -> list[tuple[str, bool, str]]:
                     for Mb, _ in M)
         s.append((f"KAFA {har}", tepe >= E.KAFA_PAYI - 0.5,
                   f"tepe {tepe:.0f} px (en az {E.KAFA_PAYI}), ayar {ayar}"))
-        s.append((f"PARALAKS {har}", paralaks >= 30, f"{paralaks:.0f} px (en az 30)"))
+        s.append((f"PARALAKS {har}", paralaks >= 60, f"{paralaks:.0f} px (en az 60)"))
         s.append((f"HAREKET {har}", toplam >= 100, f"{toplam:.0f} px (en az 100)"))
         s.append((f"SABIT HIZ {har}", sabit, f"adim {min(adim):.1f}-{max(adim):.1f} px"))
         s.append((f"KENAR {har}", kenar, "tuval kadraji kapliyor" if kenar else "KENAR ACILIYOR"))

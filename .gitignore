@@ -54,3 +54,6 @@ kit/ortak/*.png
 !video/_test/logo_kose.png
 !video/_test/efekt_veri/
 !video/_test/efekt_veri/**
+
+# Dis araclar (Real-ESRGAN exe ve modelleri, ~45 MB) - git disi
+kit/araclar/

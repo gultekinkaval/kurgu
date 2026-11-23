@@ -129,7 +129,10 @@ VURGU = ["cagri", "kota", "detay", "cubuk", "liste",
 KIYAFET = ("The man wears a dark green and black work jacket, grey work "
            "trousers and worn leather gloves.")
 # "machine" degil "product": konu her videoda makine olmuyor.
-KUYRUK = ("Photoreal, cinematic, 16:9. The man matches the first reference "
+# 05 (2026-11-22): urun referansi Amazon kolaji olunca resim IKIYE
+# BOLUNUYORDU (adam + yaninda urun fotografi). Tek kare kurali.
+KUYRUK = ("One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. "
+          "Photoreal, cinematic, 16:9. The man matches the first reference "
           "image, the product matches the second reference image. "
           "Absolutely no text, no labels, no letters, no numbers anywhere, "
           "and no logos, badges, seals, emblems or stickers anywhere, "
@@ -156,12 +159,18 @@ KUYRUK = ("Photoreal, cinematic, 16:9. The man matches the first reference "
 FLOW_ADAM = ("The man is exactly the man in the first reference image: "
              "same face, completely bald head with no hair at all, "
              "thin-rimmed rectangular glasses, clean-shaven, mid-forties, "
-             "stocky build. His face is clearly visible in every medium "
+             "average build. His face is clearly visible in every medium "
              "shot and must match the reference face. He is the only "
              "person in focus and wears no other coat or blazer. "
-             "He moves very little and calmly; the camera does the moving. ")
+             "His body moves little and the camera does the moving, but "
+             "his face is alive: clear, natural expressions that fit the "
+             "moment and change during the shot, as in a real film scene. ")
+# 2026-11-22: kullanici "resimlerde adamda duygu var, videolarda yok".
+# "moves very little and calmly" Flow'da donuk yuz uretiyordu. Govde az
+# hareket eder ama YUZ CANLI; her Flow sahnesine o anin duygusu yazilir
+# (endise, rahatlama, gulumseme...).
 FLOW_KUYRUK = ("The jacket is exactly the product in the second reference "
-               "image: same colour, same cut, same panels and seams. "
+               "image: same colour, same shape, same buttons, display and details. "
                + FLOW_ADAM +
                "The camera moves slowly and smoothly on a gimbal, "
                "never stopping and never fast. The whole frame stays "
@@ -277,7 +286,8 @@ def bolum_suresi(k: Path, ad: str, b) -> float:
 
 def bolum_yaz(k: Path, ad: str, b, urun: str,
               kiyafet: str = KIYAFET,
-              urunSiniri: int | None = None) -> tuple[int, int, int, int]:
+              urunSiniri: int | None = None,
+              urunTur: str = "heated jacket") -> tuple[int, int, int, int]:
     """promptlar/<ad>.txt yazar; (slot, resim, flow, urun) dondurur."""
     sure = bolum_suresi(k, ad, b)
     if sure <= 0:
@@ -346,9 +356,13 @@ def bolum_yaz(k: Path, ad: str, b, urun: str,
                 # "no text, no logos" yasagi bunu durdurmuyor, cunku
                 # model adi bir talimat degil bir nesne sanıyor.
                 # Urun referans gorselden geliyor, adi gerekmiyor.
-                satir.append(f"prompt: The heated jacket from the "
+                # Urun turu videodan videoya degisir (05: alin
+                # termometresi). Sablon montla yazilmisti; --urun-tur.
+                kisa = urunTur.split()[-1]
+                satir.append(f"prompt: The {urunTur} from the "
                              f"reference image, in use. {FLOW_IKI_ASAMA}"
-                             f"{FLOW_KUYRUK}")
+                             + FLOW_KUYRUK.replace("The jacket", f"The {kisa}")
+                             .replace("the jacket", f"the {kisa}"))
             else:
                 satir.append(f"# >>> URETIM YOK — f{flowNo // 2:02d} "
                              f"videosunun IKINCI yarisi buraya gelir "
@@ -384,6 +398,9 @@ def main() -> int:
                     default=[], metavar="BOLUM=N",
                     help="o bolumde EN COK N plan urun videosundan "
                          "gelsin, kalani Flow olsun (ornek: part03=6)")
+    ap.add_argument("--urun-tur", dest="urun_tur", default="heated jacket",
+                    help="Flow promptundaki urun adi, Ingilizce (ornek: "
+                         "'forehead thermometer'). Marka adi DEGIL.")
     ap.add_argument("--kiyafet", default=None,
                     help="adamin kiyafeti, Ingilizce tek cumle. HER VIDEODA "
                          "verilmeli: varsayilan 01'in bahce is montu.")
@@ -429,7 +446,7 @@ def main() -> int:
                     else "the product")
         try:
             s, r, f, u = bolum_yaz(k, ad, b, urun, kiyafet,
-                                   sinirlar.get(ad))
+                                   sinirlar.get(ad), a.urun_tur)
         except ValueError as e:
             print(f"  ATLANDI  {e}")
             eksik.append(ad)

@@ -40,7 +40,7 @@ from pathlib import Path
 
 FPS = 25
 PARCA_SURE = 4.0           # kaynaktan alinan dilim
-UZANTILAR = (".mp4", ".mov", ".webm", ".m4v")
+UZANTILAR = (".mp4", ".mov", ".webm", ".m4v", ".mkv")   # 05: urun videolari mkv geldi
 
 # tur -> (ham klasor, hedef klasor, dosya onegi)
 TUR = {

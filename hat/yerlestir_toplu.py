@@ -73,7 +73,12 @@ def sirala(dizin: Path, uzantilar) -> list[Path]:
 
 
 def resim_yaz(kaynak: Path, hedef: Path) -> str:
-    """Gerekiyorsa buyut ve keskinlestir, yoksa oldugu gibi kopyala."""
+    """Gerekiyorsa buyut ve keskinlestir, yoksa oldugu gibi kopyala.
+
+    Kucuk resim (Flow 1376 px) artik Real-ESRGAN ile buyutulur
+    (hat/buyut.py; kullanici 2026-11-23 "yeni yontem" dedi). Arac
+    yoksa ya da hata verirse eski lanczos+unsharp yoluna dusulur.
+    """
     r = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0",
          "-show_entries", "stream=width", "-of", "csv=p=0", str(kaynak)],
@@ -84,6 +89,13 @@ def resim_yaz(kaynak: Path, hedef: Path) -> str:
         en = 0
     hedef.parent.mkdir(parents=True, exist_ok=True)
     if en and en < EN - 100:
+        try:
+            from buyut import EXE, buyut
+            if EXE.exists():
+                buyut(kaynak, hedef)
+                return f"{en} -> {EN} (Real-ESRGAN)"
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! Real-ESRGAN olmadi ({e}), lanczos ile devam")
         subprocess.run(
             ["ffmpeg", "-v", "error", "-y", "-i", str(kaynak),
              "-vf", f"scale={EN}:{BOY}:flags=lanczos,"

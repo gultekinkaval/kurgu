@@ -10,6 +10,7 @@
  *                 ile bolge arasinda iki baglanti cizgisi.
  */
 import React from "react";
+import { tema } from "./tema";
 import { sayiYaz, yuvarla } from "./dil";
 import {
   AbsoluteFill,
@@ -64,7 +65,7 @@ export const OlcuKotasi: React.FC<{
   const { width: w, height: h } = useVideoConfig();
   const f = frame - bas;
   if (f < 0 || f > sure) return null;
-  const v = VURGU[renk] ?? VURGU.amber;
+  const v = renk === "amber" || !VURGU[renk] ? tema().amber : VURGU[renk];
 
   const ax = (a.x / 100) * w, ay = (a.y / 100) * h;
   const bx = (b.x / 100) * w, by = (b.y / 100) * h;
@@ -171,7 +172,7 @@ export const VeriCubugu: React.FC<{
   const { width: w, height: h } = useVideoConfig();
   const f = frame - bas;
   if (f < 0 || f > sure) return null;
-  const v = VURGU[renk] ?? VURGU.amber;
+  const v = renk === "amber" || !VURGU[renk] ? tema().amber : VURGU[renk];
 
   const x = (yer.x / 100) * w, y = (yer.y / 100) * h;
   const A = (p: number, q: number, c: number, d: number) =>
@@ -262,7 +263,7 @@ export const DetayKutusu: React.FC<{
   const { width: w, height: h } = useVideoConfig();
   const f = frame - bas;
   if (f < 0 || f > sure) return null;
-  const v = VURGU[renk] ?? VURGU.amber;
+  const v = renk === "amber" || !VURGU[renk] ? tema().amber : VURGU[renk];
 
   const ax = (hedef.x / 100) * w, ay = (hedef.y / 100) * h;
   const kx = Math.min(w - 48 - en, Math.max(48, (kutu.x / 100) * w));

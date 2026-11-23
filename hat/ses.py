@@ -22,8 +22,10 @@ KOK = Path(__file__).resolve().parent.parent
 
 # --- Karisim ayarlari ---
 KONUSMA_DB = 3.0        # mono -> stereo donusumunde kaybedilen 3 dB geri
-MUZIK_SESSIZ = -19.0    # konusma varken muzigin seviyesi (dB)
-MUZIK_YUKSEK = -9.0     # konusma yokken (part gecisi, intro)
+# 2026-11-22 kisildi (-19/-9 -> -24/-13): kullanici "muzigi cok yuksek
+# yapiyorsun, biraz daha kis"; sonra "az ac" -> -21/-11.
+MUZIK_SESSIZ = -21.0    # konusma varken muzigin seviyesi (dB)
+MUZIK_YUKSEK = -11.0    # konusma yokken (part gecisi, intro)
 DUCK_ORAN = 7           # sidechain sikistirma orani
 DUCK_ATAK = 12          # ms
 DUCK_BIRAKMA = 420      # ms — konusma bitince muzik yavasca geri gelir

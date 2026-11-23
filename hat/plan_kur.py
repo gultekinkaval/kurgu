@@ -195,6 +195,10 @@ VURGU_BANT = {
     # genis; sol ust kosesi bu bantta kalinca sag kenardan tasmaz.
     "akku": (4, 62, 8, 62), "laufzeit": (4, 58, 8, 62),
     "thermo": (4, 70, 6, 58), "zonen": (4, 62, 6, 58), "mah": (4, 58, 8, 64),
+    # 05 Premium Vital (Vital.tsx), panel 340-680 px genis (olcekli)
+    "fieber": (4, 60, 6, 64), "messzeit": (4, 70, 6, 66), "speicher": (4, 58, 6, 56),
+    "datenblatt": (4, 58, 6, 66), "abstand": (4, 60, 6, 62), "modus": (4, 62, 6, 66),
+    "vielseitig": (4, 58, 6, 60),
 }
 VURGU_BANT_VARSAYILAN = (12, 88, 14, 84)
 
@@ -293,7 +297,9 @@ def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False) -> list[dict
     # anlattigini kendisi gosteriyor. Eskiden cift planlarda yazi
     # kaliyor, grafik siliniyordu; part05'te 6 grafigin 4'u dusmustu.
     ICERIK = {"cubuk", "karsilastirma", "akku", "laufzeit", "thermo",
-              "zonen", "mah"}
+              "zonen", "mah",
+              # 05 Premium Vital (Vital.tsx)
+              "fieber", "messzeit", "speicher", "datenblatt", "abstand", "modus", "vielseitig"}
     for i, p in enumerate(planlar):
         yazisi = bool(p.get("yazi") and p["yazi"].get("metin"))
         vurgusu = bool(p.get("vurgu"))
@@ -613,7 +619,10 @@ def kur(klasor: Path) -> dict:
 
     plan = {
         "video": {"ad": klasor.name, "fps": 25, "en": 1920, "boy": 1080,
-                  "dil": dil},
+                  "dil": dil,
+                  # Kanal temasi: video klasorundeki tema.txt ("vital" = yesil neon)
+                  "tema": ((klasor / "tema.txt").read_text(encoding="utf-8-sig").strip().lower()
+                           if (klasor / "tema.txt").exists() else "sari")},
         "bolumler": [],
     }
     imlec = 0.0

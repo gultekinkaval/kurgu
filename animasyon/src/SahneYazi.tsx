@@ -1,4 +1,5 @@
 import React from "react";
+import { tema } from "./tema";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { SAHNE_FONTLARI, SAHNE_RENKLERI } from "./Katmanlar";
 
@@ -237,7 +238,7 @@ const HEDEF_PUNTO = 80;
      kutu, solunda renkli cubuk, icinde BUYUK HARF yazi. Isiltili
      serif tek basina suslu duruyor ama bilgi gibi okunmuyor.
      Renk sirayla sari ve buz mavisi arasinda doner. */
-  const kutuRenk = "rgba(255,206,84,0.98)";       // sari; cizgi de bu renk
+  const kutuRenk = tema().vurgu;       // sari; cizgi de bu renk
   const kutuYazi = TARZ === "cizgili" ? kutuRenk
     : TARZ === "dolu" ? "rgba(14,14,14,0.98)" : "rgba(255,255,255,0.97)";
 
@@ -412,7 +413,7 @@ const HEDEF_PUNTO = 80;
                     const sw = Math.round(punto * 0.78);
                     return {
                       background:
-                        `repeating-linear-gradient(135deg, rgb(245,196,0) 0 ${Math.round(sw * 0.22)}px, ` +
+                        `repeating-linear-gradient(135deg, ${tema().ad === "vital" ? "rgb(60,235,150)" : "rgb(245,196,0)"} 0 ${Math.round(sw * 0.22)}px, ` +
                         `rgb(14,14,14) ${Math.round(sw * 0.22)}px ${Math.round(sw * 0.44)}px) ` +
                         `left center / ${sw}px 100% no-repeat, rgba(10,12,16,0.88)`,
                       padding: `${Math.round(punto * 0.17)}px ${Math.round(punto * 0.34)}px ` +
@@ -461,7 +462,7 @@ const HEDEF_PUNTO = 80;
                   const bl = Math.round(m[2] + (232 - m[2]) * k);
                   return {
                     color: `rgb(${r},${gg},${bl})`,
-                    textShadow: `0 0 ${Math.round(18 * b)}px rgba(255,236,190,${(0.9 * b).toFixed(2)})`,
+                    textShadow: `0 0 ${Math.round(18 * b)}px rgba(${tema().parilti},${(0.9 * b).toFixed(2)})`,
                   };
                 })() : {}),
               }}
