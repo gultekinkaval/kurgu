@@ -239,8 +239,8 @@ const HEDEF_PUNTO = 80;
      serif tek basina suslu duruyor ama bilgi gibi okunmuyor.
      Renk sirayla sari ve buz mavisi arasinda doner. */
   const kutuRenk = tema().vurgu;       // sari; cizgi de bu renk
-  const kutuYazi = TARZ === "cizgili" ? kutuRenk
-    : TARZ === "dolu" ? "rgba(14,14,14,0.98)" : "rgba(255,255,255,0.97)";
+  const kutuYazi = TARZ === "cizgili" ? "#ffffff"
+    : TARZ === "dolu" ? "rgba(14,14,14,0.98)" : "#ffffff";
 
   /* Bu videoda KAPALI. Part 1 isiltili serif tarziyla render edildi ve
      kabul edildi; final kutulu olsaydi ayni video icinde iki ayri tarz
@@ -379,7 +379,9 @@ const HEDEF_PUNTO = 80;
             clipPath: perde,
             color: KUTULU ? kutuYazi : renk.yazi,
             // parilti harf harf veriliyor, asagida (span rengi).
-            textShadow: KUTULU ? (TARZ === "dolu" ? "none" : "0 4px 10px rgba(0,0,0,0.65)") : isima,
+            // PARLAK (2026-11-24): saf renk + hale, kullanicinin alt yazisi gibi
+            textShadow: KUTULU ? (TARZ === "dolu" ? "none"
+              : `0 0 1px rgba(0,0,0,0.95), 0 1px 3px rgba(0,0,0,0.9), 0 0 6px rgba(${tema().bantIsilti},0.75), 0 0 14px rgba(${tema().bantIsilti},0.35)`) : isima,
             lineHeight: 1.08,
             // kutu: koyu zemin + solda renkli cubuk
             ...(KUTULU ? {

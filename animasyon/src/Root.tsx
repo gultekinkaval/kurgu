@@ -16,11 +16,13 @@ import { CagriDeneme } from "./CagriDeneme";
 import { Video, PlanDosyasi } from "./Video";
 import { UrunSahne } from "./UrunSahne";
 import { RohrStilDeneme } from "./RohrStil";
+import { PulsoxDeneme } from "./Pulsox";
 import { staticFile, delayRender, continueRender } from "remotion";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="PulsoxDeneme" component={PulsoxDeneme} durationInFrames={1440} fps={25} width={1920} height={1080} />
       <Composition id="RohrStilDeneme" component={RohrStilDeneme} durationInFrames={450} fps={25} width={1920} height={1080}
         defaultProps={{ arka: "urunsahne/stil_arka.png" }} />
       <Composition id="UrunSahneDeneme" component={UrunSahne} durationInFrames={125} fps={25} width={1920} height={1080}

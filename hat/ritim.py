@@ -27,12 +27,18 @@ yazilar = [m.group(1).strip() for m in re.finditer(r"(?m)^yazi:\s*(.*)$", ham)]
 pl = b["planlar"]
 # Urun videosu planinda ureticinin kendi yazilari var: dolu sayilir,
 # uzerine bizim yazimiz konmaz (04 part03 OCQOCQ).
-bos = lambda p: (not (p.get("yazi") or {}).get("metin") and not p.get("vurgu")
-                 and p.get("klipTuru") != "klip")
+# 07'den beri urun videolarinin cogu BOS (beyaz zeminde donen urun):
+# klip plani bossa komsusuna bakmadan doldurulur. Yalniz
+# urun_videosu_yazili.txt'de listelenen bolumde eski kural gecerli.
+yd = k / "urun_videosu_yazili.txt"
+klipYazili = yd.exists() and ad in yd.read_text(encoding="utf-8-sig").split()
+bosMu = lambda p: not (p.get("yazi") or {}).get("metin") and not p.get("vurgu")
+bos = lambda p: bosMu(p) and not (klipYazili and p.get("klipTuru") == "klip")
 mevcut = {(p.get("yazi") or {}).get("metin") for p in pl}
 dolan = 0
-for i in range(1, len(pl)):
-    if bos(pl[i]) and bos(pl[i - 1]):
+for i in range(len(pl)):
+    zorunlu = (not klipYazili and pl[i].get("klipTuru") == "klip" and bosMu(pl[i]))
+    if zorunlu or (i > 0 and bos(pl[i]) and bos(pl[i - 1])):
         aday = yazilar[i] if i < len(yazilar) else ""
         if not aday or aday in mevcut:
             # komsu slotlardan kullanilmamis bir yazi

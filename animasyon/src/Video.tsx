@@ -18,6 +18,7 @@ import { temaAyarla } from "./tema";
 import { heizAnimasyon } from "./Heiz";
 import { vitalAnimasyon } from "./Vital";
 import { rohrAnimasyon } from "./Rohr";
+import { pulsoxAnimasyon } from "./Pulsox";
 import { UrunSahne } from "./UrunSahne";
 import {
   AkisOku, Elektrik, Isaret, IsiAkisi, IsikSisi, Kor,
@@ -52,7 +53,10 @@ const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
                  // 04_heizjacke_de: videoya ozel animasyonlar (Heiz.tsx)
                  "akku", "laufzeit", "thermo", "zonen", "mah",
                  // 05 Premium Vital (Vital.tsx)
-                 "fieber", "messzeit", "speicher", "datenblatt", "abstand", "modus", "vielseitig", "rohrspanne", "tiefe", "karton", "spannung", "drehzahl"];
+                 "fieber", "messzeit", "speicher", "datenblatt", "abstand", "modus", "vielseitig", "rohrspanne", "tiefe", "karton", "spannung", "drehzahl",
+                 // 07 Pulsoximeter (Pulsox.tsx)
+                 "spo2", "pulswelle", "perfusion", "toleranz", "messdauer",
+                 "fehlerliste", "helligkeit", "drehen", "rang", "unruhe", "garantie", "bewertung"];
 
 /** Her vurgu tipinin varsayilan rengi. Planda "renk" verilirse o kullanilir. */
 const VARSAYILAN_RENK: Record<string, string> = {
@@ -761,7 +765,8 @@ export const PlanSahne: React.FC<{
         {
           const hz = heizAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? vitalAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
-            ?? rohrAnimasyon(v.tip, `u${i}`, yer, parca, bas, s);
+            ?? rohrAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? pulsoxAnimasyon(v.tip, `u${i}`, yer, parca, bas, s);
           if (hz) return hz;
         }
         if (v.tip === "cagri") {

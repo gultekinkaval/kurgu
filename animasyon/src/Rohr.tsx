@@ -16,19 +16,19 @@ import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { sayiOku, sayiYaz } from "./dil";
 import {
-  ALT, Alt, BEYAZ, FONT, golge, kademe, KIRMIZI, konum, ORTA, Ozellik,
+  ALT, Alt, BEYAZ, FONT, golge, isilti, kademe, KIRMIZI, konum, ORTA, Ozellik,
   Sar, SIKI, SOLUK, vurgu,
 } from "./Vital";
 
 /* KABUK — "daha profesyonel" (kullanici, 2026-11-24): ana tarz B teknik HUD,
    sirayla A cam panel. Tarz animasyonun girdigi 5 sn'lik slotun tek/cift
    olmasina gore secilir (rohrAnimasyon -> StilCtx). */
-type Stil = "hud" | "cam";
-const StilCtx = React.createContext<{ stil: Stil; bas: number }>({ stil: "hud", bas: 0 });
+export type Stil = "hud" | "cam";
+export const StilCtx = React.createContext<{ stil: Stil; bas: number }>({ stil: "hud", bas: 0 });
 const MONO = "'JetBrains Mono', Consolas, 'Courier New', monospace";
 const OLCEK = 1.45;
 
-const Panel: React.FC<{ en: number; boy: number; op: number; left: number; top: number; children: React.ReactNode }> =
+export const Panel: React.FC<{ en: number; boy: number; op: number; left: number; top: number; children: React.ReactNode }> =
   ({ en, boy, op, left, top, children }) => {
   const { stil, bas } = React.useContext(StilCtx);
   const f = useCurrentFrame() - bas;
@@ -38,7 +38,8 @@ const Panel: React.FC<{ en: number; boy: number; op: number; left: number; top: 
     const sw = interpolate(f, [24, 54], [-0.3, 1.3], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     return (
       <div style={{ ...ortak, borderRadius: 16, overflow: "hidden",
-        background: "linear-gradient(135deg, rgba(255,255,255,0.17), rgba(255,255,255,0.05))",
+        // 07: beyaz zeminde cam gorunmuyordu; altina koyu ton
+        background: "linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04)), rgba(12,18,24,0.55)",
         backdropFilter: "blur(16px) saturate(1.3)", WebkitBackdropFilter: "blur(16px) saturate(1.3)",
         border: "1px solid rgba(255,255,255,0.30)",
         boxShadow: "0 22px 50px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.35)" }}>
@@ -52,7 +53,7 @@ const Panel: React.FC<{ en: number; boy: number; op: number; left: number; top: 
     <div style={{ position: "absolute", width: 18, height: 18, [x === "l" ? "left" : "right"]: -1, [y === "t" ? "top" : "bottom"]: -1,
       [x === "l" ? "borderLeft" : "borderRight"]: `2px solid ${vurgu()}`, [y === "t" ? "borderTop" : "borderBottom"]: `2px solid ${vurgu()}` }} />);
   return (
-    <div style={{ ...ortak, background: "rgba(4,8,12,0.66)", boxShadow: "0 18px 40px rgba(0,0,0,0.35)" }}>
+    <div style={{ ...ortak, background: "rgba(4,8,12,0.86)", boxShadow: "0 18px 40px rgba(0,0,0,0.35)" }}>
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none",
         backgroundImage: "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
         backgroundSize: "20px 20px" }} />
@@ -63,24 +64,24 @@ const Panel: React.FC<{ en: number; boy: number; op: number; left: number; top: 
     </div>);
 };
 
-const Baslik: React.FC<{ t: string }> = ({ t }) => {
+export const Baslik: React.FC<{ t: string }> = ({ t }) => {
   const { stil } = React.useContext(StilCtx);
   return stil === "cam"
-    ? <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 14, letterSpacing: "0.28em", color: "rgba(255,255,255,0.78)", marginBottom: 10 }}>{t}</div>
-    : <div style={{ fontFamily: MONO, fontSize: 13, letterSpacing: "0.22em", color: vurgu(), marginBottom: 10 }}>{"// " + t}</div>;
+    ? <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 14, letterSpacing: "0.28em", color: "#ffffff", textShadow: isilti(), marginBottom: 10 }}>{t}</div>
+    : <div style={{ fontFamily: MONO, fontSize: 13, letterSpacing: "0.22em", color: vurgu(), textShadow: isilti(), marginBottom: 10 }}>{"// " + t}</div>;
 };
 
 type N = { yer: { x: number; y: number } };
 
 const MAXMM = 90;
 
-const Buyuk: React.FC<{ t: string; renk?: string; boy?: number }> = ({ t, renk, boy = 48 }) => {
+export const Buyuk: React.FC<{ t: string; renk?: string; boy?: number }> = ({ t, renk, boy = 48 }) => {
   const { stil } = React.useContext(StilCtx);
   return stil === "cam"
     ? <div style={{ fontFamily: FONT, fontWeight: 800, fontVariationSettings: "'wdth' 75", fontSize: boy * 1.08, color: renk ?? "#fff",
-        textShadow: "0 6px 22px rgba(0,0,0,0.45)", lineHeight: 1, whiteSpace: "nowrap" }}>{t}</div>
+        textShadow: renk ? `0 0 1px rgba(0,0,0,0.95), 0 1px 2px rgba(0,0,0,0.9), 0 0 6px ${renk}` : isilti(), lineHeight: 1, whiteSpace: "nowrap" }}>{t}</div>
     : <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: boy * 0.92, letterSpacing: "-0.02em", color: renk ?? "#eef4fa",
-        textShadow: golge, lineHeight: 1, whiteSpace: "nowrap" }}>{t}</div>;
+        textShadow: renk ? `0 0 1px rgba(0,0,0,0.95), 0 1px 2px rgba(0,0,0,0.9), 0 0 6px ${renk}` : isilti(), lineHeight: 1, whiteSpace: "nowrap" }}>{t}</div>;
 };
 
 const Cetvel: React.FC<{ G: number }> = ({ G }) => (

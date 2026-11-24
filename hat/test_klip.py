@@ -16,7 +16,7 @@ Olculenler:
               kayma yeterli
   2 KENAR     hicbir anda resmin kenari acilmaz (kare kenari siyah degil)
   3 ISILTI    Video.tsx'teki huzme bandi genisligi 12 (+-2)
-  4 YAZI      "ARME OHNE" kutusu gorunur (sari piksel sol ustte)
+  4 YAZI      "ARME OHNE" kutusu gorunur (beyaz harf + koyu kutu sol ustte)
   5 GRAFIK    termometre paneli gorunur ve kadrajdan tasmaz
   6 TASMA     sari/amber grafik pikseli kare kenarina degmez
 
@@ -85,6 +85,16 @@ def sari_maske(f):
     return cv2.inRange(hsv, (12, 120, 170), (35, 255, 255)) > 0
 
 
+def beyaz_kutu(f):
+    """2026-11-24: yazi artik SAF BEYAZ + hale (kullanicinin alt yazisi gibi);
+    sari piksel yalniz soldaki cubukta kaldi. Beyaz harf + hemen yaninda koyu
+    kutu = yazi kutusu. Kalibrasyon: yazili kare ~0.0017, yazisiz ~0.0001."""
+    hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
+    beyaz = (hsv[..., 2] > 225) & (hsv[..., 1] < 45)
+    koyu = cv2.dilate((hsv[..., 2] < 55).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    return beyaz & koyu
+
+
 def olc() -> list[tuple[str, bool, str]]:
     s = []
     # 1 HAREKET
@@ -116,7 +126,9 @@ def olc() -> list[tuple[str, bool, str]]:
     # 4 YAZI
     f = kare(3.0)
     sol = sari_maske(f)[100:700, 0:900].mean() if f is not None else 0
-    s.append(("YAZI 'ARME OHNE' gorunur", sol > 0.004, f"sol ust sari oran {sol:.4f}"))
+    bk = beyaz_kutu(f)[100:700, 0:900].mean() if f is not None else 0
+    s.append(("YAZI 'ARME OHNE' gorunur", sol > 0.004 or bk > 0.0008,
+              f"sol ust sari oran {sol:.4f}, beyaz yazi+kutu {bk:.4f}"))
     # 5 GRAFIK + 6 TASMA
     f = kare(R2 + 3.5)
     if f is not None:

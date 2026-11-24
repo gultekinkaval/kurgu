@@ -28,7 +28,15 @@ export const vurgu = () => tema().amber;
 const TURUNCU = "rgba(255,170,60,0.98)";
 export const KIRMIZI = "rgba(255,92,92,0.98)";
 export const BEYAZ = "rgba(255,255,255,0.97)";
-export const SOLUK = "rgba(255,255,255,0.28)";
+export const SOLUK = "rgba(255,255,255,0.62)";
+/* PARLAK YAZI (kullanici, 2026-11-24): kendi CapCut alt yazisi saf beyaz ve
+   haleli, bizimkiler soluk gri kaliyordu. Her ekran yazisi bu haleyi alir. */
+// Hale rengi LOGODAN (kullanici: "logoyla da uyumlu oluyor renk"): Auslese mavi,
+// Vital zumrut yesili -> tema().bantIsilti. Yazi beyaz kalir.
+export const isilti = (rgb?: string) => {
+  const c = rgb ?? tema().bantIsilti;
+  return `0 0 1px rgba(0,0,0,0.95), 0 1px 2px rgba(0,0,0,0.9), 0 0 5px rgba(${c},0.75), 0 0 12px rgba(${c},0.35)`;
+};
 export const golge = "0 2px 10px rgba(0,0,0,0.9)";
 const OLCEK = 1.45;
 const ROZET = { en: 180, boy: 150 };
@@ -65,12 +73,12 @@ export const Panel: React.FC<{ en: number; boy: number; op: number; left: number
 
 export const Baslik: React.FC<{ t: string }> = ({ t }) => (
   <div style={{ fontFamily: FONT, fontVariationSettings: ALT, fontSize: 15, letterSpacing: "0.22em",
-    color: vurgu(), textShadow: golge, marginBottom: 10 }}>{t}</div>
+    color: vurgu(), textShadow: isilti(), marginBottom: 10 }}>{t}</div>
 );
 
 export const Alt: React.FC<{ t?: string; op?: number }> = ({ t, op = 1 }) => t ? (
   <div style={{ fontFamily: FONT, fontVariationSettings: ORTA, fontSize: 17, letterSpacing: "0.08em",
-    color: "rgba(255,255,255,0.82)", textShadow: golge, marginTop: 10, opacity: op }}>{t}</div>
+    color: "#ffffff", textShadow: isilti(), marginTop: 10, opacity: op }}>{t}</div>
 ) : null;
 
 export const Sar: React.FC<{ cik: number; children: React.ReactNode }> = ({ cik, children }) => (

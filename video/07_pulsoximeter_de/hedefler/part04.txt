@@ -1,0 +1,8 @@
+02 = 4,8   # helligkeit resim -> sol
+04 = 4,8   # toleranz resim -> sol
+09 = 4,8   # pulswelle klip -> sol
+10 = 4,8   # messdauer resim -> sol
+15 = 4,8   # fehlerliste klip -> sol
+18 = 4,8   # toleranz klip -> sol
+19 = 4,8   # garantie resim -> sol
+21 = 4,8   # bewertung klip -> sol

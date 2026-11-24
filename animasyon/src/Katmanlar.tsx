@@ -287,11 +287,15 @@ export const TeknikEtiket: React.FC<{
           padding: `${Math.round(height * 0.012)}px ${Math.round(width * 0.012)}px`,
           borderRadius: 4,
           fontFamily: SANS,
-          fontWeight: 400,
+          fontWeight: 600,
           fontSize: punto,
           lineHeight: 1.44,
           color: "#ffffff",
-          textShadow: "0 0 10px rgba(0,0,0,1), 0 0 22px rgba(0,0,0,0.85), 0 2px 6px rgba(0,0,0,1)",
+          // 07: beyaz zeminli urun videosunda golge yetmedi, yazi kayboldu.
+          // Kutu yine YOK; harfe koyu kenar verildi.
+          WebkitTextStroke: `${Math.max(2, punto * 0.07)}px rgba(4,8,12,0.95)`,
+          paintOrder: "stroke fill",
+          textShadow: "0 0 8px rgba(0,0,0,0.9), 0 2px 6px rgba(0,0,0,1)",
         }}
       >
         {maddeler.map((m, i) => {
@@ -354,7 +358,12 @@ export const AltBant: React.FC<{
   });
   const nefes = 0.8 + 0.2 * (0.5 + 0.5 * Math.sin((t / fps) * 2.1));
 
-  const punto = Math.round(height * 0.036);
+  const punto = Math.round(height * 0.04);
+  const R = tema().bantIsilti;
+  // KULLANICININ KENDI BANDI GIBI (2026-11-24): keskin beyaz yazi, dar hale
+  // (genis hale bulanik gosteriyordu), logonun renginde cizgili serit, iki
+  // yanda asagi bakan el.
+  const el = <span style={{ fontSize: punto * 0.95, margin: `0 ${punto * 0.08}px`, WebkitTextStroke: "0px", textShadow: "none" }}>👇</span>;
 
   return (
     <AbsoluteFill style={{ opacity: g * cikis, pointerEvents: "none" }}>
@@ -363,28 +372,40 @@ export const AltBant: React.FC<{
           position: "absolute",
           left: 0,
           right: 0,
-          bottom: height * 0.055,
+          bottom: height * 0.05,
           display: "flex",
           justifyContent: "center",
           transform: `translateY(${(1 - g) * punto * 0.6}px)`,
         }}
       >
-        <div
-          style={{
-            position: "relative",
-            padding: `${punto * 0.32}px ${punto * 1.1}px`,
-            fontFamily: SANS,
-            fontWeight: 800,
-            fontSize: punto,
-            letterSpacing: "0.035em",
-            color: "#ffffff",
-            whiteSpace: "nowrap",
-            background:
-              "linear-gradient(90deg, rgba(4,10,20,0) 0%, rgba(4,10,20,0.72) 16%, rgba(4,10,20,0.82) 50%, rgba(4,10,20,0.72) 84%, rgba(4,10,20,0) 100%)",
-            textShadow: `0 0 ${12 + 14 * nefes}px rgba(${tema().bantIsilti},0.95), 0 0 ${34 + 20 * nefes}px rgba(${tema().bantIsilti},0.6), 0 2px 7px rgba(0,0,0,0.95)`,
-          }}
-        >
-          {metin}
+        <div style={{ position: "relative", display: "flex", alignItems: "center", padding: `${punto * 0.2}px ${punto * 0.3}px` }}>
+          {/* yumusak koyu hale: kenarsiz, uclari erir */}
+          <div style={{ position: "absolute", inset: `-${punto * 0.25}px -${punto * 0.6}px`, borderRadius: punto,
+            background: "rgba(2,6,12,0.78)", filter: `blur(${punto * 0.35}px)` }} />
+          {/* yazinin arkasindan gecen parlak yatay cizgiler (logonun renginde) */}
+          <div style={{ position: "absolute", left: punto * 0.4, right: punto * 0.4, top: "18%", bottom: "18%",
+            background: `repeating-linear-gradient(180deg, rgba(${R},${0.75 + 0.25 * nefes}) 0 2px, rgba(${R},0.12) 2px 6px)`,
+            WebkitMaskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)",
+            maskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)",
+            boxShadow: `0 0 ${14 + 8 * nefes}px rgba(${R},0.6)` }} />
+          <div
+            style={{
+              position: "relative",
+              display: "flex",
+              alignItems: "center",
+              fontFamily: SANS,
+              fontWeight: 800,
+              fontSize: punto,
+              letterSpacing: "0.02em",
+              color: "#ffffff",
+              whiteSpace: "nowrap",
+              WebkitTextStroke: `${Math.max(1.5, punto * 0.045)}px #05080c`,
+              paintOrder: "stroke fill",
+              textShadow: `0 2px 4px rgba(0,0,0,0.9), 0 0 10px rgba(${R},0.45)`,
+            }}
+          >
+            {el}{metin.replace(/👇/g, "").trim()}{el}
+          </div>
         </div>
       </div>
     </AbsoluteFill>

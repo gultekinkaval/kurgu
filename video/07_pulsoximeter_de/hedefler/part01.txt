@@ -1,0 +1,5 @@
+03 = 4,8   # spo2 klip -> sol
+06 = 4,8   # fehlerliste klip -> sol
+10 = 4,8   # garantie resim -> sol
+14 = 4,8   # rang resim -> sol
+17 = 4,8   # bewertung resim -> sol

@@ -161,7 +161,7 @@ for i, p in enumerate(b["planlar"]):
         px = ax if ox > 50 else bx
         # Heiz.tsx panelleri 620-725 px genis: %24'ten baslayinca ortadaki
         # adamin ustune biniyordu (part05 ve part04'te). Sol kenara.
-        if tip in ("akku", "laufzeit", "thermo", "zonen", "mah", "fieber", "messzeit", "speicher", "datenblatt", "abstand", "modus", "vielseitig", "rohrspanne", "tiefe", "karton", "spannung", "drehzahl") and px == ax:
+        if tip in ("akku", "laufzeit", "thermo", "zonen", "mah", "fieber", "messzeit", "speicher", "datenblatt", "abstand", "modus", "vielseitig", "rohrspanne", "tiefe", "karton", "spannung", "drehzahl", "spo2", "pulswelle", "perfusion", "toleranz", "messdauer", "fehlerliste", "helligkeit", "drehen", "rang", "unruhe", "garantie", "bewertung") and px == ax:
             px = 4.0
         # Cubuk/karsilastirma soldan saga acilir: %72'den baslayinca rakam
         # ekrandan cikiyordu (04 part04, part03). Sag tarafta %52.

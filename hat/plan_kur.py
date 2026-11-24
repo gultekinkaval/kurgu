@@ -202,6 +202,11 @@ VURGU_BANT = {
     # 06 Rohrreinigung (Rohr.tsx), panel 490-780 px genis (olcekli)
     "rohrspanne": (4, 58, 6, 62), "tiefe": (4, 58, 6, 66), "karton": (4, 70, 6, 56),
     "spannung": (4, 64, 6, 62), "drehzahl": (4, 68, 6, 60),
+    # 07 Pulsoximeter (Pulsox.tsx)
+    "spo2": (4, 66, 6, 50), "pulswelle": (4, 58, 6, 62), "perfusion": (4, 60, 6, 64),
+    "toleranz": (4, 60, 6, 64), "messdauer": (4, 72, 6, 56),
+    "fehlerliste": (4, 55, 6, 52), "helligkeit": (4, 57, 6, 60), "drehen": (4, 64, 6, 51),
+    "rang": (4, 54, 6, 66), "unruhe": (4, 57, 6, 55), "garantie": (4, 57, 6, 61), "bewertung": (4, 57, 6, 62),
 }
 VURGU_BANT_VARSAYILAN = (12, 88, 14, 84)
 
@@ -218,7 +223,8 @@ def vurgu_bantla(planlar: list[dict]) -> list[dict]:
     return planlar
 
 
-def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False) -> list[dict]:
+def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False,
+                    klipYazili: bool = False) -> list[dict]:
     """Bir planda YA yazi YA animasyon olur, ikisi birden olmaz.
 
     03'un part05'i boyle cikti: 41 planin hepsinde hem ekran yazisi
@@ -275,10 +281,16 @@ def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False) -> list[dict
     # yazi" dedi; hook'ta her plan yazisini korur.
     # URUN VIDEOSU PLANI YAZISIZ (04): ureticinin videosunda kendi yazilari
     # basili ("15 Heizzonen", "Step 1 ..."); ustune bizimki binmesin.
-    for p in planlar:
-        if p.get("klipTuru") == "klip":
-            p["yazi"] = None
-            p["vurgu"] = []
+    # 07 (2026-11-24) TERSINE DONDU: elimizdeki urun videolarinin cogu bos
+    # beyaz zeminde yalniz donen urun. Kullanici: "sadece urun bos bos
+    # donmesin" -> klip planlari yazi/animasyonunu KORUR ve hic bos
+    # birakilmaz. Yalniz uretici yazisi basili videoda (04 tipi) silinir:
+    # video klasorundeki urun_videosu_yazili.txt o bolumleri listeler.
+    if klipYazili:
+        for p in planlar:
+            if p.get("klipTuru") == "klip":
+                p["yazi"] = None
+                p["vurgu"] = []
 
     # RITIM 2 DOLU 1 BOS (04): eskiden ikide bir bostu, senkron da
     # tasiyinca arka arkaya 6 bos gorsel cikti. Kullanici: "2 goruntude
@@ -304,7 +316,10 @@ def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False) -> list[dict
               # 05 Premium Vital (Vital.tsx)
               "fieber", "messzeit", "speicher", "datenblatt", "abstand", "modus", "vielseitig",
               # 06 Rohrreinigung (Rohr.tsx)
-              "rohrspanne", "tiefe", "karton", "spannung", "drehzahl"}
+              "rohrspanne", "tiefe", "karton", "spannung", "drehzahl",
+              # 07 Pulsoximeter (Pulsox.tsx)
+              "spo2", "pulswelle", "perfusion", "toleranz", "messdauer",
+              "fehlerliste", "helligkeit", "drehen", "rang", "unruhe", "garantie", "bewertung"}
     for i, p in enumerate(planlar):
         yazisi = bool(p.get("yazi") and p["yazi"].get("metin"))
         vurgusu = bool(p.get("vurgu"))
@@ -515,7 +530,7 @@ def capalari_coz(kayitlar, slotlar, parcalar, bas, bit):
 
 
 def planlari_kur(kayitlar, hedefler, bas, bit, bolumAdi,
-                 klipVar: bool, parcalar=None) -> list[dict]:
+                 klipVar: bool, parcalar=None, klasor: Path | None = None) -> list[dict]:
     """Planlari donguye gore zaman cizelgesine oturtur.
 
     Slot turu ve suresi DONGU'den gelir (resim 5 sn, AI videosu 8 sn).
@@ -595,7 +610,10 @@ def planlari_kur(kayitlar, hedefler, bas, bit, bolumAdi,
         })
         t0 = t1
 
-    planlar = yazi_vurgu_ayir(vurgu_bantla(planlar), hepsiYazili=(bolumAdi == "hook"))
+    yaziliDosya = (klasor or Path(".")) / "urun_videosu_yazili.txt"
+    klipYazili = klasor is not None and yaziliDosya.exists() and bolumAdi in yaziliDosya.read_text(encoding="utf-8-sig").split()
+    planlar = yazi_vurgu_ayir(vurgu_bantla(planlar), hepsiYazili=(bolumAdi == "hook"),
+                              klipYazili=klipYazili)
 
     if uyusmaz:
         print(f"    ! dongu ile prompt uyusmuyor ({len(uyusmaz)}):")
@@ -682,7 +700,7 @@ def kur(klasor: Path) -> dict:
             "planlar": planlari_kur(kayitlar, hedefler, bas, bit, ad,
                                     (klasor / "klip" / ad).is_dir()
                                     and any((klasor / "klip" / ad).glob("*.mp4")),
-                                    parcalar),
+                                    parcalar, klasor),
         }
         if b.tur == "part":
             kayit |= {"no": b.no, "urun": b.urun, "rol": b.rol, "etiket": b.etiket}

@@ -1,0 +1,178 @@
+# PART01 — Beurer PO 30
+# sure: 127.2 sn · 25 slot = 17 resim + 2 Flow plani + 6 urun videosu plani
+# Flow uretimi: 1 adet (8 sn, ikiye bolunur) = 12 kredi
+# dongu: resim · resim · URUN VIDEOSU (yetmedigi yerde Flow)
+#
+# BU BIR TASLAKTIR. 'prompt:' satirlarindaki <<...>> kismini
+# sahneyi anlatacak sekilde sen doldur. Gerisi hazir.
+#
+# KIYAFET her resim promptunda AYNEN durur; cikarilirsa model
+# her karede baska kiyafet uyduruyor.
+
+# ---------------------------------------------------------------- 1  R
+tur: resim
+kamera: iceri
+yazi: BEURER PO 30
+prompt: In a bright bedroom the man packs an open suitcase on the bed, tossing in a toiletry bag, a small white-and-silver finger pulse oximeter with a dark colour display lying on top of folded clothes; morning light, cinematic. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 2  R
+tur: resim
+kamera: soldan
+yazi: 57 G · FÜR UNTERWEGS
+prompt: The man slides a small white-and-silver finger pulse oximeter with a dark colour display into the side pocket of the suitcase with a satisfied smile; close medium shot, soft daylight. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 3  R
+tur: klip
+kamera: disari
+yazi: SÄTTIGUNG + PULS
+anlatim: Es misst Sättigung und Puls
+vurgu: spo2 @hedef | 97|SAUERSTOFFSÄTTIGUNG|DAZU NUR DER PULS
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part01\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 4  R
+tur: resim
+kamera: yukari
+yazi: KEIN PI · KEIN SYMBOL
+prompt: On a mountain hiking trail the man sits on a rock taking a break, backpack beside him, a small white-and-silver finger pulse oximeter with a dark colour display on his finger, looking at it; alpine scenery, golden light, cinematic. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 5  R
+tur: resim
+kamera: sagdan
+yazi: TROTZDEM PLATZ EINS?
+prompt: The man sits on a wooden bench at a mountain viewpoint, holding a small white-and-silver finger pulse oximeter with a dark colour display and looking at it with a puzzled expression; dramatic landscape behind him. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 6  R
+tur: klip
+kamera: yanlamasina
+yazi: 4× AAA?
+anlatim: Erst der letzte Eintrag auf der Fehlerliste
+vurgu: fehlerliste @hedef | 4|UNSERE FEHLERLISTE|IN EINEM GERÄT VON 6 CM
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part01\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 7  R
+tur: resim
+kamera: iceri
+yazi: VIER BATTERIEN?
+prompt: The man holds four small batteries in one open palm and a small white-and-silver finger pulse oximeter with a dark colour display in the other, comparing them with an amused grin; kitchen table, soft daylight. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 8  R
+tur: resim
+kamera: soldan
+yazi: WOHL EIN KOPIERFEHLER
+prompt: The man reads a small instruction booklet at the table, smiling and shaking his head, a small white-and-silver finger pulse oximeter with a dark colour display beside him; warm light, cinematic. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 9  R
+tur: klip
+kamera: disari
+yazi: ZWEI VERSCHIEDENE MASSE
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part01\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 10  R
+tur: resim
+kamera: yukari
+yazi: 5 JAHRE GARANTIE
+anlatim: Dann die Garantie
+vurgu: garantie @hedef | 5|2|PO 30|PO 45|LAUT PRODUKTSEITE
+prompt: The man reads a small warranty leaflet at a desk with a serious, attentive look, a small white-and-silver finger pulse oximeter with a dark colour display next to it; desk lamp, cinematic. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 11  R
+tur: resim
+kamera: sagdan
+yazi: WAS DECKEN 5 JAHRE AB?
+prompt: The man looks up from the leaflet towards the camera with a questioning expression, a small white-and-silver finger pulse oximeter with a dark colour display in his hand; soft light. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 12  F
+tur: flow
+kamera: yanlamasina
+yazi: BEDINGUNGEN VORHER LESEN
+# >>> URETIM YOK — urun sahnesi (UrunSahne): dekupe urun fotografi, partin kendi resmi bulanik arka plan
+prompt: — (urun sahnesi)
+
+# ---------------------------------------------------------------- 13  R
+tur: resim
+kamera: iceri
+yazi: BESTSELLER-RANG?
+prompt: The man sits at a laptop in a home office at night, the screen light on his face, a small white-and-silver finger pulse oximeter with a dark colour display beside the keyboard, curious expression; cinematic. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 14  R
+tur: resim
+kamera: soldan
+yazi: SCHWANKT STÜNDLICH
+anlatim: Momentaufnahme
+vurgu: rang @hedef | 1||4,7|RANG = MOMENTAUFNAHME
+prompt: The man leans back from the laptop, rubbing his chin, a small white-and-silver finger pulse oximeter with a dark colour display in his other hand; moody evening light. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 15  R
+tur: klip
+kamera: disari
+yazi: STERNE ZÄHLEN ÜBER JAHRE
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part01\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 16  R
+tur: resim
+kamera: yukari
+yazi: DIE AUFLÖSUNG
+prompt: The man stands in a bright living room holding a small white-and-silver finger pulse oximeter with a dark colour display up towards the camera with a proud confident smile; strong cinematic key light. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 17  R
+tur: resim
+kamera: sagdan
+yazi: 4,7 STERNE
+anlatim: Mehr als doppelt so viele wie der Bestseller
+vurgu: bewertung @hedef | 24500||4,7|MEHR ALS DOPPELT SO VIELE WIE DER BESTSELLER
+prompt: The man sits on the sofa, a small white-and-silver finger pulse oximeter with a dark colour display on his finger, relaxed and smiling; warm daylight, cinematic. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 18  R
+tur: klip
+kamera: yanlamasina
+yazi: 4.000+ IM LETZTEN MONAT
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part01\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 19  R
+tur: resim
+kamera: iceri
+yazi: LÄNGERE GARANTIE
+prompt: The man places a small white-and-silver finger pulse oximeter with a dark colour display into its small box on a table with care; soft daylight, close medium shot with his face visible. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 20  R
+tur: resim
+kamera: soldan
+yazi: WENN ZWEI WERTE REICHEN
+prompt: The man holds up two fingers with a thoughtful smile, a small white-and-silver finger pulse oximeter with a dark colour display on the index finger of his other hand; living room, soft light. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 21  R
+tur: klip
+kamera: disari
+yazi: BESSER BEWERTET · ÖFTER GEKAUFT
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part01\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 22  R
+tur: resim
+kamera: yukari
+yazi: DAS TRENNT DIE BEIDEN
+prompt: The man sits at a table with a small white-and-silver finger pulse oximeter with a dark colour display in front of him, nodding as if a question has been settled; warm cinematic side light. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 23  R
+tur: resim
+kamera: sagdan
+yazi: NUR SÄTTIGUNG + PULS
+prompt: The man sits by a window with a cup of tea, a small white-and-silver finger pulse oximeter with a dark colour display on his finger, calm and content; morning light, cinematic. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 24  F
+tur: flow
+kamera: yanlamasina
+yazi: UNSER PLATZ 1
+# >>> URETIM YOK — urun sahnesi (UrunSahne): dekupe urun fotografi, partin kendi resmi bulanik arka plan
+prompt: — (urun sahnesi)
+
+# ---------------------------------------------------------------- 25  R
+tur: resim
+kamera: iceri
+yazi: SCHREIB ES IN DIE KOMMENTARE
+prompt: The man looks into the camera with a friendly questioning smile, holding a small white-and-silver finger pulse oximeter with a dark colour display slightly forward; modern living room, cinematic portrait light. The man is completely bald with thin-rimmed glasses and clean-shaven. He wears a dark grey knit sweater over a white T-shirt, dark jeans and brown leather shoes. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
