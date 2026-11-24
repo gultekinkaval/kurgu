@@ -199,6 +199,9 @@ VURGU_BANT = {
     "fieber": (4, 60, 6, 64), "messzeit": (4, 70, 6, 66), "speicher": (4, 58, 6, 56),
     "datenblatt": (4, 58, 6, 66), "abstand": (4, 60, 6, 62), "modus": (4, 62, 6, 66),
     "vielseitig": (4, 58, 6, 60),
+    # 06 Rohrreinigung (Rohr.tsx), panel 490-780 px genis (olcekli)
+    "rohrspanne": (4, 58, 6, 62), "tiefe": (4, 58, 6, 66), "karton": (4, 70, 6, 56),
+    "spannung": (4, 64, 6, 62), "drehzahl": (4, 68, 6, 60),
 }
 VURGU_BANT_VARSAYILAN = (12, 88, 14, 84)
 
@@ -299,7 +302,9 @@ def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False) -> list[dict
     ICERIK = {"cubuk", "karsilastirma", "akku", "laufzeit", "thermo",
               "zonen", "mah",
               # 05 Premium Vital (Vital.tsx)
-              "fieber", "messzeit", "speicher", "datenblatt", "abstand", "modus", "vielseitig"}
+              "fieber", "messzeit", "speicher", "datenblatt", "abstand", "modus", "vielseitig",
+              # 06 Rohrreinigung (Rohr.tsx)
+              "rohrspanne", "tiefe", "karton", "spannung", "drehzahl"}
     for i, p in enumerate(planlar):
         yazisi = bool(p.get("yazi") and p["yazi"].get("metin"))
         vurgusu = bool(p.get("vurgu"))

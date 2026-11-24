@@ -113,6 +113,14 @@ def tasi(k: Path) -> dict:
     if v:
         print(f"   {v} video tasindi")
 
+    # Urun sahnesi (Flow yerine, 06): dekupe urun PNG'leri public/urunsahne/
+    us = k / "urunsahne"
+    if us.is_dir():
+        cikis = PUBLIC / "urunsahne"
+        cikis.mkdir(parents=True, exist_ok=True)
+        for d in us.glob("*.png"):
+            shutil.copy2(d, cikis / d.name)
+
     (PUBLIC / "plan.json").write_text(
         json.dumps(plan, ensure_ascii=False), encoding="utf-8"
     )

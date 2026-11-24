@@ -14,11 +14,17 @@ import { KilitDeneme } from "./KilitDeneme";
 import { ArkaDeneme } from "./ArkaDeneme";
 import { CagriDeneme } from "./CagriDeneme";
 import { Video, PlanDosyasi } from "./Video";
+import { UrunSahne } from "./UrunSahne";
+import { RohrStilDeneme } from "./RohrStil";
 import { staticFile, delayRender, continueRender } from "remotion";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="RohrStilDeneme" component={RohrStilDeneme} durationInFrames={450} fps={25} width={1920} height={1080}
+        defaultProps={{ arka: "urunsahne/stil_arka.png" }} />
+      <Composition id="UrunSahneDeneme" component={UrunSahne} durationInFrames={125} fps={25} width={1920} height={1080}
+        defaultProps={{ urun: "urunsahne/part03.png", arka: "urunsahne/arka_deneme.jpg", yon: 1, boy: 0.55, x: 50 }} />
       <Composition
         id="Video"
         component={Video}

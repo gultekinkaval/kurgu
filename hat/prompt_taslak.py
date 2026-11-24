@@ -132,8 +132,13 @@ KIYAFET = ("The man wears a dark green and black work jacket, grey work "
 # 05 (2026-11-22): urun referansi Amazon kolaji olunca resim IKIYE
 # BOLUNUYORDU (adam + yaninda urun fotografi). Tek kare kurali.
 KUYRUK = ("One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. "
-          "Photoreal, cinematic, 16:9. The man matches the first reference "
-          "image, the product matches the second reference image. "
+          "Photoreal, cinematic, 16:9. "
+          # 06'da yalniz "matches the first reference image" deyince baska
+          # adam cikti (kullanici, 2026-11-23): yuz acikca tarif edilir.
+          "The man is exactly the person in the first reference image: the same face, the same head shape, "
+          "the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; "
+          "his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. "
+          "The product matches the second reference image. "
           "Absolutely no text, no labels, no letters, no numbers anywhere, "
           "and no logos, badges, seals, emblems or stickers anywhere, "
           "on the product or in the frame.")

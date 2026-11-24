@@ -17,6 +17,8 @@ import { dilAyarla, sayiOku } from "./dil";
 import { temaAyarla } from "./tema";
 import { heizAnimasyon } from "./Heiz";
 import { vitalAnimasyon } from "./Vital";
+import { rohrAnimasyon } from "./Rohr";
+import { UrunSahne } from "./UrunSahne";
 import {
   AkisOku, Elektrik, Isaret, IsiAkisi, IsikSisi, Kor,
   OlcuCizgi, SesDalgasi, VurguHalka,
@@ -50,7 +52,7 @@ const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
                  // 04_heizjacke_de: videoya ozel animasyonlar (Heiz.tsx)
                  "akku", "laufzeit", "thermo", "zonen", "mah",
                  // 05 Premium Vital (Vital.tsx)
-                 "fieber", "messzeit", "speicher", "datenblatt", "abstand", "modus", "vielseitig"];
+                 "fieber", "messzeit", "speicher", "datenblatt", "abstand", "modus", "vielseitig", "rohrspanne", "tiefe", "karton", "spannung", "drehzahl"];
 
 /** Her vurgu tipinin varsayilan rengi. Planda "renk" verilirse o kullanilir. */
 const VARSAYILAN_RENK: Record<string, string> = {
@@ -362,6 +364,13 @@ export const PlanSahne: React.FC<{
     }}>
       {/* Klip (Flow videosu veya urun videosu): kendisi hareket ettigi
           icin kamera hareketi uygulanmaz, derinlik ayrimi da yapilmaz. */}
+      {/* URUN SAHNESI (06): Flow yerine gercek urun fotografi, dekupe;
+          arka plan partin kendi resmi, bulanik. Kamera/derinlik yok. */}
+      {(p as { urunSahne?: { urun: string; arka: string; yon?: number; boy?: number; x?: number } }).urunSahne && (() => {
+        const u = (p as { urunSahne: { urun: string; arka: string; yon?: number; boy?: number; x?: number } }).urunSahne;
+        return <AbsoluteFill><UrunSahne urun={u.urun} arka={u.arka} yon={u.yon ?? 1} boy={u.boy ?? 0.55}
+          x={u.x ?? 50} sure={durationInFrames} /></AbsoluteFill>;
+      })()}
       {p.klip && (
         <AbsoluteFill>
           <OffthreadVideo
@@ -751,7 +760,8 @@ export const PlanSahne: React.FC<{
         // altinda cizildi. Kart bitkinin/adamin arkasinda kalmasin.
         {
           const hz = heizAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
-            ?? vitalAnimasyon(v.tip, `u${i}`, yer, parca, bas, s);
+            ?? vitalAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? rohrAnimasyon(v.tip, `u${i}`, yer, parca, bas, s);
           if (hz) return hz;
         }
         if (v.tip === "cagri") {

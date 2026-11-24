@@ -106,6 +106,8 @@ def plan_tara(k: Path, ad: str) -> list[str]:
 # Grafik dikdortgenleri (1920x1080, piksel): (sol, ust) noktadan acilir.
 GRAFIK_OLCU = {"cubuk": (640, 90, -50), "karsilastirma": (780, 150, 0),
                "akku": (609, 305, 0), "laufzeit": (624, 342, 0),
+               "rohrspanne": (682, 348, 0), "tiefe": (696, 290, 0), "karton": (493, 342, 0),
+               "spannung": (624, 305, 0), "drehzahl": (537, 363, 0),
                "fieber": (638, 290, 0), "messzeit": (493, 276, 0), "speicher": (580, 420, 0),
                "datenblatt": (667, 261, 0), "abstand": (638, 305, 0), "modus": (609, 261, 0),
                "vielseitig": (682, 325, 0),

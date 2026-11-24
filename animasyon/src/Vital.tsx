@@ -19,24 +19,24 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } fr
 import { sayiOku, sayiYaz } from "./dil";
 import { tema } from "./tema";
 
-const SIKI = "'wght' 800, 'wdth' 68";
-const ORTA = "'wght' 500, 'wdth' 88";
-const ALT = "'wght' 600, 'wdth' 72";
-const FONT = "Archivo, Arial, sans-serif";
+export const SIKI = "'wght' 800, 'wdth' 68";
+export const ORTA = "'wght' 500, 'wdth' 88";
+export const ALT = "'wght' 600, 'wdth' 72";
+export const FONT = "Archivo, Arial, sans-serif";
 const E = Easing.bezier(0.16, 1, 0.3, 1);
-const vurgu = () => tema().amber;
+export const vurgu = () => tema().amber;
 const TURUNCU = "rgba(255,170,60,0.98)";
-const KIRMIZI = "rgba(255,92,92,0.98)";
-const BEYAZ = "rgba(255,255,255,0.97)";
-const SOLUK = "rgba(255,255,255,0.28)";
-const golge = "0 2px 10px rgba(0,0,0,0.9)";
+export const KIRMIZI = "rgba(255,92,92,0.98)";
+export const BEYAZ = "rgba(255,255,255,0.97)";
+export const SOLUK = "rgba(255,255,255,0.28)";
+export const golge = "0 2px 10px rgba(0,0,0,0.9)";
 const OLCEK = 1.45;
 const ROZET = { en: 180, boy: 150 };
 
 type Nokta = { x: number; y: number };
-type Ozellik = { yer: Nokta; parca: string[]; bas: number; sure: number };
+export type Ozellik = { yer: Nokta; parca: string[]; bas: number; sure: number };
 
-const kademe = (frame: number, bas: number, sure: number) => {
+export const kademe = (frame: number, bas: number, sure: number) => {
   const f = frame - bas;
   const A = (p: number, q: number, c: number, d: number) =>
     interpolate(f, [p, q], [c, d], { easing: E, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -44,7 +44,7 @@ const kademe = (frame: number, bas: number, sure: number) => {
   return { f, A, cik };
 };
 
-const konum = (yer: Nokta, w: number, h: number, en: number, boy: number) => {
+export const konum = (yer: Nokta, w: number, h: number, en: number, boy: number) => {
   const E2 = en * OLCEK, B2 = boy * OLCEK;
   const left = Math.min(Math.max((yer.x / 100) * w, 40), w - E2 - 40);
   let top = Math.min(Math.max((yer.y / 100) * h, 40), h - B2 - 40);
@@ -52,7 +52,7 @@ const konum = (yer: Nokta, w: number, h: number, en: number, boy: number) => {
   return { left, top };
 };
 
-const Panel: React.FC<{ en: number; boy: number; op: number; left: number; top: number;
+export const Panel: React.FC<{ en: number; boy: number; op: number; left: number; top: number;
   children: React.ReactNode }> = ({ en, boy, op, left, top, children }) => (
   <div style={{
     position: "absolute", left, top, width: en, height: boy,
@@ -63,17 +63,17 @@ const Panel: React.FC<{ en: number; boy: number; op: number; left: number; top: 
   }}>{children}</div>
 );
 
-const Baslik: React.FC<{ t: string }> = ({ t }) => (
+export const Baslik: React.FC<{ t: string }> = ({ t }) => (
   <div style={{ fontFamily: FONT, fontVariationSettings: ALT, fontSize: 15, letterSpacing: "0.22em",
     color: vurgu(), textShadow: golge, marginBottom: 10 }}>{t}</div>
 );
 
-const Alt: React.FC<{ t?: string; op?: number }> = ({ t, op = 1 }) => t ? (
+export const Alt: React.FC<{ t?: string; op?: number }> = ({ t, op = 1 }) => t ? (
   <div style={{ fontFamily: FONT, fontVariationSettings: ORTA, fontSize: 17, letterSpacing: "0.08em",
     color: "rgba(255,255,255,0.82)", textShadow: golge, marginTop: 10, opacity: op }}>{t}</div>
 ) : null;
 
-const Sar: React.FC<{ cik: number; children: React.ReactNode }> = ({ cik, children }) => (
+export const Sar: React.FC<{ cik: number; children: React.ReactNode }> = ({ cik, children }) => (
   <AbsoluteFill style={{ pointerEvents: "none", opacity: cik }}>{children}</AbsoluteFill>
 );
 
