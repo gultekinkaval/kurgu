@@ -1,0 +1,25 @@
+# HOOK — 08 Starthilfe (elle kuruldu): resim · Flow 01 (tam) · imza resmi · Flow 02 (ilk 2,6 sn atildi)
+
+# ---------------------------------------------------------------- 1  R
+tur: resim
+kamera: iceri
+yazi: LEERE BATTERIE? | sirali | solUst
+anlatim: Früher hieß leere Batterie
+
+# ---------------------------------------------------------------- 2  F
+tur: flow
+kamera: iceri
+yazi: HEUTE: IM HANDSCHUHFACH | sirali | solUst
+anlatim: Kabel suchen
+
+# ---------------------------------------------------------------- 3  R
+tur: resim
+kamera: soldan
+vurgu: amperesalat 4,16 | 10.000 A:TITEL|8.000 A:TEXT|6.000 A:TABELLE|GRÖSSTE ZAHL ≠ WICHTIGSTE
+anlatim: Die größte Zahl
+
+# ---------------------------------------------------------------- 4  F
+tur: flow
+kamera: iceri
+yazi: 5 GERÄTE IM VERGLEICH | sirali | solUst
+anlatim: Wir loben nicht blind

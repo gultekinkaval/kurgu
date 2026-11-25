@@ -207,6 +207,8 @@ VURGU_BANT = {
     "toleranz": (4, 60, 6, 64), "messdauer": (4, 72, 6, 56),
     "fehlerliste": (4, 55, 6, 52), "helligkeit": (4, 57, 6, 60), "drehen": (4, 64, 6, 51),
     "rang": (4, 54, 6, 66), "unruhe": (4, 57, 6, 55), "garantie": (4, 57, 6, 61), "bewertung": (4, 57, 6, 62),
+    # 08 Starthilfe (Starthilfe.tsx)
+    "strichliste": (4, 66, 6, 62), "amperesalat": (4, 64, 6, 54), "hubraum": (4, 62, 6, 64), "ampvhub": (4, 49, 6, 47), "lumen": (4, 58, 6, 64), "ladestand": (4, 62, 6, 62), "kaelte": (4, 63, 6, 62), "whrechnung": (4, 49, 6, 65), "gewicht": (4, 62, 6, 62), "kabel": (4, 60, 6, 67), "zwoelfvolt": (4, 62, 6, 62), "fahrzeugschein": (4, 60, 6, 62),
 }
 VURGU_BANT_VARSAYILAN = (12, 88, 14, 84)
 
@@ -319,7 +321,9 @@ def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False,
               "rohrspanne", "tiefe", "karton", "spannung", "drehzahl",
               # 07 Pulsoximeter (Pulsox.tsx)
               "spo2", "pulswelle", "perfusion", "toleranz", "messdauer",
-              "fehlerliste", "helligkeit", "drehen", "rang", "unruhe", "garantie", "bewertung"}
+              "fehlerliste", "helligkeit", "drehen", "rang", "unruhe", "garantie", "bewertung",
+              # 08 Starthilfe
+              "strichliste", "amperesalat", "hubraum", "ampvhub", "lumen", "ladestand", "kaelte", "whrechnung", "gewicht", "kabel", "zwoelfvolt", "fahrzeugschein"}
     for i, p in enumerate(planlar):
         yazisi = bool(p.get("yazi") and p["yazi"].get("metin"))
         vurgusu = bool(p.get("vurgu"))

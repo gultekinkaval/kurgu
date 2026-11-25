@@ -115,6 +115,8 @@ GRAFIK_OLCU = {"cubuk": (640, 90, -50), "karsilastirma": (780, 150, 0),
                "fieber": (638, 290, 0), "messzeit": (493, 276, 0), "speicher": (580, 420, 0),
                "datenblatt": (667, 261, 0), "abstand": (638, 305, 0), "modus": (609, 261, 0),
                "vielseitig": (682, 325, 0),
+               # 08 Starthilfe
+               "strichliste": (609, 363, 0), "amperesalat": (638, 450, 0), "hubraum": (682, 342, 0), "ampvhub": (928, 522, 0), "lumen": (754, 345, 0), "ladestand": (682, 363, 0), "kaelte": (653, 363, 0), "whrechnung": (928, 334, 0), "gewicht": (682, 363, 0), "kabel": (725, 305, 0), "zwoelfvolt": (682, 363, 0), "fahrzeugschein": (725, 363, 0),
                "thermo": (479, 435, 0), "zonen": (609, 479, 0), "mah": (725, 300, 0)}
 
 

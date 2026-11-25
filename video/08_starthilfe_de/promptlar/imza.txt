@@ -1,0 +1,17 @@
+# IMZA — the product
+# sure: 5.0 sn · 1 slot = 1 resim + 0 Flow plani + 0 urun videosu plani
+# Flow uretimi: 0 adet (8 sn, ikiye bolunur) = 0 kredi
+# dongu: resim · resim · FLOW   (bu urunun tanitim videosu YOK)
+#
+# BU BIR TASLAKTIR. 'prompt:' satirlarindaki <<...>> kismini
+# sahneyi anlatacak sekilde sen doldur. Gerisi hazir.
+#
+# KIYAFET her resim promptunda AYNEN durur; cikarilirsa model
+# her karede baska kiyafet uyduruyor.
+
+# ---------------------------------------------------------------- 1  R
+tur: resim
+kamera: iceri
+yazi: YAZI
+vurgu: cagri @hedef | -
+prompt: In a tidy home garage at night under warm work lights, the man stands behind a workbench on which five different car jump starters stand in a neat row, each with red and black clamps; he looks into the camera with a calm, confident expression, hands resting on the bench. The man wears a dark navy work shirt with the sleeves rolled up, dark grey work trousers and brown leather work boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The five products match the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.

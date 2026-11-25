@@ -19,6 +19,7 @@ import { heizAnimasyon } from "./Heiz";
 import { vitalAnimasyon } from "./Vital";
 import { rohrAnimasyon } from "./Rohr";
 import { pulsoxAnimasyon } from "./Pulsox";
+import { starthilfeAnimasyon } from "./Starthilfe";
 import { UrunSahne } from "./UrunSahne";
 import {
   AkisOku, Elektrik, Isaret, IsiAkisi, IsikSisi, Kor,
@@ -56,7 +57,9 @@ const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
                  "fieber", "messzeit", "speicher", "datenblatt", "abstand", "modus", "vielseitig", "rohrspanne", "tiefe", "karton", "spannung", "drehzahl",
                  // 07 Pulsoximeter (Pulsox.tsx)
                  "spo2", "pulswelle", "perfusion", "toleranz", "messdauer",
-                 "fehlerliste", "helligkeit", "drehen", "rang", "unruhe", "garantie", "bewertung"];
+                 "fehlerliste", "helligkeit", "drehen", "rang", "unruhe", "garantie", "bewertung",
+                 // 08 Starthilfe (Starthilfe.tsx)
+                 "strichliste", "amperesalat", "hubraum", "ampvhub", "lumen", "ladestand", "kaelte", "whrechnung", "gewicht", "kabel", "zwoelfvolt", "fahrzeugschein"];
 
 /** Her vurgu tipinin varsayilan rengi. Planda "renk" verilirse o kullanilir. */
 const VARSAYILAN_RENK: Record<string, string> = {
@@ -245,7 +248,11 @@ const YON: [number, number][] = [
  * yazi resmin ustunde tasinir, digerleri (4, 8, 12...) yumusak gelir
  * ve yazi kendi animasyonunu oynatir (daktilo, perde, kelime...).
  * Yazisiz planlar hep yumusak. Sonuc: dort gecisten biri yavas itme. */
-export const planYapisikMi = (sira: number) => sira % 4 === 2;
+// 08: KISA PLAN ITILMEZ. 2,6 sn itme 2,6 sn planin tamamini yiyordu (hook imza resmi):
+// suresi 4,2 sn altindaki planlar "yum" kumesine girer ve yumusak gecis alir.
+export const kisaPlan = (pl: { bas: number; bit: number }[]) =>
+  new Set(pl.map((p, i) => (p.bit - p.bas < 4.2 ? i : -1)).filter(i => i >= 0));
+export const planYapisikMi = (sira: number, yum?: Set<number>) => sira % 4 === 2 && !(yum?.has(sira));
 /* Yon, kacinci YAPISIK gecis oldugundan okunur — plan sirasindan
  * degil. Yapisik dort planda bir oldugu icin sira/2 kullanilirsa
  * hep ayni iki yon geliyordu. */
@@ -259,12 +266,12 @@ export const planYon = (sira: number): [number, number] =>
  *  3 gec       : goruntu iyice otursun, yazi geç girsin  */
 const YAZI_KALIP = [0, 1, 2, 3];
 
-export const planGecisKare = (sira: number, fps: number) =>
-  Math.round(fps * (planYapisikMi(sira) ? YAPISIK_SURE : YUMUSAK_SURE));
+export const planGecisKare = (sira: number, fps: number, yum?: Set<number>) =>
+  Math.round(fps * (planYapisikMi(sira, yum) ? YAPISIK_SURE : YUMUSAK_SURE));
 
 export const PlanSahne: React.FC<{
-  p: Plan; ilk?: boolean; sira?: number; sonMu?: boolean;
-}> = ({ p, ilk, sira = 0, sonMu }) => {
+  p: Plan; ilk?: boolean; sira?: number; sonMu?: boolean; yum?: Set<number>;
+}> = ({ p, ilk, sira = 0, sonMu, yum }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const k = KAMERA[p.kamera] ?? KAMERA.iceri;
@@ -325,9 +332,9 @@ export const PlanSahne: React.FC<{
      planinda altta bir sey yok, siyah var; orada solarak acilmak
      "resim geriden geliyor" hissi veriyordu — bolum siyahla basliyor
      gibi duruyordu. Ilk planda opaklik rampasi yok. */
-  const kaydirir = planYapisikMi(sira);
+  const kaydirir = planYapisikMi(sira, yum);
   const [yonX, yonY] = planYon(sira);
-  const GECIS_KARE = planGecisKare(sira, fps);
+  const GECIS_KARE = planGecisKare(sira, fps, yum);
 
   // GIRIS: kendi gecisinin yonunden kayarak gelir. Kaydiran gecis
   // SOLMAZ — solunca kayma okunmuyor, "bulanik bir sey oldu" oluyor.
@@ -343,9 +350,9 @@ export const PlanSahne: React.FC<{
      gecis gelen plani o yonden getiriyor. Ikisi birlikte kayar,
      aralarinda bosluk kalmaz: "yapisik" olan bu.
      Sonraki gecis yumusaksa bu plan kaymaz, altinda solar. */
-  const sonrakiYapisik = planYapisikMi(sira + 1);
+  const sonrakiYapisik = planYapisikMi(sira + 1, yum);
   const [cikisX, cikisY] = planYon(sira + 1);
-  const cikisKare = planGecisKare(sira + 1, fps);
+  const cikisKare = planGecisKare(sira + 1, fps, yum);
   const cikisBas = Math.max(0, durationInFrames - cikisKare);
   const c = sonMu || !sonrakiYapisik ? 0
     : interpolate(frame, [cikisBas, durationInFrames], [0, 1],
@@ -456,7 +463,7 @@ export const PlanSahne: React.FC<{
           saniyede acilip sonuyor. Kisa parlama degil, nefes alan
           bir aydinlanma. Her dorduncu planda. */}
       {sira % 4 === 2 && (() => {
-        const basla = planGecisKare(sira, fps) + Math.round(fps * 0.25);
+        const basla = planGecisKare(sira, fps, yum) + Math.round(fps * 0.25);
         const boy = Math.round(fps * 1.5);
         const f = frame - basla;
         if (f < 0 || f > boy) return null;
@@ -785,7 +792,8 @@ export const PlanSahne: React.FC<{
             // 07: beyaz zeminli urun videosu / urun sahnesinde ince tarzin golgesi gri leke
             // gibi duruyordu -> orada koyu zeminli 05 Vital kutusu
             // urun videosu artik kuculup saga kayiyor, arkasi koyu bulanik -> ince tarz orada da okunuyor
-            ?? pulsoxAnimasyon(v.tip, `u${i}`, yer, parca, bas, s);
+            ?? pulsoxAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? starthilfeAnimasyon(v.tip, `u${i}`, yer, parca, bas, s);
           if (hz) return hz;
         }
         if (v.tip === "cagri") {
@@ -888,7 +896,7 @@ export const PlanSahne: React.FC<{
            Dort kalip sirayla donuyor; yazi.bas (soze oturan uc yazi)
            varsa o oncelikli, capa zamani kalibi ezmez. */
         const kalip = YAZI_KALIP[sira % YAZI_KALIP.length];
-        const kalipGecikme = [0, 0, planGecisKare(sira, fps) + S(0.15),
+        const kalipGecikme = [0, 0, planGecisKare(sira, fps, yum) + S(0.15),
                               S(1.1)][kalip];
         /* YAPISIK PLANDA YAZI RESMIN USTUNDE GELIR. Kullanici:
            "resim gelirken yazi da beraberinde gelmeli". Yazi bu
@@ -897,7 +905,7 @@ export const PlanSahne: React.FC<{
            olsun ve kendi giris animasyonunu oynatmasin — yoksa iki
            hareket ust uste biner. Soze oturan yazida (yazi.bas)
            capa onceliklidir. */
-        const yapisikPlan = planYapisikMi(sira) && !ilk;
+        const yapisikPlan = planYapisikMi(sira, yum) && !ilk;
         const gecikme = p.yazi.bas != null
           ? Math.min(S(p.yazi.bas), Math.max(0, durationInFrames - S(1.5)))
           : yapisikPlan ? 0
@@ -985,8 +993,8 @@ export const Video: React.FC<{ plan: PlanDosyasi; kaydir: number }> = ({ plan, k
                         1,
                         Math.round((p.bit - p.bas) * fps)
                         + (pi < b.planlar.length - 1
-                           ? planGecisKare(pi + 1, fps) : 0))}>
-              <PlanSahne p={p} ilk={pi === 0} sira={pi}
+                           ? planGecisKare(pi + 1, fps, kisaPlan(b.planlar)) : 0))}>
+              <PlanSahne p={p} ilk={pi === 0} sira={pi} yum={kisaPlan(b.planlar)}
                          sonMu={pi === b.planlar.length - 1} />
             </Sequence>
           ))}

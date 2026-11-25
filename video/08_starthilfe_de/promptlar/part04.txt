@@ -1,0 +1,347 @@
+# PART04 — Povasee A30
+# sure: 231.2 sn · 46 slot = 31 resim + 6 Flow plani + 9 urun videosu plani
+# Flow uretimi: 3 adet (8 sn, ikiye bolunur) = 36 kredi
+# dongu: resim · resim · URUN VIDEOSU (yetmedigi yerde Flow)
+#
+# BU BIR TASLAKTIR. 'prompt:' satirlarindaki <<...>> kismini
+# sahneyi anlatacak sekilde sen doldur. Gerisi hazir.
+#
+# KIYAFET her resim promptunda AYNEN durur; cikarilirsa model
+# her karede baska kiyafet uyduruyor.
+
+# ---------------------------------------------------------------- 1  R
+tur: resim
+kamera: iceri
+yazi: 5.000 A (TABELLE: 7.000 A)
+vurgu: cagri @hedef | -
+prompt: A frozen January morning at dawn in a residential street, the man scrapes thick ice off the windscreen of his car, his breath steaming, blue cold light. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 2  R
+tur: resim
+kamera: soldan
+yazi: BENZIN 10,0 L / DIESEL 8,0 L
+vurgu: kota @hedef | -
+prompt: Inside the car on a frozen morning, frosted windows, the man sits in the driver's seat with his hand on the ignition key and an exasperated, tired face. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 3  R
+tur: klip
+kamera: disari
+yazi: BIS 60 STARTS
+vurgu: detay @hedef | -
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part04\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 4  R
+tur: resim
+kamera: yukari
+yazi: −30 BIS 60 °C
+vurgu: cubuk @hedef | -
+prompt: At dawn, the car boot is open and the wide black jump starter with red end caps, red trim lines and red and black clamps lies on the boot floor covered with a thin layer of white frost; the man looks down at it, his breath steaming. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 5  R
+tur: resim
+kamera: sagdan
+yazi: 74 WH (TABELLE: 23.800 MAH)
+vurgu: liste @hedef | -
+prompt: On a frozen street at dawn, the man holds the frost-covered the wide black jump starter with red end caps, red trim lines and red and black clamps in both hands, examining it with a sceptical expression. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 6  R
+tur: klip
+kamera: yanlamasina
+yazi: 840 G (TEXT: 0,99 KG)
+vurgu: nisan @hedef | -
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part04\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 7  R
+tur: resim
+kamera: iceri
+yazi: 4,6 ★ (3.457)
+vurgu: sure @hedef | -
+prompt: On a living-room sofa, the man holds a tablet whose screen only glows, the wide black jump starter with red end caps, red trim lines and red and black clamps on the coffee table, nodding approvingly. The man wears a dark grey knit sweater over a white T-shirt and dark jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 8  R
+tur: resim
+kamera: soldan
+yazi: NR. 3 STARTHILFEGERÄTE
+vurgu: karsilastirma @hedef | -
+prompt: At home beside a window with soft winter light, the man holds the wide black jump starter with red end caps, red trim lines and red and black clamps up and smiles with satisfaction. The man wears a dark grey knit sweater over a white T-shirt and dark jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 9  F
+tur: flow
+kamera: disari
+yazi: POVASEE
+vurgu: damga @hedef | -
+# >>> YENI FLOW URETIMI (8 sn, 12 kredi). Ortadan bolunup bu slot ve bir sonraki flow slotu olacak. Dosya: f01
+prompt: — (urun sahnesi: dekupe urun + animasyon, uretim yok)
+
+# ---------------------------------------------------------------- 10  R
+tur: resim
+kamera: yukari
+yazi: DANN WIRD'S UNÜBERSICHTLICH
+vurgu: cagri @hedef | -
+prompt: In a driveway, the man stands beside a large white delivery van, the wide black jump starter with red end caps, red trim lines and red and black clamps in his hand, looking at the van with confidence. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 11  R
+tur: resim
+kamera: sagdan
+yazi: KNAPP EIN KILO STEHT IM TEXT
+vurgu: puan @hedef | -
+prompt: Cold sleet falls on a car bonnet where the wide black jump starter with red end caps, red trim lines and red and black clamps lies with water droplets beading on its surface; the man stands beside it in the sleet, unbothered. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 12  R
+tur: klip
+kamera: yanlamasina
+yazi: MOMENT
+vurgu: detay @hedef | -
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part04\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 13  R
+tur: resim
+kamera: iceri
+yazi: DAS IST KEIN DRAMA
+vurgu: uyari @hedef | -
+prompt: In a garage under a work lamp, the man holds the wide black jump starter with red end caps, red trim lines and red and black clamps in one hand and its packaging in the other, his brow furrowed in confusion. The man wears a dark navy work shirt with the sleeves rolled up, dark grey work trousers and brown leather work boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 14  R
+tur: resim
+kamera: soldan
+yazi: WER DA NICHT ZWEIMAL HINSCHAUT
+vurgu: tarama @hedef | -
+prompt: At a garage workbench, the man adds two more tally marks with a pencil to the small notebook, the wide black jump starter with red end caps, red trim lines and red and black clamps next to it, a wry smile. The man wears a dark navy work shirt with the sleeves rolled up, dark grey work trousers and brown leather work boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 15  F
+tur: flow
+kamera: disari
+yazi: AUSGESTATTET IST SIE SOLIDE
+vurgu: kota @hedef | -
+# >>> URETIM YOK — f01 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
+prompt: — (urun sahnesi: dekupe urun + animasyon, uretim yok)
+
+# ---------------------------------------------------------------- 16  R
+tur: resim
+kamera: yukari
+yazi: WAS DAMIT GEMEINT IST
+vurgu: cubuk @hedef | -
+prompt: In a kitchen, the man places the wide black jump starter with red end caps, red trim lines and red and black clamps on a small kitchen scale whose display glows blank without digits, watching it with mild suspicion. The man wears a dark grey knit sweater over a white T-shirt and dark jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 17  R
+tur: resim
+kamera: sagdan
+yazi: UND DIE ZEHN LITER VON PLATZ FÜNF
+vurgu: nisan @hedef | -
+prompt: At the kitchen table, the man leans back on his chair with his arms crossed and a sceptical half-smile, the wide black jump starter with red end caps, red trim lines and red and black clamps on the table in front of him. The man wears a dark grey knit sweater over a white T-shirt and dark jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 18  R
+tur: klip
+kamera: yanlamasina
+yazi: STEHEN HIER AUCH
+vurgu: tik @hedef | -
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part04\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 19  R
+tur: resim
+kamera: iceri
+yazi: ZURÜCK ZUM KALTEN KOFFERRAUM
+vurgu: cagri @hedef | -
+prompt: At a desk at home, the man works with a pocket calculator and a notebook, the wide black jump starter with red end caps, red trim lines and red and black clamps beside them, concentrating hard. The man wears a dark grey knit sweater over a white T-shirt and dark jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 20  R
+tur: resim
+kamera: soldan
+yazi: FÜR WEN IST DIE POVASEE
+vurgu: sure @hedef | -
+prompt: At the desk, the man taps a pencil against the notebook and looks up thoughtfully, the wide black jump starter with red end caps, red trim lines and red and black clamps beside him. The man wears a dark grey knit sweater over a white T-shirt and dark jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 21  R
+tur: klip
+kamera: disari
+yazi: IM KOFFERRAUM SIEHT SIE EH KEINER
+vurgu: cagri @hedef | -
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part04\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 22  R
+tur: resim
+kamera: yukari
+yazi: 5.000 A (TABELLE: 7.000 A)
+vurgu: kota @hedef | -
+prompt: At a kitchen table, two identical-looking jump starters lie side by side, one with red accents and one entirely black; the man looks from one to the other, weighing a decision. The man wears a dark grey knit sweater over a white T-shirt and dark jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 23  R
+tur: resim
+kamera: sagdan
+yazi: BENZIN 10,0 L / DIESEL 8,0 L
+vurgu: detay @hedef | -
+prompt: At home, the man holds up the wide black jump starter with red end caps, red trim lines and red and black clamps with a pleased, clever grin, as if he has just found a bargain. The man wears a dark grey knit sweater over a white T-shirt and dark jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 24  F
+tur: flow
+kamera: yanlamasina
+yazi: BIS 60 STARTS
+vurgu: cubuk @hedef | -
+# >>> YENI FLOW URETIMI (8 sn, 12 kredi). Ortadan bolunup bu slot ve bir sonraki flow slotu olacak. Dosya: f02
+prompt: — (urun sahnesi: dekupe urun + animasyon, uretim yok)
+
+# ---------------------------------------------------------------- 25  R
+tur: resim
+kamera: iceri
+yazi: −30 BIS 60 °C
+vurgu: liste @hedef | -
+prompt: Inside the car, the man sits in the driver's seat while his phone charges from the wide black jump starter with red end caps, red trim lines and red and black clamps on the passenger seat by a short cable. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 26  R
+tur: resim
+kamera: soldan
+yazi: 74 WH (TABELLE: 23.800 MAH)
+vurgu: nisan @hedef | -
+prompt: In a dark garage, the built-in lamp of the wide black jump starter with red end caps, red trim lines and red and black clamps lights up the workbench with a bright beam; the man looks at the light, satisfied. The man wears a dark navy work shirt with the sleeves rolled up, dark grey work trousers and brown leather work boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 27  R
+tur: klip
+kamera: disari
+yazi: 840 G (TEXT: 0,99 KG)
+vurgu: sure @hedef | -
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part04\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 28  R
+tur: resim
+kamera: yukari
+yazi: 4,6 ★ (3.457)
+vurgu: karsilastirma @hedef | -
+prompt: At a garage workbench, the man unpacks the wide black jump starter with red end caps, red trim lines and red and black clamps, a hard storage case and a coiled cable from a cardboard box. The man wears a dark navy work shirt with the sleeves rolled up, dark grey work trousers and brown leather work boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 29  R
+tur: resim
+kamera: sagdan
+yazi: NR. 3 STARTHILFEGERÄTE
+vurgu: damga @hedef | -
+prompt: At the kitchen table, the man frowns at a small warranty card in his hand, the wide black jump starter with red end caps, red trim lines and red and black clamps on the table in front of him. The man wears a dark grey knit sweater over a white T-shirt and dark jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 30  F
+tur: flow
+kamera: yanlamasina
+yazi: POVASEE
+vurgu: cagri @hedef | -
+# >>> URETIM YOK — f02 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
+prompt: — (urun sahnesi: dekupe urun + animasyon, uretim yok)
+
+# ---------------------------------------------------------------- 31  R
+tur: resim
+kamera: iceri
+yazi: DANN WIRD'S UNÜBERSICHTLICH
+vurgu: puan @hedef | -
+prompt: In a driveway, the man stands at the open bonnet of a large family estate car, the wide black jump starter with red end caps, red trim lines and red and black clamps in his hand, looking at the engine. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 32  R
+tur: resim
+kamera: soldan
+yazi: KNAPP EIN KILO STEHT IM TEXT
+vurgu: detay @hedef | -
+prompt: In the garage, the man holds the wide black jump starter with red end caps, red trim lines and red and black clamps at arm's length and studies it, deep in thought. The man wears a dark navy work shirt with the sleeves rolled up, dark grey work trousers and brown leather work boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 33  R
+tur: klip
+kamera: disari
+yazi: MOMENT
+vurgu: uyari @hedef | -
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part04\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 34  R
+tur: resim
+kamera: yukari
+yazi: DAS IST KEIN DRAMA
+vurgu: tarama @hedef | -
+prompt: Night, frost glitters on an open car boot where the wide black jump starter with red end caps, red trim lines and red and black clamps lies; the man looks into the boot, his breath visible in the cold. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 35  R
+tur: resim
+kamera: sagdan
+yazi: WER DA NICHT ZWEIMAL HINSCHAUT
+vurgu: kota @hedef | -
+prompt: Night, the man crouches at the open car boot and touches the cold the wide black jump starter with red end caps, red trim lines and red and black clamps with his bare fingertips, a serious, doubtful expression. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 36  R
+tur: klip
+kamera: yanlamasina
+yazi: AUSGESTATTET IST SIE SOLIDE
+vurgu: cubuk @hedef | -
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part04\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 37  R
+tur: resim
+kamera: iceri
+yazi: WAS DAMIT GEMEINT IST
+vurgu: nisan @hedef | -
+prompt: A snowy residential street at night, the man walks from his car parked at the kerb towards his front door, carrying the wide black jump starter with red end caps, red trim lines and red and black clamps under his arm. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 38  R
+tur: resim
+kamera: soldan
+yazi: UND DIE ZEHN LITER VON PLATZ FÜNF
+vurgu: tik @hedef | -
+prompt: In a warm home hallway at night, the wide black jump starter with red end caps, red trim lines and red and black clamps charges on a shelf next to a bowl of keys, while the man, back inside, glances at it contentedly. The man wears a dark grey knit sweater over a white T-shirt and dark jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 39  F
+tur: flow
+kamera: disari
+yazi: STEHEN HIER AUCH
+vurgu: cagri @hedef | -
+# >>> YENI FLOW URETIMI (8 sn, 12 kredi). Ortadan bolunup bu slot ve bir sonraki flow slotu olacak. Dosya: f03
+prompt: — (urun sahnesi: dekupe urun + animasyon, uretim yok)
+
+# ---------------------------------------------------------------- 40  R
+tur: resim
+kamera: yukari
+yazi: ZURÜCK ZUM KALTEN KOFFERRAUM
+vurgu: sure @hedef | -
+prompt: At night, the man stands in the open door of his garage, looking out at the snowy street where cars are parked along the kerb. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 41  R
+tur: resim
+kamera: sagdan
+yazi: FÜR WEN IST DIE POVASEE
+vurgu: cagri @hedef | -
+prompt: At early dawn on a snowy street, the man walks briskly to his car parked at the kerb, the wide black jump starter with red end caps, red trim lines and red and black clamps in his hand, the first one out. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 42  R
+tur: klip
+kamera: yanlamasina
+yazi: IM KOFFERRAUM SIEHT SIE EH KEINER
+vurgu: kota @hedef | -
+# >>> URETIM YOK — urunun kendi videosu. urun_ham\part04\ icine koy, klip_bol.py 5 sn'lik parcalara ayirir.
+prompt: — (urun videosu)
+
+# ---------------------------------------------------------------- 43  R
+tur: resim
+kamera: iceri
+yazi: 5.000 A (TABELLE: 7.000 A)
+vurgu: detay @hedef | -
+prompt: In cold rain, the man stands beside a large van, the wide black jump starter with red end caps, red trim lines and red and black clamps resting on the van's bumper, rain beading on it. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 44  R
+tur: resim
+kamera: soldan
+yazi: BENZIN 10,0 L / DIESEL 8,0 L
+vurgu: cubuk @hedef | -
+prompt: At the open boot of his car in a winter street, the man puts the wide black jump starter with red end caps, red trim lines and red and black clamps inside and smiles. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 45  F
+tur: flow
+kamera: disari
+yazi: BIS 60 STARTS
+vurgu: liste @hedef | -
+# >>> URETIM YOK — f03 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
+prompt: — (urun sahnesi: dekupe urun + animasyon, uretim yok)
+
+# ---------------------------------------------------------------- 46  R
+tur: resim
+kamera: yukari
+yazi: −30 BIS 60 °C
+vurgu: nisan @hedef | -
+prompt: Beside his car on a winter street, the man weighs the wide black jump starter with red end caps, red trim lines and red and black clamps in one hand with a slight grimace, as if it feels heavy. The man wears a dark navy padded winter jacket over a grey hoodie, dark jeans and brown leather boots. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.

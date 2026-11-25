@@ -51,10 +51,10 @@ export const Panel: React.FC<{ en: number; boy: number; op: number; left: number
     const gez = ((f % 70) / 70);
     return (
       <div style={{ ...ortak, transform: `${ortak.transform} translateY(${suz.toFixed(2)}px)`, padding: "10px 4px",
-        // kutu yok; yalniz yumusak koyu hale + golge: acik zeminde de belirgin (kullanici: "daha belirgin olmali")
-        background: "radial-gradient(closest-side, rgba(0,0,0,0.45), rgba(0,0,0,0.22) 55%, rgba(0,0,0,0) 100%)",
-        filter: "drop-shadow(0 2px 5px rgba(0,0,0,0.85))" }}>
-        <div style={{ overflow: "hidden" }}>
+        // ARKASI BOS (kullanici, 08: "arkasina bir sey koyma, karalti koyma"). Belirginlik zeminden degil,
+        // her harf ve cizginin kenarina siki oturan koyu konturdan gelir (alan kaplayan hale YOK).
+        filter: "drop-shadow(0 0 1px rgba(0,0,0,1)) drop-shadow(0 0 2px rgba(0,0,0,0.95)) drop-shadow(0 1px 3px rgba(0,0,0,0.85))" }}>
+        <div style={{ overflow: "hidden", position: "relative" }}>
           <div style={{ transform: `translateY(${kay}%)` }}>{children}</div>
         </div>
         <svg width={en} height={18} style={{ position: "absolute", left: 4, bottom: -6, overflow: "visible" }}>
