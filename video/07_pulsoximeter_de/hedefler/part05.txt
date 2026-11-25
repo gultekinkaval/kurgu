@@ -1,7 +1,0 @@
-03 = 4,8   # rang klip -> sol
-05 = 4,8   # drehen resim -> sol
-06 = 4,8   # messdauer klip -> sol
-09 = 4,8   # spo2 klip -> sol
-12 = 4,8   # fehlerliste klip -> sol
-13 = 57,8   # bewertung resim -> sag
-18 = 4,8   # pulswelle klip -> sol
