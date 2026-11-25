@@ -19,8 +19,8 @@ import { heizAnimasyon } from "./Heiz";
 import { vitalAnimasyon } from "./Vital";
 import { rohrAnimasyon } from "./Rohr";
 import { pulsoxAnimasyon } from "./Pulsox";
-import { starthilfeAnimasyon } from "./Starthilfe";
-import { UrunSahne } from "./UrunSahne";
+import { starthilfeAnimasyon, UrunAdi } from "./Starthilfe";
+import { UrunSahne, UrunSahneOz } from "./UrunSahne";
 import {
   AkisOku, Elektrik, Isaret, IsiAkisi, IsikSisi, Kor,
   OlcuCizgi, SesDalgasi, VurguHalka,
@@ -377,9 +377,9 @@ export const PlanSahne: React.FC<{
           icin kamera hareketi uygulanmaz, derinlik ayrimi da yapilmaz. */}
       {/* URUN SAHNESI (06): Flow yerine gercek urun fotografi, dekupe;
           arka plan partin kendi resmi, bulanik. Kamera/derinlik yok. */}
-      {(p as { urunSahne?: { urun: string; arka: string; yon?: number; boy?: number; x?: number } }).urunSahne && (() => {
-        const u = (p as { urunSahne: { urun: string; arka: string; yon?: number; boy?: number; x?: number } }).urunSahne;
-        return <AbsoluteFill><UrunSahne urun={u.urun} arka={u.arka} yon={u.yon ?? 1} boy={u.boy ?? 0.55}
+      {(p as { urunSahne?: UrunSahneOz }).urunSahne && (() => {
+        const u = (p as { urunSahne: UrunSahneOz }).urunSahne;
+        return <AbsoluteFill><UrunSahne {...u} yon={u.yon ?? 1} boy={u.boy ?? 0.55}
           x={u.x ?? 50} sure={durationInFrames} /></AbsoluteFill>;
       })()}
       {p.klip && (() => {
@@ -955,6 +955,10 @@ const KatmanCiz: React.FC<{ k: Katman; b: Bolum; fps: number }> = ({ k, b, fps }
   }
   if (k.tip === "abone") {
     return <AboneOl bas={bas} sure={sure} olcek={0.82} />;
+  }
+  // 08: part basi buyuk urun adi girisi (kullanici: "afilli ama abartisiz")
+  if (k.tip === "urunadi") {
+    return <UrunAdi ad={k.metin ?? b.urun ?? ""} alt={b.rol} bas={bas} sure={sure} />;
   }
   return null;
 };
