@@ -177,8 +177,8 @@ export const PartBasligi: React.FC<{
   });
 
   const punto = Math.round(height * 0.038);
-  const sol = width * 0.028;
-  const alt = height * 0.058;
+  const sol = width * 0.016;   // 07 part04: kullanici "biraz daha sol alta" (0.028 -> 0.016)
+  const alt = height * 0.034;   // (0.058 -> 0.034)
 
   return (
     <AbsoluteFill style={{ opacity: cikis, pointerEvents: "none" }}>

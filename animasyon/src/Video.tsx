@@ -375,15 +375,31 @@ export const PlanSahne: React.FC<{
         return <AbsoluteFill><UrunSahne urun={u.urun} arka={u.arka} yon={u.yon ?? 1} boy={u.boy ?? 0.55}
           x={u.x ?? 50} sure={durationInFrames} /></AbsoluteFill>;
       })()}
-      {p.klip && (
-        <AbsoluteFill>
-          <OffthreadVideo
-            src={staticFile(p.klip)}
-            muted
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          />
-        </AbsoluteFill>
-      )}
+      {p.klip && (() => {
+        /* 07: animasyonlu URUN VIDEOSU planinda video kuculur ve SAGA kayar, arkasi ayni videonun
+           bulanik hali; panel soldaki bos alana girer (kullanici: "animasyon urunu kapatmis").
+           Eller/urun kadraji doldurdugunda kose secimi yetmiyordu. */
+        const panelli = (p as { klipTuru?: string }).klipTuru === "klip"
+          && p.vurgu.some(v => UST_TUR.includes(v.tip));
+        if (!panelli) return (
+          <AbsoluteFill>
+            <OffthreadVideo src={staticFile(p.klip!)} muted
+              style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          </AbsoluteFill>);
+        const G = 0.6;
+        return (
+          <AbsoluteFill>
+            <OffthreadVideo src={staticFile(p.klip!)} muted
+              style={{ width: "100%", height: "100%", objectFit: "cover",
+                       transform: "scale(1.12)", filter: "blur(26px) brightness(0.62) saturate(0.9)" }} />
+            <div style={{ position: "absolute", width: `${G * 100}%`, height: `${G * 100}%`,
+              left: `${(1 - G) * 100 - 2.5}%`, top: `${(1 - G) * 50}%`, borderRadius: 18, overflow: "hidden",
+              boxShadow: "0 24px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.18)" }}>
+              <OffthreadVideo src={staticFile(p.klip!)} muted
+                style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            </div>
+          </AbsoluteFill>);
+      })()}
 
       {/* Resim plani: efekt asamasinda uretilmis hareketli klip.
           Kamera hareketi, derinlik, isik huzmesi ve vinyet klibin
@@ -766,6 +782,9 @@ export const PlanSahne: React.FC<{
           const hz = heizAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? vitalAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? rohrAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            // 07: beyaz zeminli urun videosu / urun sahnesinde ince tarzin golgesi gri leke
+            // gibi duruyordu -> orada koyu zeminli 05 Vital kutusu
+            // urun videosu artik kuculup saga kayiyor, arkasi koyu bulanik -> ince tarz orada da okunuyor
             ?? pulsoxAnimasyon(v.tip, `u${i}`, yer, parca, bas, s);
           if (hz) return hz;
         }

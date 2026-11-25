@@ -1,6 +1,6 @@
-02 = 4,8   # bewertung resim -> sol
-04 = 4,8   # spo2 resim -> sol
+02 = 57,8   # bewertung resim -> sag
+04 = 66,8   # spo2 resim -> sag
 05 = 4,8   # perfusion resim -> sol
-07 = 4,8   # drehen resim -> sol
+07 = 64,8   # drehen resim -> sag
 09 = 4,8   # garantie klip -> sol
 16 = 4,8   # rang resim -> sol

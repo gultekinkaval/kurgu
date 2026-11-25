@@ -10,12 +10,13 @@
  *   messdauer   halka geri sayim -> sonuc rozeti.          "8|SEKUNDEN BIS ZUM WERT"
  */
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { sayiOku, sayiYaz } from "./dil";
 import { ALT, Alt, BEYAZ, FONT, isilti, kademe, KIRMIZI, konum, Ozellik, Sar, SIKI, SOLUK, vurgu } from "./Vital";
 import { Baslik, Buyuk, Panel, Stil, StilCtx } from "./Rohr";
 import { temaAyarla } from "./tema";
 
+const inceMi = () => ["ince", "cizgi"].includes(React.useContext(StilCtx).stil);
 const YESIL = "rgba(80,220,140,0.98)";
 const TURUNCU = "rgba(255,170,60,0.98)";
 const sayi = (s: string | undefined, v = 0) => { const d = sayiOku(s ?? "").deger; return isNaN(d) ? v : d; };
@@ -29,7 +30,7 @@ export const Spo2: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   if (f < 0 || f > sure) return null;
   const hedef = Math.min(100, Math.max(80, sayi(parca[0], 98)));
   const EN = 360, BOY = 330, p = konum(yer, w, h, EN, BOY);
-  const v = A(8, 44, 80, hedef);
+  const v = A(8, 44, 80, hedef) + (f > 48 ? Math.round(Math.sin(f / 13) * 0.6) : 0);
   const R = 92, cx = 158, cy = 130, BAS = 135, YAY = 270;
   const aci = (x: number) => BAS + ((x - 80) / 20) * YAY;
   const yay = (a0: number, a1: number) => {
@@ -38,19 +39,23 @@ export const Spo2: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
     return `M ${x0} ${y0} A ${R} ${R} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`;
   };
   const renk = v < 90 ? KIRMIZI : v < 95 ? TURUNCU : YESIL;
+  const KAL = inceMi() ? 4 : 16;
   const bolge = A(0, 14, 0, 1);
   return (
     <Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
       <Baslik t={parca[1] || "SPO₂"} />
       <svg width={316} height={244} style={{ display: "block" }}>
-        <path d={yay(aci(80), aci(100))} stroke="rgba(255,255,255,0.12)" strokeWidth={16} fill="none" />
+        <path d={yay(aci(80), aci(100))} stroke="rgba(255,255,255,0.16)" strokeWidth={KAL === 4 ? 1.5 : 16} fill="none" />
         <g opacity={bolge * 0.55}>
           <path d={yay(aci(80), aci(90))} stroke={KIRMIZI} strokeWidth={4} fill="none" transform={`translate(0,0)`} />
           <path d={yay(aci(90.3), aci(95))} stroke={TURUNCU} strokeWidth={4} fill="none" />
           <path d={yay(aci(95.3), aci(100))} stroke={YESIL} strokeWidth={4} fill="none" />
         </g>
-        <path d={yay(aci(80), Math.max(aci(80) + 0.5, aci(v)))} stroke={renk} strokeWidth={16} fill="none" strokeLinecap="round"
+        <path d={yay(aci(80), Math.max(aci(80) + 0.5, aci(v)))} stroke={renk} strokeWidth={KAL} fill="none" strokeLinecap="round"
           style={{ filter: `drop-shadow(0 0 10px ${renk})` }} />
+        {(() => { const a = aci(v) * Math.PI / 180, nb = 1 + 0.5 * Math.max(0, Math.sin(f / 6));
+          return <circle cx={cx + R * Math.cos(a)} cy={cy + R * Math.sin(a)} r={5 * nb} fill="#fff" opacity={A(40, 46, 0, 1)}
+            style={{ filter: `drop-shadow(0 0 8px ${renk})` }} />; })()}
         {[80, 90, 95, 100].map(t => {
           const a = aci(t) * Math.PI / 180;
           return <text key={t} x={cx + (R + 24) * Math.cos(a)} y={cy + (R + 24) * Math.sin(a) + 5} textAnchor="middle"
@@ -119,14 +124,14 @@ export const Perfusion: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const pi = Math.max(0.1, Math.min(20, sayi(parca[0], 1.5)));
   const EN = 470, BOY = 220, p = konum(yer, w, h, EN, BOY), G = 420;
   const x = (v: number) => (Math.log10(v / 0.1) / Math.log10(200)) * G;
-  const v = A(10, 40, 0.1, pi);
-  const zayif = x(0.4);
+  const v = A(10, 40, 0.1, pi) * (f > 44 ? 1 + 0.06 * Math.sin(f / 10) : 1);
+  const zayif = x(0.4), PH = inceMi() ? 4 : 16;
   return (
     <Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
       <Baslik t={parca[1] || "PERFUSIONSINDEX"} />
       <Buyuk t={`PI ${virgul(v, 1)} %`} boy={44} renk={v < 0.4 ? KIRMIZI : undefined} />
       <div style={{ position: "relative", width: G, height: 60, marginTop: 20 }}>
-        <div style={{ position: "absolute", left: 0, top: 0, width: G, height: 16, borderRadius: 8,
+        <div style={{ position: "absolute", left: 0, top: (16 - PH) / 2, width: G, height: PH, borderRadius: 8,
           background: `linear-gradient(90deg, ${KIRMIZI} 0, ${TURUNCU} ${zayif}px, ${YESIL} ${zayif + 60}px, ${YESIL} 100%)`, opacity: 0.85 }} />
         <div style={{ position: "absolute", left: x(v) - 3, top: -8, width: 6, height: 32, background: BEYAZ, borderRadius: 3,
           boxShadow: "0 0 10px rgba(255,255,255,0.8)" }} />
@@ -189,15 +194,16 @@ export const MessZeit: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const ilerle = A(8, Math.min(sure - 30, 70), 0, 1);
   const kalan = Math.ceil(sn * (1 - ilerle));
   const bitti = ilerle >= 0.999;
-  const R = 70, C = 2 * Math.PI * R;
+  const R = 70, C = 2 * Math.PI * R, KAL = inceMi() ? 3 : 12;
   return (
     <Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
       <Baslik t={parca[1] || "MESSZEIT"} />
       <svg width={256} height={180} style={{ display: "block" }}>
-        <circle cx={128} cy={90} r={R} stroke="rgba(255,255,255,0.12)" strokeWidth={12} fill="none" />
-        <circle cx={128} cy={90} r={R} stroke={bitti ? YESIL : vurgu()} strokeWidth={12} fill="none" strokeLinecap="round"
+        <circle cx={128} cy={90} r={R} stroke="rgba(255,255,255,0.16)" strokeWidth={KAL === 3 ? 1 : 12} fill="none" />
+        <circle cx={128} cy={90} r={R} stroke={bitti ? YESIL : vurgu()} strokeWidth={KAL} fill="none" strokeLinecap="round"
           strokeDasharray={C} strokeDashoffset={C * (1 - ilerle)} transform="rotate(-90 128 90)"
-          style={{ filter: `drop-shadow(0 0 8px ${bitti ? YESIL : vurgu()})` }} />
+          opacity={bitti ? 0.65 + 0.35 * Math.sin(f / 7) : 1}
+          style={{ filter: `drop-shadow(0 0 ${bitti ? 8 + 6 * Math.sin(f / 7) : 8}px ${bitti ? YESIL : vurgu()})` }} />
         <text x={128} y={108} textAnchor="middle" fontFamily="Archivo, Arial" fontWeight={800} fontSize={bitti ? 56 : 52}
           fill={bitti ? YESIL : BEYAZ} style={{ fontVariationSettings: SIKI }}>{bitti ? "✓" : `${kalan} s`}</text>
       </svg>
@@ -207,9 +213,9 @@ export const MessZeit: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
 };
 
 /* ---- METNE OZEL (07 script'i geldikten sonra) ---- */
-const Sat: React.FC<{ t: string; boy?: number; renk?: string; op?: number }> = ({ t, boy = 17, renk = "#ffffff", op = 1 }) => (
+const Sat: React.FC<{ t: string; boy?: number; renk?: string; op?: number }> = ({ t, boy = 17, renk: r0 = "#ffffff", op = 1 }) => { const renk = r0 === SOLUK && inceMi() ? "rgba(255,255,255,0.92)" : r0; return (
   <div style={{ fontFamily: FONT, fontVariationSettings: ALT, fontSize: boy, letterSpacing: "0.14em", color: renk, opacity: op, whiteSpace: "nowrap",
-    textShadow: renk === SOLUK || renk === "#ffffff" ? isilti() : `0 0 1px rgba(0,0,0,0.95), 0 1px 2px rgba(0,0,0,0.9), 0 0 5px ${renk}` }}>{t}</div>);
+    textShadow: renk === SOLUK || renk.startsWith("rgba(255,255,255") || renk === "#ffffff" ? isilti() : `0 0 1px rgba(0,0,0,0.95), 0 1px 2px rgba(0,0,0,0.9), 0 0 5px ${renk}` }}>{t}</div>); };
 
 /* 6. FEHLERLISTE — videonun omurgasi: urun sayfalarindaki dort hata.
    "<n|alle>|<baslik>|<alt>"   n = bu partta eklenen kayit (1..4); "alle" = finalde hepsi sirayla */
@@ -233,7 +239,7 @@ export const FehlerListe: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
         const gorunur = i < n;
         const harf = yeni ? Math.round(A(t0, t0 + 14, 0, deger.length)) : deger.length;
         const cizgi = yeni ? A(t0 + 16, t0 + 24, 0, 1) : 1;
-        const op = !gorunur ? 0.22 : yeni ? A(t0 - 4, t0, 0, 1) : 0.5;
+        const op = !gorunur ? 0.45 : yeni ? A(t0 - 4, t0, 0, 1) : 0.9;
         return (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 14, padding: "7px 0",
             borderBottom: `1px solid rgba(255,255,255,0.12)`, opacity: Math.max(op, 0.22) }}>
@@ -244,7 +250,8 @@ export const FehlerListe: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
               color: BEYAZ, textShadow: "0 2px 10px rgba(0,0,0,0.9)" }}>
               {gorunur ? deger.slice(0, harf) : "—"}
               {gorunur && <div style={{ position: "absolute", left: -4, top: "50%", height: 4, borderRadius: 2, background: KIRMIZI,
-                width: `calc(${cizgi * 100}% + 8px)`, transform: "rotate(-4deg)", boxShadow: `0 0 8px ${KIRMIZI}` }} />}
+                width: `calc(${cizgi * 100}% + 8px)`, transform: "rotate(-4deg)",
+                boxShadow: `0 0 ${yeni && cizgi >= 1 ? 8 + 8 * Math.abs(Math.sin(f / 8)) : 8}px ${KIRMIZI}` }} />}
             </div>
             <div style={{ marginLeft: "auto" }}><Sat t={gorunur ? urun : ""} boy={12} renk={SOLUK} /></div>
           </div>);
@@ -263,7 +270,8 @@ export const Helligkeit: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const n = Math.max(2, Math.min(12, Math.round(sayi(parca[0], 10))));
   const EN = 470, BOY = 250, p = konum(yer, w, h, EN, BOY);
   // once en alta iner (los, sofa), sonra en uste cikar (gunes)
-  const lv = Math.max(1, Math.round(f < 40 ? A(8, 30, n * 0.5, 1) : A(42, 74, 1, n)));
+  const lv = Math.max(1, Math.round(f < 40 ? A(8, 30, n * 0.5, 1) : f < 80 ? A(42, 74, 1, n)
+    : n - 2.5 + 2.5 * Math.cos((f - 80) / 18)));
   const parlak = lv / n;
   return (
     <Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
@@ -276,7 +284,7 @@ export const Helligkeit: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", gap: 6, height: 84 }}>
           {Array.from({ length: n }, (_, i) => (
-            <div key={i} style={{ width: 16, height: 18 + (i / (n - 1)) * 62, borderRadius: 3,
+            <div key={i} style={{ width: inceMi() ? 4 : 16, height: 18 + (i / (n - 1)) * 62, borderRadius: 3,
               background: i < lv ? vurgu() : "rgba(255,255,255,0.12)",
               boxShadow: i < lv ? `0 0 8px ${vurgu()}` : "none" }} />))}
         </div>
@@ -298,13 +306,13 @@ export const Drehen: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const adimlar = derece ? [0, n, 0, n] : [0, 90, 180, 270, 360];
   const ADIM = 18;
   const k = Math.max(0, (f - 10) / ADIM);
-  const i = Math.min(adimlar.length - 1, Math.floor(k));
-  const j = Math.min(adimlar.length - 1, i + 1);
-  const t = interpolate(k - i, [0, 0.6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const L = adimlar.length - 1;
+  const kk = k % L, i = Math.floor(kk), j = i + 1;
+  const t = interpolate(kk - i, [0, 0.6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const ease = t * t * (3 - 2 * t);
   const aci = adimlar[i] + (adimlar[j] - adimlar[i]) * ease;
   // rakamlar donusu takip eder ama adim bitince dik konuma oturur
-  const icAci = -(adimlar[i] + (adimlar[j] - adimlar[i]) * interpolate(k - i, [0.55, 0.85], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  const icAci = -(adimlar[i] + (adimlar[j] - adimlar[i]) * interpolate(kk - i, [0.55, 0.85], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   const EN = 380, BOY = 320, p = konum(yer, w, h, EN, BOY);
   return (
     <Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
@@ -347,7 +355,7 @@ export const Rang: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
     ({ ust, deger, alt, renk, op, olcek = 1 }) => (
       <div style={{ flex: 1, opacity: op, transform: `scale(${olcek})`, transformOrigin: "left center" }}>
         <Sat t={ust} boy={14} />
-        <div style={{ marginTop: 6 }}><Buyuk t={deger} boy={64} renk={renk} /></div>
+        <div style={{ marginTop: 6, transform: `scale(${1 + 0.035 * Math.sin(useCurrentFrame() / 9)})`, transformOrigin: "left center" }}><Buyuk t={deger} boy={64} renk={renk} /></div>
         <div style={{ marginTop: 8 }}><Sat t={alt} boy={13} renk={SOLUK} /></div>
       </div>);
   return (
@@ -408,19 +416,24 @@ export const Garantie: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const satir: [number, string][] = [[sayi(parca[0], 2), parca[2] || ""]];
   if (parca[1]) satir.push([sayi(parca[1], 2), parca[3] || ""]);
   const EN = 480, BOY = 120 + satir.length * 62, p = konum(yer, w, h, EN, BOY), G = 250, MAX = 5;
+  const ince = inceMi();
   return (
     <Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
       <Baslik t="GARANTIE" />
       {satir.map(([yil, ad], i) => {
         const dol = A(10 + i * 10, 34 + i * 10, 0, 1);
+        const H = ince ? 4 : 22;
         return (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 14, height: 56 }}>
             <div style={{ width: 120 }}><Sat t={ad} boy={15} /></div>
             {yil > 0 ? <>
-              <div style={{ position: "relative", width: G, height: 22, background: "rgba(255,255,255,0.10)", borderRadius: 4 }}>
-                <div style={{ width: (yil / MAX) * G * dol, height: 22, borderRadius: 4, background: i === 0 ? vurgu() : "rgba(255,255,255,0.55)",
+              <div style={{ position: "relative", width: G, height: H, background: "rgba(255,255,255,0.14)", borderRadius: 4 }}>
+                <div style={{ width: (yil / MAX) * G * dol, height: H, borderRadius: 4, background: i === 0 ? vurgu() : "rgba(255,255,255,0.55)",
                   boxShadow: i === 0 ? `0 0 10px ${vurgu()}` : "none" }} />
-                {[1, 2, 3, 4].map(t => <div key={t} style={{ position: "absolute", left: (t / MAX) * G, top: 0, width: 2, height: 22, background: "rgba(0,0,0,0.35)" }} />)}
+                {dol >= 1 && <div style={{ position: "absolute", top: ince ? -3 : 0, height: ince ? 10 : H, width: 30, borderRadius: 5,
+                  left: ((f * 4 + i * 60) % Math.max(30, (yil / MAX) * G)) - 15,
+                  background: "radial-gradient(closest-side, rgba(255,255,255,0.95), transparent)" }} />}
+                {[1, 2, 3, 4].map(t => <div key={t} style={{ position: "absolute", left: (t / MAX) * G, top: ince ? -4 : 0, width: ince ? 1 : 2, height: ince ? 12 : 22, background: ince ? "rgba(255,255,255,0.4)" : "rgba(0,0,0,0.35)" }} />)}
               </div>
               <Buyuk t={`${Math.round(yil * dol)} J.`} boy={30} />
             </> : <Buyuk t="KEINE" boy={34} renk={KIRMIZI} />}
@@ -454,7 +467,9 @@ export const Bewertung: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
         <div style={{ position: "relative", fontSize: 34, letterSpacing: 4, lineHeight: 1 }}>
           <div style={{ color: "rgba(255,255,255,0.18)" }}>★★★★★</div>
           <div style={{ position: "absolute", left: 0, top: 0, width: `${dolu * 100}%`, overflow: "hidden", whiteSpace: "nowrap",
-            color: vurgu(), textShadow: `0 0 10px ${vurgu()}` }}>★★★★★</div>
+            color: vurgu(), textShadow: `0 0 ${10 + 6 * Math.sin(f / 8)}px ${vurgu()}` }}>★★★★★</div>
+          {f > 40 && <div style={{ position: "absolute", top: -4, bottom: -4, width: 26, left: `${((f - 40) % 45) / 45 * 110 - 10}%`,
+            background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent)", mixBlendMode: "screen" }} />}
         </div>
         <Buyuk t={virgul(dolu * 5, 1)} boy={34} />
       </div>}
@@ -467,10 +482,11 @@ export const PULSOX_TURLER = ["spo2", "pulswelle", "perfusion", "toleranz", "mes
   "fehlerliste", "helligkeit", "drehen", "rang", "unruhe", "garantie", "bewertung"];
 
 export const pulsoxAnimasyon = (tip: string, key: string, yer: { x: number; y: number }, parca: string[],
-  bas: number, sure: number): React.ReactElement | null => {
+  bas: number, sure: number, zorStil?: Stil): React.ReactElement | null => {
   const o = { yer, parca, bas, sure };
   const h = (tip + parca.join("|")).split("").reduce((t, c) => (t * 31 + c.charCodeAt(0)) >>> 0, 7);
-  const stil: Stil = h % 3 === 0 ? "cam" : "hud";
+  // 07: kullanici "arkasi bos, ince cizgili" 05 Vital tarzini secti -> hepsi cizgi
+  const stil: Stil = zorStil ?? "cizgi"; void h;
   let el: React.ReactElement | null = null;
   if (tip === "spo2") el = <Spo2 {...o} />;
   else if (tip === "pulswelle") el = <PulsWelle {...o} />;
@@ -488,7 +504,7 @@ export const pulsoxAnimasyon = (tip: string, key: string, yer: { x: number; y: n
 };
 
 /* DENEME — bes animasyon arka arkaya (iki tarzda) */
-export const PulsoxDeneme: React.FC = () => {
+export const PulsoxDeneme: React.FC<{ zorStil?: Stil; arka?: string }> = ({ zorStil, arka }) => {
   temaAyarla("vital");
   const frame = useCurrentFrame();
   const L: [string, string[]][] = [
@@ -507,12 +523,13 @@ export const PulsoxDeneme: React.FC = () => {
   ];
   const S = 120, i = Math.floor(frame / S) % L.length;
   const [tip, parca] = L[i];
-  const stil: Stil = i % 2 === 0 ? "hud" : "cam";
+  const stil: Stil = zorStil ?? (i % 2 === 0 ? "hud" : "cam");
   const bas = Math.floor(frame / S) * S;
   const o = { yer: { x: 8, y: 22 }, parca, bas, sure: S };
   const el = pulsoxAnimasyon(tip, "d", o.yer, parca, bas, S);
   return (
     <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 70% 40%, #2a3440, #0b0f14)" }}>
+      {arka && <img src={staticFile(arka)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
       {el && <StilCtx.Provider value={{ stil, bas }}>{el.props.children}</StilCtx.Provider>}
     </div>);
 };

@@ -1,4 +1,4 @@
-02 = 4,8   # helligkeit resim -> sol
+02 = 57,8   # helligkeit resim -> sag
 04 = 4,8   # toleranz resim -> sol
 09 = 4,8   # pulswelle klip -> sol
 10 = 4,8   # messdauer resim -> sol

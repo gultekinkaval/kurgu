@@ -37,7 +37,9 @@ bos = lambda p: bosMu(p) and not (klipYazili and p.get("klipTuru") == "klip")
 mevcut = {(p.get("yazi") or {}).get("metin") for p in pl}
 dolan = 0
 for i in range(len(pl)):
-    zorunlu = (not klipYazili and pl[i].get("klipTuru") == "klip" and bosMu(pl[i]))
+    # urun sahnesi (dekupe urun) de bos donmez (07 final'de iki tanesi bos kaldi)
+    zorunlu = (bosMu(pl[i]) and (pl[i].get("klipTuru") == "urunsahne"
+               or (not klipYazili and pl[i].get("klipTuru") == "klip")))
     if zorunlu or (i > 0 and bos(pl[i]) and bos(pl[i - 1])):
         aday = yazilar[i] if i < len(yazilar) else ""
         if not aday or aday in mevcut:

@@ -1,6 +1,6 @@
 02 = 4,8   # rang resim -> sol
 09 = 4,8   # unruhe klip -> sol
-10 = 4,8   # perfusion resim -> sol
+10 = 60,8   # perfusion resim -> sag
 12 = 4,8   # pulswelle flow -> sol
 15 = 4,8   # bewertung klip -> sol
 18 = 4,8   # fehlerliste klip -> sol

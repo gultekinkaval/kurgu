@@ -23,7 +23,7 @@ import {
 /* KABUK — "daha profesyonel" (kullanici, 2026-11-24): ana tarz B teknik HUD,
    sirayla A cam panel. Tarz animasyonun girdigi 5 sn'lik slotun tek/cift
    olmasina gore secilir (rohrAnimasyon -> StilCtx). */
-export type Stil = "hud" | "cam";
+export type Stil = "hud" | "cam" | "vital" | "ince" | "cizgi";
 export const StilCtx = React.createContext<{ stil: Stil; bas: number }>({ stil: "hud", bas: 0 });
 const MONO = "'JetBrains Mono', Consolas, 'Courier New', monospace";
 const OLCEK = 1.45;
@@ -34,6 +34,52 @@ export const Panel: React.FC<{ en: number; boy: number; op: number; left: number
   const f = useCurrentFrame() - bas;
   const ortak: React.CSSProperties = { position: "absolute", left, top, width: en, height: boy, transform: `scale(${OLCEK})`,
     transformOrigin: "top left", opacity: op, padding: "18px 22px", boxSizing: "border-box" };
+  if (stil === "vital") {   // 05 Vital: koyu zemin, solda ince tema cizgisi
+    return (
+      <div style={{ ...ortak, background: "linear-gradient(135deg, rgba(8,12,12,0.88), rgba(8,12,12,0.70))",
+        borderLeft: `3px solid ${vurgu()}`, boxShadow: "0 0 26px rgba(0,0,0,0.25)" }}>
+        <div style={{ position: "relative" }}>{children}</div>
+      </div>);
+  }
+  if (stil === "cizgi") {   // 05 VITAL "BESTSELLER NR. 1" TARZI: zemin YOK, icerik maskeden yukari kayar,
+                            // altta ince taban cizgisi + centikler kendini cizer (kullanici: "arkasi bos, yukari asagi giden cizgiler")
+    const ray = interpolate(f, [0, 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    const kay = interpolate(f, [4, 20], [100, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    // SUREKLI HAREKET (kullanici: "animasyon hareket etmez mi"): panel yavasca suzulur,
+    // taban cizgisinde bir isik gezer
+    const suz = Math.sin(f / 24) * 5;
+    const gez = ((f % 70) / 70);
+    return (
+      <div style={{ ...ortak, transform: `${ortak.transform} translateY(${suz.toFixed(2)}px)`, padding: "10px 4px",
+        // kutu yok; yalniz yumusak koyu hale + golge: acik zeminde de belirgin (kullanici: "daha belirgin olmali")
+        background: "radial-gradient(closest-side, rgba(0,0,0,0.45), rgba(0,0,0,0.22) 55%, rgba(0,0,0,0) 100%)",
+        filter: "drop-shadow(0 2px 5px rgba(0,0,0,0.85))" }}>
+        <div style={{ overflow: "hidden" }}>
+          <div style={{ transform: `translateY(${kay}%)` }}>{children}</div>
+        </div>
+        <svg width={en} height={18} style={{ position: "absolute", left: 4, bottom: -6, overflow: "visible" }}>
+          <line x1={0} y1={2} x2={(en - 8) * ray} y2={2} stroke={vurgu()} strokeWidth={2} style={{ filter: `drop-shadow(0 0 4px ${vurgu()})` }} />
+          {ray >= 1 && <circle cx={(en - 8) * gez} cy={2} r={4} fill="#fff" style={{ filter: `drop-shadow(0 0 6px ${vurgu()}) drop-shadow(0 0 12px ${vurgu()})` }} />}
+          {[0, 0.25, 0.5, 0.75, 1].map((o, i) => (
+            <line key={i} x1={(en - 8) * o} y1={2} x2={(en - 8) * o} y2={o === 0 || o === 1 ? 12 : 7}
+              stroke="rgba(255,255,255,0.95)" strokeWidth={1.5}
+              opacity={interpolate(f, [2 + i * 1.5, 7 + i * 1.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />))}
+        </svg>
+      </div>);
+  }
+  if (stil === "ince") {    // INCE CIZGI: neredeyse saydam, 1 px parlak hatlar, cizgi kendini cizer
+    const ciz = interpolate(f, [0, 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    const hat = `rgba(255,255,255,0.85)`;
+    return (
+      <div style={{ ...ortak, background: "linear-gradient(90deg, rgba(4,10,10,0.55), rgba(4,10,10,0.18))" }}>
+        <div style={{ position: "absolute", left: 0, top: 0, height: 1, width: `${ciz * 100}%`, background: hat,
+          boxShadow: `0 0 6px ${vurgu()}` }} />
+        <div style={{ position: "absolute", left: 0, bottom: 0, height: 1, width: `${ciz * 100}%`, background: `linear-gradient(90deg, ${hat}, transparent)` }} />
+        <div style={{ position: "absolute", left: 0, top: 0, width: 1, height: `${ciz * 100}%`, background: vurgu(), boxShadow: `0 0 6px ${vurgu()}` }} />
+        <div style={{ position: "absolute", left: -3, top: -3, width: 7, height: 7, borderRadius: 4, background: vurgu(), boxShadow: `0 0 8px ${vurgu()}` }} />
+        <div style={{ position: "relative" }}>{children}</div>
+      </div>);
+  }
   if (stil === "cam") {
     const sw = interpolate(f, [24, 54], [-0.3, 1.3], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     return (
@@ -66,6 +112,9 @@ export const Panel: React.FC<{ en: number; boy: number; op: number; left: number
 
 export const Baslik: React.FC<{ t: string }> = ({ t }) => {
   const { stil } = React.useContext(StilCtx);
+  if (stil === "cizgi") return <div style={{ fontFamily: FONT, fontVariationSettings: "'wght' 700, 'wdth' 75", fontSize: 18, letterSpacing: "0.2em", color: vurgu(), textShadow: isilti(), marginBottom: 10 }}>{t}</div>;
+  if (stil === "ince") return <div style={{ fontFamily: FONT, fontWeight: 400, fontSize: 13, letterSpacing: "0.32em", color: vurgu(), textShadow: isilti(), marginBottom: 12 }}>{t}</div>;
+  if (stil === "vital") return <div style={{ fontFamily: FONT, fontVariationSettings: "'wght' 600, 'wdth' 72", fontSize: 15, letterSpacing: "0.22em", color: vurgu(), textShadow: isilti(), marginBottom: 10 }}>{t}</div>;
   return stil === "cam"
     ? <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 14, letterSpacing: "0.28em", color: "#ffffff", textShadow: isilti(), marginBottom: 10 }}>{t}</div>
     : <div style={{ fontFamily: MONO, fontSize: 13, letterSpacing: "0.22em", color: vurgu(), textShadow: isilti(), marginBottom: 10 }}>{"// " + t}</div>;
@@ -77,6 +126,12 @@ const MAXMM = 90;
 
 export const Buyuk: React.FC<{ t: string; renk?: string; boy?: number }> = ({ t, renk, boy = 48 }) => {
   const { stil } = React.useContext(StilCtx);
+  if (stil === "cizgi") return <div style={{ fontFamily: FONT, fontVariationSettings: "'wght' 800, 'wdth' 68", fontSize: boy * 1.15, color: renk ?? "#fff",
+      textShadow: renk ? `0 0 1px rgba(0,0,0,0.95), 0 2px 8px rgba(0,0,0,0.8), 0 0 6px ${renk}` : `0 0 1px rgba(0,0,0,0.95), 0 2px 10px rgba(0,0,0,0.9)`, lineHeight: 1, whiteSpace: "nowrap" }}>{t}</div>;
+  if (stil === "ince") return <div style={{ fontFamily: FONT, fontWeight: 300, fontVariationSettings: "'wght' 300, 'wdth' 80", fontSize: boy * 1.05, color: renk ?? "#fff",
+      textShadow: renk ? `0 0 1px rgba(0,0,0,0.95), 0 0 8px ${renk}` : isilti(), lineHeight: 1, whiteSpace: "nowrap" }}>{t}</div>;
+  if (stil === "vital") return <div style={{ fontFamily: FONT, fontVariationSettings: "'wght' 800, 'wdth' 68", fontSize: boy * 1.05, color: renk ?? "#fff",
+      textShadow: renk ? `0 0 1px rgba(0,0,0,0.95), 0 0 6px ${renk}` : isilti(), lineHeight: 1, whiteSpace: "nowrap" }}>{t}</div>;
   return stil === "cam"
     ? <div style={{ fontFamily: FONT, fontWeight: 800, fontVariationSettings: "'wdth' 75", fontSize: boy * 1.08, color: renk ?? "#fff",
         textShadow: renk ? `0 0 1px rgba(0,0,0,0.95), 0 1px 2px rgba(0,0,0,0.9), 0 0 6px ${renk}` : isilti(), lineHeight: 1, whiteSpace: "nowrap" }}>{t}</div>
