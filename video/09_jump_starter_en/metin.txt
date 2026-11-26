@@ -1,0 +1,120 @@
+[00:00 – 00:18] HOOK
+One of these five prints three thousand amps on the front of the box. Its own spec table, further down the same page, says six hundred. Both numbers are true. That's the part that drives me up the wall. Five jump starters, five honest products, and not one box that tells you which one fits your car.
+
+[00:18 – 00:22] LOGO (4 sn)
+
+[00:22 – 03:12] PRODUCT 5: DBPOWER DJS90
+Sol Alt (00:22 – 03:12 sabit): 05 | DBPOWER DJS90 Portable Jump Starter — BUDGET PICK
+Sağ Kutu (00:40 – 01:00 | 20 sn):
+* 18,000 mAh lithium
+* 1.1 lb
+* 600 A (listing title)
+* 3,000 A (box front)
+* 2-year warranty
+* Dual USB out, built-in light
+
+DBPOWER D J S ninety. That's the one from the hook. Three thousand up front, six hundred in its own spec table, and the listing title — the actual name of the product — says six hundred too. So the box argues with the page and the page argues back, and somewhere in the middle there's a car that won't turn over.
+Here's the bit I want to stay on. Three thousand, or six hundred? And if it's six hundred, what are you actually giving up?
+Hardware first. Eighteen thousand milliamp hours of lithium. One point one pounds, and hang onto that one, because it's pulling more weight here than the amp rating is. (breath) Two year warranty, which on a pack this cheap isn't nothing. Eighteen thousand people have reviewed it — and how many of them opened the spec table before clicking buy? Almost none. Two U S B ports, a light on the end.
+Now the second number, because this is where the page starts fighting itself. Three thousand peak amps. Peak is the highest reading the unit touched for an instant, in a lab, into something that isn't a starter motor. Six hundred is the one that's meant to describe normal use. Well — it's the number DBPOWER dropped into the slot where a working figure goes. Nobody there wrote the words "cranking amps" anywhere, and I'm not going to pretend they did. Both readings are real. Neither one's a lie. They answer two different questions and only one of them is yours.
+So that's the job here. By the end I'll hand you a way to work out the real number yourself, off any box in this category.
+If digging the real number out of a spec sheet is what you came here for, hit subscribe. That's the whole job on this channel.
+And one point one pounds is a bigger deal than it sounds. Most of us own a jump starter the way we own a fire extinguisher. It lives in a cupboard, and the one morning it's needed it's thirty minutes away in the garage. A jump starter in the garage has started exactly as many cars as no jump starter at all. The one in the door pocket is the one that gets used.
+So, half an answer. Six hundred amps is enough for most four cylinder gas engines. Not barely enough — comfortably enough. But there's a condition on it, and the condition is cold. Lithium drops capacity when it's cold, and cold mornings are the only reason anyone buys one. Eighteen thousand milliamp hours gives you margin to lose before it matters.
+Who's it for? A small gas engine, a car that sleeps outside, and somebody who'd rather have the thing in the car than the better thing at home. That's the trade, and for a car that starts nine mornings out of ten it's the right call.
+Four to go. The next page claims the exact same engine sizes as the most expensive device here — on four times its battery, for a quarter of the money. Hold onto that, because it tells you something about where all these ratings come from.
+
+[03:12 – 06:29] PRODUCT 4: ASTROAI S8
+Sol Alt (03:12 – 06:29 sabit): 04 | AstroAI S8 Car Jump Starter — VALUE PICK
+Sağ Kutu (03:30 – 03:50 | 20 sn):
+* 8,000 mAh lithium
+* 1,500 peak amps
+* Rated 6.0 L gas / 3.0 L diesel
+* Amazon's Choice
+* 11,000+ reviews
+* No cranking figure published
+
+AstroAI S eight. Same claim, four times the battery, quarter of the price. That's not me being clever, that's the two pages side by side. Six liters of gas, three liters of diesel — word for word what the most expensive unit here puts on its own listing, and this one has close to four times the cell capacity to do it with.
+So here's the question, and it's nastier than it looks. If quadrupling the battery doesn't move the engine rating at all, what is the engine rating measuring?
+The specs. Eight thousand milliamp hours. Fifteen hundred peak amps. Amazon's Choice in its category — which means somebody tested it, right? No. North of eleven thousand reviews, in the price bracket where you stop thinking about the money. Jump leads, a U S B port, a light, and no pretending there's anything else in there, which I'd take over a page full of features that turn out to be a second U S B port.
+Second thing, and it's what's missing. There is no cranking figure on this page. No instant amps, no sustained amps, nothing but the peak. So the only number you can compare against the other four is fifteen hundred, and fifteen hundred is the number that means least.
+Which leaves the engine rating doing all the persuading, and the engine rating is where I'd slow down. When a pack with eight thousand milliamp hours and a pack a quarter that size both say six liters of gas, that line stopped describing the device. It's describing the category. Somebody worked out years ago what a jump starter is supposed to say about engine size, and now everybody says it. Not fraud. Just a sentence that's been copied so many times it doesn't carry information anymore.
+Now somebody's going to come at me with hang on, a six liter engine draws a certain amount of current, that's physics, you can't just copy it. Right. And that's my point. The current is physics. Whether this pack delivers it is a question about this pack, and nobody answered it. They wrote down the answer the category expects.
+Cold morning, grocery store parking lot, cart half unloaded, phone at four percent, and the car does that slow unhappy grind and stops. Nobody in that situation needs a device that can crank a diesel pickup ten times over. You need one that works once, right now, and then charges your phone while you sit there waiting for the heat to come up.
+So: half an answer. The rating line is boilerplate and I'd ignore it completely. The eight thousand milliamp hours is real and measured, and it's the only number on that page describing this device and nothing else. Condition — and it's a real one. That's enough capacity for one start, maybe two. It is not enough to sit there cranking a cold engine over and over while somebody fiddles under the hood. Repeat attempts are a different kind of hardware, and that's the next one.
+Who's it for? Small car, mild winters, and the glovebox. If you want the most device per dollar in this video, it's this, and I don't think that's close. Where I'd stop short is a big engine or a properly cold climate — not because it'll fail, but because nothing on that page lets me tell you it won't, and I'm not going to guess on your behalf.
+Now here's something to keep in your head for the rest of the video. One of these five boxes prints the number that makes the other four readable. It isn't the most expensive one, and it isn't this one either. Three left.
+
+[06:29 – 09:47] PRODUCT 3: CLORE JNC660
+Sol Alt (06:29 – 09:47 sabit): 03 | Clore Automotive Jump-N-Carry JNC660 — PRO TOOL
+Sağ Kutu (06:47 – 07:07 | 20 sn):
+* 22 Ah AGM battery
+* 1,700 peak amps
+* #2 gauge copper cables
+* 18 lb
+* Reverse polarity alarm
+* No automatic cutoff
+
+Clore Automotive Jump-N-Carry J N C six sixty. You've seen this thing. It's the squat gray box in the corner of a garage with a rubber handle on top, sitting on the floor next to a coiled air hose, and it's been there since before anyone in that garage owned a smartphone. Repeat starts, the thing the last one couldn't do? This is where they live.
+But I've got a question about it, and it's the kind manufacturers don't love. Why does the heaviest and oldest looking device in this video have no automatic shutoff whatsoever — and what does seventeen hundred peak amps even mean when it's coming off lead acid?
+Specs. Twenty two amp hours of A G M battery. Number two gauge copper cables, thick enough that they don't coil neatly and never will. Eighteen pounds. Twenty thousand reviews, and it sits inside the top handful of its category. Seventeen hundred peak amps.
+(laughs) And the second thing, which is the part that makes people nervous. There's a reverse polarity alarm, so it'll squeal at you if the clamps are backwards. That's it. No spark protection, no automatic cutoff, no circuitry that notices you've touched the clamps together and politely declines. Those clamps are live and they stay live. On the other four, the electronics are standing between you and a mistake. Here, you are.
+Seventeen hundred off lead acid behaves differently from fifteen hundred off lithium, too, and neither page will tell you how. Lead acid doesn't mind being asked for a lot of current for a long time. Lithium hates it — a small pack hits its ceiling and gets hot, and heat is how lithium packs die young. That's the actual difference between the two halves of this video and not one of the five boxes mentions it. Sorry — Stanley gets close. We'll get there.
+The second car. The one that gets driven in July and then sits until the next July, and in May it won't start, and it won't start the week after either, because the battery's flat again by the time you've dealt with it. That's not one jump. That's five jumps across a month while you work out whether it's the battery or the alternator. A small lithium pack would be flat by the second attempt, and the fifth would need a wall socket and an hour you don't have. This thing wouldn't notice, and that's why it weighs what it weighs.
+So, half an answer, and it's a reframe. No electronics isn't a defect. It's a different tool for a different hand. Thick cable, big battery, no computer deciding things for you — that's what a tool for daily use looks like, and the lack of babysitting is the point, not an oversight. Condition: somebody competent is watching the clamps. If that's you, fine. If it's going in the trunk for your kid to use at night in the rain, pick a different one, and the next product puts the electronics back in and bolts something else on top.
+Who's it for? A garage, a small fleet, a boat, a tractor, a second car with a tired battery. Anyone starting more than one engine a day. One practical thing — eighteen pounds means this lives in one place. Nobody hauls it up three flights of stairs twice. If your car parks a block away on the street, it's the wrong tool, and that's nothing to do with how good it is.
+Quick one for the comments, because I want to know — how many of you have one of these already, inherited from a father or an uncle, still working? I'd bet it's a lot.
+Two left.
+
+[09:47 – 13:04] PRODUCT 2: STANLEY J5C09
+Sol Alt (09:47 – 13:04 sabit): 02 | Stanley J5C09 Jump Starter with Air Compressor — THE YARDSTICK
+Sağ Kutu (10:05 – 10:25 | 20 sn):
+* 1,000 peak amps
+* 500 instant amps
+* 120 PSI compressor
+* 17.2 lb
+* AGM battery
+* 30-day charge cycle
+
+Stanley J five C zero nine. An air compressor on a jump starter sounds like a gimmick, and that's exactly where I started. Two mediocre tools welded into one box, pay for both, use neither properly. That was my read going in, and this page changed my mind — though not for the reason the marketing wants.
+Because here's the strange thing. This is the only box of the five that prints two different amp numbers — and it's also the lowest number in the whole video. One thousand peak. Why would anyone volunteer that?
+The hardware. One thousand peak amps and five hundred instant amps. A one hundred and twenty P S I compressor with its own hose. Seventeen point two pounds, A G M battery, work light, U S B. Sixteen thousand reviews, sitting at four point three stars. That's the lowest rating here and I'm not burying it. The page doesn't say whether the complaints are about the pump or the jump starter, so I won't guess. But it's a heavy thing with a pump in it, and pumps fail more often than plastic bricks do.
+Now. Five hundred instant amps. That phrase is the whole reason this product is in this video. It is the only figure on any of these five pages that's trying to describe what happens when you actually turn the key. Not a lab spike. The current it'll hold while a starter motor drags a cold engine around.
+And look at the ratio, because this is the thing I promised you. One thousand peak. Five hundred instant. Half. One box out of five printed both ends, and the gap is a factor of two.
+That's not a law of physics. One data point, one manufacturer, one chemistry — and anyone who tells you every peak figure halves is making things up. But it's the only data point any of these companies gave us, and one is a lot more than zero. That three thousand on the DBPOWER is suddenly something you can think about instead of something you have to believe.
+And think what printing that cost them. Five hundred looks worse on a shelf than three thousand. Somebody in that building argued for the honest number and won, and in this category that's rare enough to say out loud.
+Ordinary life, and for this one it's the tire. There's always one. Down a few pounds every other week, and the pump at the gas station is either broken or wants quarters you don't have. Does a cheaper pump exist on its own? Of course — but it doesn't live in your trunk already charged. Not a gimmick — a soft tire is the second most common roadside problem after a dead battery, and this is the only product here that handles both.
+Half an answer, and it's the one that unlocks the rest. Five hundred instant amps is the key to reading the other four pages, so this box printing both ends matters more to you than its peak number being smallest. Condition: A G M wants topping up every thirty days whether you've used it or not, and if it sits in a drawer unloved for six months you'll find it dead. That's lead acid's price, not a fault. And the last one trades that problem away for something else.
+Who's it for? Somebody who wants one object in the trunk instead of three, and who keeps the car where there's an outlet. If topping it up means hauling seventeen pounds up to your apartment every month, you won't do it, I wouldn't do it, and by March it's a very heavy flashlight. (inhale)
+One left.
+
+[13:04 – 16:17] PRODUCT 1: NOCO GB40
+Sol Alt (13:04 – 16:17 sabit): 01 | NOCO Boost Plus GB40 — BESTSELLER
+Sağ Kutu (13:22 – 13:42 | 20 sn):
+* 2,150 mAh lithium
+* 1,000 peak amps
+* 2.4 lb
+* Spark-proof + reverse polarity protection
+* Rated 6.0 L gas / 3.0 L diesel
+* 130,000+ reviews
+
+Noco Boost Plus G B forty. Smallest lithium battery in this video, highest price in this video. So what exactly are you paying for?
+And the trade the last one hinted at is right here: no monthly charging ritual, no eighteen pounds, no compressor. A lithium pack you top up twice a year and forget.
+The specs. Two thousand one hundred and fifty milliamp hours. Two point four pounds. One thousand peak amps. Six liters of gas, three of diesel — yes, the same sentence, the one we've already established means nothing. And over one hundred and thirty thousand reviews, near the top of the whole category on Amazon.
+And that's a small pack. A quarter of the AstroAI, roughly an eighth of the DBPOWER. Eight and a bit, to be exact. Small means fewer attempts before it's empty, so two or three cold starts and you're plugging it back in. The Clore wouldn't notice three starts. So no, whatever you're paying for here, it isn't capacity, and anyone telling you the expensive one has more power in it has this backwards.
+Second thing, and this is what you're buying. Spark proof connections and reverse polarity protection. Touch the clamps together and nothing happens. Put them on backwards and nothing happens. Hand it to someone who's never done this and nothing happens, which isn't true of the Clore, and on the cheap lithium units it's a maybe.
+Oh, and the thing I keep complaining about? Noco does it too. (clear-throat) Check the spec fields on that listing and you'll find the same thousand sitting in the peak slot and in the cranking slot. One number, two boxes, no new information. Even the bestseller in the whole category tells you nothing about cranking. To be fair to them, Noco isn't printing two numbers that fight each other the way the first one does. It's printing one number twice, which is a quieter way of saying nothing.
+It's dark, it's raining, you're kneeling on wet gravel fishing the thing out of a bag with one hand and holding a phone flashlight with the other, and the clamps swing into each other. On three of these five devices that's a shower of sparks and a bad night, and on the Clore it's a worse one. On this one the clamps just touch and nothing happens, and you carry on being annoyed about the rain instead.
+So, the answer. You're not paying for amps. One thousand peak is the same as the Stanley and lower than everything else here. You're paying for the electronics that make a mistake boring.
+And you're paying for those hundred and thirty thousand reviews, which do something no spec can. With a sample that size, every way this thing can break has already happened to somebody and been written down — the clamps, the case, the charging port, the units that quit in year two. None of the other four hand you that. It isn't a feature Noco built, it's a side effect of being bought that many times, but it's real and it's free before you spend a cent.
+Who's it for? Honestly, most of us. Anyone who'll use a jump starter once a year, in the dark, in a hurry, badly. Which is nearly everyone who owns one. The people it's wrong for are the other four on this list — the big engine, the daily garage, the soft tire, the tight budget.
+Last thing for the comments: have you ever actually had to jump your own car, or is yours still in the box? No judgment, mine would be in the box.
+
+[16:17 – 17:39] FINAL
+So. Which one fits your car, and how do you get that off a box that won't say?
+Peak amps is a flash in a lab. What turns your engine is the current the pack holds while the starter drags it, and four of these five pages never mention it. Here's what's left to work with.
+On lead acid you have one published ratio, from Stanley: one thousand down to five hundred. Half. One data point, not a law, but the only one on offer — so when a lead acid box gives you a peak figure and nothing else, halve it.
+On lithium, forget amps and read the battery. Milliamp hours is the one spec nobody inflates, because it's printed on the cell. Rank these five by capacity and you learn more than every amp figure in this video.
+And the joke underneath all of it: the spec table, the thing I've spent this whole video catching out for fighting its own box, turned out to be the honest half every time. The front is marketing. The table two inches down is the engineering. Read the boring one.
+Five good devices. Five boxes that won't tell you which is yours. Now you don't need them to.
+All five are linked below, and prices move constantly, so check them there rather than taking my word for it. If this stopped you buying a number instead of a tool, it did its job and so did you for sitting through it. Go start your car. Peace.
