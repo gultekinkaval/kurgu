@@ -322,6 +322,8 @@ def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False,
               # 07 Pulsoximeter (Pulsox.tsx)
               "spo2", "pulswelle", "perfusion", "toleranz", "messdauer",
               "fehlerliste", "helligkeit", "drehen", "rang", "unruhe", "garantie", "bewertung",
+              # belgesel (Belgesel2.tsx)
+              "egik", "dokuman", "karar",
               # 08 Starthilfe
               "strichliste", "amperesalat", "hubraum", "ampvhub", "lumen", "ladestand", "kaelte", "whrechnung", "gewicht", "kabel", "zwoelfvolt", "fahrzeugschein"}
     for i, p in enumerate(planlar):

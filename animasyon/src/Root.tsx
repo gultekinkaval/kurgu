@@ -18,11 +18,17 @@ import { UrunSahne } from "./UrunSahne";
 import { RohrStilDeneme } from "./RohrStil";
 import { PulsoxDeneme } from "./Pulsox";
 import { StarthilfeDeneme } from "./Starthilfe";
+import { YenilikDemo } from "./Yenilik";
+import { BelgeselDemo } from "./Belgesel";
+import { BelgeselDemo2 } from "./Belgesel2";
 import { staticFile, delayRender, continueRender } from "remotion";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="BelgeselDemo2" component={BelgeselDemo2} durationInFrames={770} fps={25} width={1920} height={1080} />
+      <Composition id="BelgeselDemo" component={BelgeselDemo} durationInFrames={980} fps={25} width={1920} height={1080} />
+      <Composition id="YenilikDemo" component={YenilikDemo} durationInFrames={835} fps={25} width={1920} height={1080} />
       <Composition id="StarthilfeDeneme" component={StarthilfeDeneme} durationInFrames={1750} fps={25} width={1920} height={1080}
         defaultProps={{ arka: "deneme08_arka.jpg" }} />
       <Composition id="PulsoxDeneme" component={PulsoxDeneme} durationInFrames={1440} fps={25} width={1920} height={1080} />

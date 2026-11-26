@@ -20,6 +20,8 @@ import { vitalAnimasyon } from "./Vital";
 import { rohrAnimasyon } from "./Rohr";
 import { pulsoxAnimasyon } from "./Pulsox";
 import { starthilfeAnimasyon, UrunAdi } from "./Starthilfe";
+import { BantSarici, belgeselAnimasyon, BolumSesleri, sesListesi } from "./Belgesel2";
+import { Buyutec, FilmDokusu, punch as punchOlcek } from "./Belgesel";
 import { UrunSahne, UrunSahneOz } from "./UrunSahne";
 import {
   AkisOku, Elektrik, Isaret, IsiAkisi, IsikSisi, Kor,
@@ -58,6 +60,8 @@ const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
                  // 07 Pulsoximeter (Pulsox.tsx)
                  "spo2", "pulswelle", "perfusion", "toleranz", "messdauer",
                  "fehlerliste", "helligkeit", "drehen", "rang", "unruhe", "garantie", "bewertung",
+                 // belgesel (Belgesel2.tsx)
+                 "egik", "dokuman", "karar",
                  // 08 Starthilfe (Starthilfe.tsx)
                  "strichliste", "amperesalat", "hubraum", "ampvhub", "lumen", "ladestand", "kaelte", "whrechnung", "gewicht", "kabel", "zwoelfvolt", "fahrzeugschein"];
 
@@ -362,7 +366,10 @@ export const PlanSahne: React.FC<{
   // Giren: -yon'dan 0'a. Cikan: 0'dan +yon'a. Ayni vektor, yapisik.
   const tx = -(1 - g) * yonX * (kaydirir ? 1 : 0) + c * cikisX;
   const ty = -(1 - g) * yonY * (kaydirir ? 1 : 0) + c * cikisY;
-  const olcek = kaydirir ? 1 : interpolate(g, [0, 1], [1.06, 1]);
+  const olcek0 = kaydirir ? 1 : interpolate(g, [0, 1], [1.06, 1]);
+  // belgesel: ANI YAKINLASMA (plan.punch saniye) — ritim kirici
+  const pz = (p as { punch?: number }).punch;
+  const olcek = olcek0 * (pz != null ? punchOlcek(frame, S(pz)) : 1);
   const gecisOp = ilk || kaydirir ? 1 : g;
 
   return (
@@ -371,6 +378,7 @@ export const PlanSahne: React.FC<{
       opacity: gecisOp,
       transform: `translate(${tx.toFixed(2)}%, ${ty.toFixed(2)}%)`
         + (olcek === 1 ? "" : ` scale(${olcek.toFixed(4)})`),
+      transformOrigin: pz != null ? "55% 35%" : undefined,
       willChange: "transform",
     }}>
       {/* Klip (Flow videosu veya urun videosu): kendisi hareket ettigi
@@ -412,7 +420,11 @@ export const PlanSahne: React.FC<{
           Kamera hareketi, derinlik, isik huzmesi ve vinyet klibin
           icinde pismis durumda — burada ustune hicbir donusum
           uygulanmaz. Efekt klibi yoksa duz resme geri donulur. */}
-      {p.efekt ? (
+      {(p as { buyutec?: { nx: number; ny: number; etiket: string; alt?: string; taraf?: number } }).buyutec && kok ? (() => {
+        const bz = (p as { buyutec: { nx: number; ny: number; etiket: string; alt?: string; taraf?: number } }).buyutec;
+        const src = (p as { dizin?: string }).dizin ? `hazir/${(p as { dizin?: string }).dizin}/${p.gorsel}` : `hazir/tam_${kok}.png`;
+        return <Buyutec src={src} nx={bz.nx} ny={bz.ny} etiket={bz.etiket} alt={bz.alt} taraf={bz.taraf ?? 1} dur={durationInFrames} iw={2752} ih={1536} />;
+      })() : p.efekt ? (
         <AbsoluteFill>
           <OffthreadVideo
             src={staticFile(`efekt/${p.efekt}`)}
@@ -793,7 +805,8 @@ export const PlanSahne: React.FC<{
             // gibi duruyordu -> orada koyu zeminli 05 Vital kutusu
             // urun videosu artik kuculup saga kayiyor, arkasi koyu bulanik -> ince tarz orada da okunuyor
             ?? pulsoxAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
-            ?? starthilfeAnimasyon(v.tip, `u${i}`, yer, parca, bas, s);
+            ?? starthilfeAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? belgeselAnimasyon(v.tip, `u${i}`, parca, bas, s);
           if (hz) return hz;
         }
         if (v.tip === "cagri") {
@@ -991,6 +1004,7 @@ export const Video: React.FC<{ plan: PlanDosyasi; kaydir: number }> = ({ plan, k
               bir an birlikte gorunur: capraz gecis.
               Eskiden plan tam suresinde bitiyor ve araya karartma
               konuyordu — o gecis degil, gecis yoklugunun ortulmesiydi. */}
+          <BantSarici b={b}>
           {b.planlar.map((p, pi) => (
             <Sequence key={pi} from={Math.round((p.bas - b.bas) * fps)}
                       durationInFrames={Math.max(
@@ -1002,6 +1016,10 @@ export const Video: React.FC<{ plan: PlanDosyasi; kaydir: number }> = ({ plan, k
                          sonMu={pi === b.planlar.length - 1} />
             </Sequence>
           ))}
+          </BantSarici>
+          {/* belgesel film dokusu (gren + isik sizmasi), cok hafif */}
+          {b.tur !== "intro" && <FilmDokusu bant={0} sizma={0.6} />}
+          <BolumSesleri liste={sesListesi(b as never, UST_TUR)} fps={fps} />
           {/* SAHNE YAZILARI — PLANDAN BAGIMSIZ KATMAN.
               Eskiden yazi planin icinde cizilirdi: her planin bir
               yazisi vardi ve yazi plan basladiginda girerdi. Partta
