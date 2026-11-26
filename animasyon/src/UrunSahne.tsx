@@ -18,6 +18,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { tema } from "./tema";
+import { UrunAksiyon, Cagri } from "./UrunAksiyon";
 
 export type UrunSahneOz = {
   urun: string;          // public icindeki dekupe PNG (seffaf)
@@ -26,7 +27,9 @@ export type UrunSahneOz = {
   boy?: number;          // urun yuksekligi, kadraj oraninda (0.55)
   x?: number;            // urun merkezi, kadraj yuzdesi (50)
   sure?: number;         // kare
-  efekt?: "lamba" | "akim" | "sarj" | "kalkan" | "tara";
+  efekt?: "lamba" | "akim" | "sarj" | "kalkan" | "tara" | "desarj" | "huzme" | "enerji" | "hud";
+  nokta2?: [number, number];
+  cagrilar?: Cagri[];
   nokta?: [number, number];            // efektin ciktigi yer, urun gorselinde 0..1
   oran?: number;                        // urun gorseli en/boy
   etiket?: { metin: string; alt?: string };
@@ -40,7 +43,14 @@ const kl = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as con
 const KONTUR = "drop-shadow(0 0 1px rgba(0,0,0,1)) drop-shadow(0 0 2px rgba(0,0,0,0.95)) drop-shadow(0 1px 3px rgba(0,0,0,0.85))";
 const MAVI = "120,210,255";
 
-export const UrunSahne: React.FC<UrunSahneOz> = ({ urun, arka, yon = 1, boy = 0.55, x = 50, sure,
+export const UrunSahne: React.FC<UrunSahneOz> = (oz) => {
+  // 08 part01 sonrasi: aksiyonlu efektler ayri bilesende (UrunAksiyon.tsx)
+  if (oz.efekt && ["desarj", "huzme", "enerji", "hud"].includes(oz.efekt))
+    return <UrunAksiyon {...(oz as React.ComponentProps<typeof UrunAksiyon>)} />;
+  return <UrunSahneSade {...oz} />;
+};
+
+const UrunSahneSade: React.FC<UrunSahneOz> = ({ urun, arka, yon = 1, boy = 0.55, x = 50, sure,
   efekt, nokta = [0.5, 0.5], oran = 1.5, etiket, taraf = 1 }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H, durationInFrames } = useVideoConfig();
