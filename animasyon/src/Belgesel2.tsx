@@ -11,6 +11,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { tema, temaAyarla } from "./tema";
 import { FontTanimi } from "./Katmanlar";
+import { dil } from "./dil";
 import { EgikPanel, FilmDokusu, KinetikYazi, punch } from "./Belgesel";
 
 const kl = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
@@ -24,63 +25,13 @@ export const BantliResim: React.FC<{ src: string; dur: number; bant: number; p?:
   const f = useCurrentFrame(); const { height: H } = useVideoConfig();
   const s = (1.05 + (f / dur) * 0.06) * (p != null ? punch(f, p) : 1);
   return <AbsoluteFill style={{ opacity: interpolate(f, [0, 12], [0, 1], kl) }}>
-    <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `translateY(${H * BANT * bant}px) scale(${s})`,
+    <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `translateY(${Math.round(H * BANT * bant)}px) scale(${s})`,
       transformOrigin: "50% 0%", filter: koyu ? `blur(${koyu * 10}px) brightness(${1 - 0.45 * koyu})` : undefined }} /></AbsoluteFill>;
 };
 
-/* ---------- DOKUMAN SAHNESI 3B ---------- */
-export const DokumanSahne3B: React.FC<{ baslik: string; satirlar: string[]; vurgu: { satir: number; metin: string }; buyuk: string; kase?: string; dur: number }> =
-  ({ baslik, satirlar, vurgu, buyuk, kase = "LAUT SEITE", dur }) => {
-  const f = useCurrentFrame();
-  const { width: W, height: H } = useVideoConfig();
-  const gir = interpolate(f, [0, 24], [0, 1], { ...kl, easing: eo });
-  const kay = interpolate(f, [10, 70], [140, -60], { ...kl, easing: Easing.inOut(Easing.cubic) });   // kamera satirlar ustunden
-  const ry = interpolate(f, [0, dur], [-10, 6]);
-  const kalem = interpolate(f, [38, 58], [0, 1], { ...kl, easing: Easing.inOut(Easing.cubic) });
-  const kalk = interpolate(f, [64, 90], [0, 1], { ...kl, easing: eo });                               // ifade havaya kalkar
-  const kaseU = interpolate(f, [24, 30], [2.2, 1], { ...kl, easing: Easing.out(Easing.back(2)) });
-  const KW = 1100, KH = 1300, c = tema().vurgu;
-  const satirY = 250 + vurgu.satir * 74;
-  return (
-    <AbsoluteFill style={{ perspective: 1300, perspectiveOrigin: "50% 30%" }}>
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 60%, rgba(40,30,20,${0.55 * gir}), rgba(0,0,0,${0.85 * gir}))` }} />
-      <div style={{ position: "absolute", left: (W - KW) / 2, top: H * 0.18, width: KW, height: KH, transformStyle: "preserve-3d",
-        transform: `translateY(${kay + (1 - gir) * 300}px) rotateX(48deg) rotateZ(${-5 + ry * 0.2}deg) rotateY(${ry * 0.3}deg)`, transformOrigin: "50% 30%", opacity: gir }}>
-        {/* kagit */}
-        <div style={{ position: "absolute", inset: 0, borderRadius: 4,
-          background: "linear-gradient(165deg, #f7f2e7 0%, #ebe2cf 60%, #e2d6bd 100%)",
-          boxShadow: "0 60px 120px rgba(0,0,0,0.75), inset 0 0 160px rgba(140,110,60,0.22)", padding: "70px 90px", boxSizing: "border-box" }}>
-          <div style={{ position: "absolute", right: 0, top: 0, width: 120, height: 120, background: "linear-gradient(225deg, rgba(0,0,0,0.0) 50%, rgba(120,95,55,0.35) 50%, #d8cbb0 70%)" }} />
-          <div style={{ fontFamily: F, fontVariationSettings: "'wght' 600, 'wdth' 80", fontSize: 22, letterSpacing: "0.32em", color: "#8a7a5c" }}>PRODUKTBESCHREIBUNG</div>
-          <div style={{ marginTop: 16, fontFamily: F, fontVariationSettings: "'wght' 800, 'wdth' 72", fontSize: 56, color: "#2a2620" }}>{baslik}</div>
-          <div style={{ marginTop: 22, height: 3, background: "#c9b997" }} />
-          {satirlar.map((s, i) => {
-            const v = i === vurgu.satir, p = v ? s.split(vurgu.metin) : [s];
-            return (<div key={i} style={{ marginTop: 28, fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 40, color: "#3b352c", lineHeight: 1.2, opacity: v ? 1 : 0.85 }}>
-              {v ? <>{p[0]}<span style={{ position: "relative", display: "inline-block" }}>
-                <span style={{ position: "absolute", left: -8, top: 8, bottom: 0, width: `calc(${kalem * 100}% + ${16 * kalem}px)`, background: "rgba(255,212,30,0.8)",
-                  transform: "skewX(-8deg)", borderRadius: 4, mixBlendMode: "multiply" }} />
-                <span style={{ position: "relative", fontWeight: 700 }}>{vurgu.metin}</span></span>{p[1]}</> : s}
-            </div>);
-          })}
-          {/* kase */}
-          <div style={{ position: "absolute", right: 110, top: 560, transform: `rotate(-14deg) scale(${kaseU})`, opacity: interpolate(f, [24, 27], [0, 0.85], kl),
-            border: "6px solid rgba(190,40,40,0.85)", borderRadius: 10, padding: "10px 26px", fontFamily: F, fontVariationSettings: "'wght' 850, 'wdth' 75",
-            fontSize: 46, letterSpacing: "0.12em", color: "rgba(190,40,40,0.85)", mixBlendMode: "multiply" }}>{kase}</div>
-        </div>
-        {/* havaya kalkan ifade: kagitla arasinda isikli dikey cizgi */}
-        {kalk > 0 && <>
-          <div style={{ position: "absolute", left: 360, top: satirY + 30, width: 3, height: 260 * kalk, background: `linear-gradient(${c}, rgba(255,255,255,0))`,
-            transform: `rotateX(-90deg)`, transformOrigin: "50% 0%", boxShadow: `0 0 14px ${c}` }} />
-          <div style={{ position: "absolute", left: 120, top: satirY - 40, width: 900, textAlign: "center",
-            transform: `translateZ(${260 * kalk}px) rotateX(-48deg) scale(${0.6 + 0.6 * kalk})`, transformOrigin: "50% 100%", filter: KONTUR }}>
-            <div style={{ fontFamily: F, fontVariationSettings: "'wght' 850, 'wdth' 66", fontSize: 120, color: "#fff", lineHeight: 1,
-              textShadow: `0 0 30px ${c}, 0 0 60px rgba(${tema().bantIsilti},0.4)`, opacity: kalk }}>{buyuk}</div>
-          </div>
-        </>}
-      </div>
-    </AbsoluteFill>);
-};
+/* DOKUMAN: gercek urun sayfasi gorunumu Dokuman3B.tsx icinde (2026-11-27) */
+import { DokumanSahne3B } from "./Dokuman3B";
+export { DokumanSahne3B };
 
 /* ---------- KARAR HARITASI 3B ---------- */
 type Ikon = "lavabo" | "boru" | "simsek" | "lamba" | "kar" | "cadir" | "araba" | "kutu";
@@ -220,7 +171,8 @@ export const belgeselAnimasyon = (tip: string, key: string, parca: string[], bas
     el = <EgikPanel baslik={parca[0] || ""} satirlar={satirlar} dur={sure} taraf={parca[2] === "L" ? -1 : 1} />;
   } else if (tip === "dokuman") {
     el = <DokumanSahne3B baslik={parca[0] || ""} satirlar={(parca[1] || "").split(";")} vurgu={{ satir: parseInt(parca[2] || "0", 10), metin: parca[3] || "" }}
-      buyuk={parca[4] || ""} dur={sure} />;
+      buyuk={parca[4] || ""} dur={sure} kase={parca[5] || (dil() === "en" ? "PER THE LISTING" : "LAUT SEITE")}
+      ust={parca[6] || (dil() === "en" ? "Product information" : "Produktinformationen")} resim={parca[7] || undefined} adres={parca[8] || ""} yildiz={parca[9] || ""} />;
   } else if (tip === "karar") {
     const dallar = (parca[1] || "").split(";").filter(Boolean).map(s => { const [soru, cevap, ikon] = s.split(":"); return { soru, cevap, ikon: (ikon || "kutu") as Ikon }; });
     el = <KararHaritasi3B baslik={parca[0] || ""} dallar={dallar} bas={0} />;
@@ -268,9 +220,9 @@ export const BantSarici: React.FC<{ b: { bas: number; katmanlar: { tip: string; 
   const u = bantDegeri(f, fps, b);
   if (u <= 0) return <>{children}</>;
   return (<>
-    <AbsoluteFill style={{ transform: `translateY(${H * BANT * u}px)` }}>{children}</AbsoluteFill>
+    <AbsoluteFill style={{ transform: `translateY(${Math.round(H * BANT * u)}px)` }}>{children}</AbsoluteFill>
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: H * BANT * u, background: "#000" }} />
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: H * BANT * u, background: "#000" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: Math.round(H * BANT * u), background: "#000" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: Math.round(H * BANT * u), background: "#000" }} />
     </AbsoluteFill></>);
 };

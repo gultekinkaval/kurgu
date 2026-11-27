@@ -1,0 +1,21 @@
+# HOOK — 09 Jump Starter (elle kuruldu): resim (0-10, icinde gercek urun sayfasi) · Flow 01 (3,3 sn'den, isiklar yanar) · Flow 02 (bes urun)
+
+# ---------------------------------------------------------------- 1  R
+tur: resim
+kamera: iceri
+yazi: !3,000 A ON THE BOX | sirali | solUst
+anlatim: prints 3,000 amps
+vurgu: dokuman 50,50 | DBPOWER 600A Peak 18000mAh Portable Car Jump Starter, 12V Battery Booster Pack with LED Light|Brand: DBPOWER;Battery Capacity: 18000 Milliamp Hours;Item Weight: 1.1 Pounds;Amperage: 600 Amps;Voltage: 12 Volts|3|600 Amps|600 A|BOX FRONT SAYS 3,000 A|Product information|urunsahne/part05.png|www.amazon.com/dp/…|18,000+ ratings
+anlatim: Its own spec table
+
+# ---------------------------------------------------------------- 2  F
+tur: flow
+kamera: iceri
+yazi: !BOTH NUMBERS ARE TRUE | sirali | solUst
+anlatim: Both numbers are true
+
+# ---------------------------------------------------------------- 3  F
+tur: flow
+kamera: iceri
+yazi: !5 JUMP STARTERS | sirali | solUst
+anlatim: Five jump starters

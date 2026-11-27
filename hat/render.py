@@ -186,7 +186,10 @@ def main() -> int:
         ["npx", "remotion", "render", "Video", str(cikti),
          "--props", props,
          "--frames", f"0-{kare - 1}",
-         "--image-format=jpeg", "--jpeg-quality=94"],
+         "--image-format=jpeg", "--jpeg-quality=94",
+         # 2026-11-27: varsayilan crf 18'de film grenine bit gidiyor, ilk kareden sonra
+         # (I-kare -> P-kareler) goruntu belirgin yumusuyordu (09 hook, kullanici "girişte bulanıklık")
+         "--crf=13"],
         cwd=KOK / "animasyon", shell=True,
     )
     if r.returncode != 0:

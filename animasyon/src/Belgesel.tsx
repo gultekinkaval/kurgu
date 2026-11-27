@@ -10,6 +10,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { tema } from "./tema";
+import { sayiYaz } from "./dil";
 
 const kl = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
 const eo = Easing.bezier(0.16, 1, 0.3, 1);
@@ -69,7 +70,8 @@ export const Buyutec: React.FC<{ src: string; nx: number; ny: number; etiket: st
   const Z = interpolate(f, [0, 40], [1.0, 1.35], { ...kl, easing: eo }) * (1 + f * 0.0006);
   const ac = interpolate(f, [34, 52], [0, 1], { ...kl, easing: eo });
   const m = 2.4, R = 170 * ac;
-  const ex = sx + taraf * 330, ey = sy - 230;
+  const asagi = sy < H * 0.36;                     // nokta ust kenara yakinsa etiket asagida acilir
+  const ex = sx + taraf * 330, ey = asagi ? sy + 260 : sy - 230;
   const et = interpolate(f, [50, 66], [0, 1], { ...kl, easing: eo });
   const giris = interpolate(f, [0, 10], [0, 1], kl);
   return (
@@ -83,7 +85,7 @@ export const Buyutec: React.FC<{ src: string; nx: number; ny: number; etiket: st
         <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.25), rgba(255,255,255,0) 40%)" }} />
       </div>}
       <svg width={W} height={H} style={{ position: "absolute", filter: KONTUR }}>
-        {et > 0 && <polyline points={`${sx + taraf * R * 0.71},${sy - R * 0.71} ${sx + taraf * R * 0.71 + (ex - sx - taraf * R * 0.71) * et},${sy - R * 0.71 + (ey - sy + R * 0.71) * et} ${ex + taraf * 60 * et},${ey}`}
+        {et > 0 && <polyline points={`${sx + taraf * R * 0.71},${sy + (asagi ? 1 : -1) * R * 0.71} ${sx + taraf * R * 0.71 + (ex - sx - taraf * R * 0.71) * et},${sy + (asagi ? 1 : -1) * R * 0.71 + (ey - sy - (asagi ? 1 : -1) * R * 0.71) * et} ${ex + taraf * 60 * et},${ey}`}
           fill="none" stroke="#fff" strokeWidth={2.5} />}
       </svg>
       <div style={{ position: "absolute", top: ey - 70, [taraf > 0 ? "left" : "right"]: taraf > 0 ? ex + 76 : W - ex + 76, opacity: et,
@@ -124,8 +126,8 @@ export const EgikPanel: React.FC<{ baslik: string; satirlar: { ad: string; deger
             <div style={{ fontFamily: F, fontVariationSettings: "'wght' 650, 'wdth' 78", fontSize: 28, color: "#fff", letterSpacing: "0.08em", opacity: u }}>{s.ad}</div>
             <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 18 }}>
               <div style={{ width: w, height: 22, background: `linear-gradient(90deg, ${r}, rgba(255,255,255,0.85))`, boxShadow: `0 0 18px ${r}`, transform: "translateZ(30px)" }} />
-              <div style={{ fontFamily: F, fontVariationSettings: "'wght' 820, 'wdth' 68", fontSize: 54, color: s.vurgu ? c : "#fff", lineHeight: 1 }}>
-                {(s.deger * u).toFixed(s.deger % 1 ? 1 : 0).replace(".", ",")} {s.birim}</div>
+              <div style={{ fontFamily: F, fontVariationSettings: "'wght' 820, 'wdth' 68", fontSize: 54, color: s.vurgu ? c : "#fff", lineHeight: 1, whiteSpace: "nowrap" }}>
+                {sayiYaz(s.deger * u, s.deger % 1 ? 1 : 0)} {s.birim}</div>
             </div>
           </div>);
         })}

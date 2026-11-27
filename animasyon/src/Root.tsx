@@ -21,11 +21,15 @@ import { StarthilfeDeneme } from "./Starthilfe";
 import { YenilikDemo } from "./Yenilik";
 import { BelgeselDemo } from "./Belgesel";
 import { BelgeselDemo2 } from "./Belgesel2";
+import { Demo09 } from "./Demo09";
+import { Demo09b } from "./Demo09b";
 import { staticFile, delayRender, continueRender } from "remotion";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="Demo09b" component={Demo09b} durationInFrames={935} fps={25} width={1920} height={1080} />
+      <Composition id="Demo09" component={Demo09} durationInFrames={810} fps={25} width={1920} height={1080} />
       <Composition id="BelgeselDemo2" component={BelgeselDemo2} durationInFrames={770} fps={25} width={1920} height={1080} />
       <Composition id="BelgeselDemo" component={BelgeselDemo} durationInFrames={980} fps={25} width={1920} height={1080} />
       <Composition id="YenilikDemo" component={YenilikDemo} durationInFrames={835} fps={25} width={1920} height={1080} />
