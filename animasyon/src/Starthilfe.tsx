@@ -403,7 +403,7 @@ export const Fahrzeugschein: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => 
 };
 
 /* PART BASI URUN ADI — afilli ama abartisiz: maske acilisi, tek isik suzmesi, iki yana uzayan ince cizgi */
-export const UrunAdi: React.FC<{ ad: string; alt?: string; bas: number; sure?: number }> = ({ ad, alt, bas, sure = 90 }) => {
+export const UrunAdi: React.FC<{ ad: string; alt?: string; bas: number; sure?: number; ust?: number }> = ({ ad, alt, bas, sure = 90, ust }) => {   // ust: dikey yer (10 imza: urunleri ortmesin)
   const frame = useCurrentFrame(); const { width: w, height: h } = useVideoConfig();
   const f = frame - bas; if (f < 0 || f > sure) return null;
   const ac = interpolate(f, [2, 22], [0, 1], { ...kl, easing: (x: number) => 1 - Math.pow(1 - x, 3) });
@@ -413,7 +413,7 @@ export const UrunAdi: React.FC<{ ad: string; alt?: string; bas: number; sure?: n
   const suz = interpolate(f, [0, sure], [0, -8]);
   const c = tema().bantIsilti;
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: h * 0.60, display: "flex", flexDirection: "column", alignItems: "center",
+    <div style={{ position: "absolute", left: 0, right: 0, top: h * (ust ?? 0.60), display: "flex", flexDirection: "column", alignItems: "center",
       opacity: cik, transform: `translateY(${suz}px)`, pointerEvents: "none" }}>
       <div style={{ position: "absolute", top: -60, width: w * 0.7, height: 260,
         background: "radial-gradient(closest-side, rgba(0,0,0,0.42), rgba(0,0,0,0) 100%)" }} />
@@ -431,7 +431,7 @@ export const UrunAdi: React.FC<{ ad: string; alt?: string; bas: number; sure?: n
       <div style={{ position: "relative", width: 900 * cizgi, height: 2, marginTop: 14,
         background: `linear-gradient(90deg, transparent, rgba(${c},0.95) 20%, #fff 50%, rgba(${c},0.95) 80%, transparent)`,
         boxShadow: `0 0 12px rgba(${c},0.8)` }} />
-      {alt && <div style={{ marginTop: 14, fontFamily: FONT, fontVariationSettings: "'wght' 600, 'wdth' 80", fontSize: 26, letterSpacing: "0.42em",
+      {alt && <div style={{ marginTop: 14, fontFamily: FONT, fontVariationSettings: "'wght' 600, 'wdth' 80", fontSize: ust != null ? 34 : 26, letterSpacing: ust != null ? "0.22em" : "0.42em",
         color: "#fff", opacity: interpolate(f, [24, 38], [0, 1], kl), textShadow: isilti() }}>{alt}</div>}
     </div>);
 };

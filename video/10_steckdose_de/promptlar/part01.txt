@@ -1,0 +1,270 @@
+# PART01 — Tapo P110
+# sure: 218.4 sn · 44 slot = 15 resim + 14 Flow plani + 0 urun videosu plani + 15 tam ekran animasyon
+# Flow uretimi: 7 adet (8 sn, ikiye bolunur) = 84 kredi
+# iskelet: GALERI | resim -> FLOW (iki yarisi ayri yerde) -> ANIMASYON ... | GALERI   (hat/iskelet.py)
+#
+# BU BIR TASLAKTIR. 'prompt:' satirlarindaki <<...>> kismini
+# sahneyi anlatacak sekilde sen doldur. Gerisi hazir.
+#
+# KIYAFET her resim promptunda AYNEN durur; cikarilirsa model
+# her karede baska kiyafet uyduruyor.
+
+# ---------------------------------------------------------------- 1  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Galeri (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 2  R
+tur: resim
+kamera: soldan
+yazi: VERBRAUCH LIVE + VERLAUF
+prompt: The man holds the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side up towards the camera with a calm, confident look. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 3  F
+tur: flow
+kamera: disari
+yazi: KEIN HUB
+# >>> YENI FLOW URETIMI (8 sn, 12 kredi). Ortadan bolunup bu slot ve bir sonraki flow slotu olacak. Dosya: f01
+prompt: The smart plug from the reference image. The shot has two distinct halves, both of them moving. First four seconds: a slow orbit around the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side on a wooden table in warm light. Second four seconds: the camera settles on a low hero view of the plug. Wherever the smart plug is on a wall, it is already plugged into a clearly visible standard German wall socket: a round white Schuko socket on a square white faceplate mounted on the wall; it is never pressed against a bare wall. Nobody plugs in or unplugs anything during the shot. The smart plug is a rigid object: its shape, size, colour and details stay exactly the same from the first to the last frame and never morph. The plug is exactly the product in the reference image: same colour, same shape, same buttons and details. No people at all: no person, no hands, no faces, no body parts anywhere. The camera moves slowly and smoothly on a gimbal, never stopping and never fast. The whole frame stays in crisp focus. Lived-in German home with depth, strong directional light, atmosphere in the air. Photoreal, cinematic, high production value, 16:9, 8 seconds. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 4  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Amazon karti (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 5  R
+tur: resim
+kamera: sagdan
+vurgu: ozel @hedef | <<videoya ozel animasyon: tip ve metin>>
+prompt: At the kitchen table, two almost identical white smart plugs lie side by side, one of them the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side; the man compares them, slightly puzzled. The smart plug sits in a clearly visible standard German wall socket or power strip, never against a bare wall. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 6  F
+tur: flow
+kamera: yanlamasina
+yazi: 7,4 × 5,3 × 8,4 CM
+# >>> URETIM YOK — f01 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
+prompt: — (f01 ikinci yarisi)
+
+# ---------------------------------------------------------------- 7  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Urun sahnesi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 8  R
+tur: resim
+kamera: soldan
+vurgu: egik 60,14 | <<BASLIK|AD:deger:birim;AD:deger:birim:*>>
+prompt: At a desk, a desk lamp is plugged into the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side; the man looks at his phone, screen only glowing, interested. The smart plug sits in a clearly visible standard German wall socket or power strip, never against a bare wall. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 9  F
+tur: flow
+kamera: disari
+yazi: NR. 1 BAUMARKT
+# >>> YENI FLOW URETIMI (8 sn, 12 kredi). Ortadan bolunup bu slot ve bir sonraki flow slotu olacak. Dosya: f02
+prompt: The smart plug from the reference image. The shot has two distinct halves, both of them moving. First four seconds: the camera slides across two almost identical white smart plugs on the kitchen table. Second four seconds: it stops on the one on the right, the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side, as soft light falls on it. Wherever the smart plug is on a wall, it is already plugged into a clearly visible standard German wall socket: a round white Schuko socket on a square white faceplate mounted on the wall; it is never pressed against a bare wall. Nobody plugs in or unplugs anything during the shot. The smart plug is a rigid object: its shape, size, colour and details stay exactly the same from the first to the last frame and never morph. The plug is exactly the product in the reference image: same colour, same shape, same buttons and details. No people at all: no person, no hands, no faces, no body parts anywhere. The camera moves slowly and smoothly on a gimbal, never stopping and never fast. The whole frame stays in crisp focus. Lived-in German home with depth, strong directional light, atmosphere in the air. Photoreal, cinematic, high production value, 16:9, 8 seconds. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 10  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Ikili panel (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 11  R
+tur: resim
+kamera: sagdan
+yazi: UND JETZT DIE ZAHL AUS DEM HOOK
+prompt: In the evening, the man leaves through the front door with a small suitcase while a lamp in the empty living room is on behind him. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 12  F
+tur: flow
+kamera: yanlamasina
+yazi: WELCHE ANGABE STIMMT
+# >>> URETIM YOK — f02 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
+prompt: — (f02 ikinci yarisi)
+
+# ---------------------------------------------------------------- 13  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Amazon akisi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 14  R
+tur: resim
+kamera: soldan
+prompt: On the sofa, the man sets up the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side on his phone, screen only glowing, relaxed. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 15  F
+tur: flow
+kamera: disari
+yazi: DANN WÜSSTE MAN GERN
+# >>> YENI FLOW URETIMI (8 sn, 12 kredi). Ortadan bolunup bu slot ve bir sonraki flow slotu olacak. Dosya: f03
+prompt: The smart plug from the reference image. The shot has two distinct halves, both of them moving. First four seconds: at a desk, a desk lamp plugged into the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side; the camera pushes in slowly. Second four seconds: the lamp switches on and lights the desk. Wherever the smart plug is on a wall, it is already plugged into a clearly visible standard German wall socket: a round white Schuko socket on a square white faceplate mounted on the wall; it is never pressed against a bare wall. Nobody plugs in or unplugs anything during the shot. The smart plug is a rigid object: its shape, size, colour and details stay exactly the same from the first to the last frame and never morph. The plug is exactly the product in the reference image: same colour, same shape, same buttons and details. No people at all: no person, no hands, no faces, no body parts anywhere. The camera moves slowly and smoothly on a gimbal, never stopping and never fast. The whole frame stays in crisp focus. Lived-in German home with depth, strong directional light, atmosphere in the air. Photoreal, cinematic, high production value, 16:9, 8 seconds. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 16  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Urun sayfasi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 17  R
+tur: resim
+kamera: sagdan
+yazi: WEM NÜTZT DIE TAPO AM MEISTEN
+prompt: At the kitchen table, the man rests his hand on the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side next to its plain cardboard box, reassured. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 18  F
+tur: flow
+kamera: yanlamasina
+yazi: 16 A / 3680 W (TABELLE: 7,5 A)
+# >>> URETIM YOK — f03 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
+prompt: — (f03 ikinci yarisi)
+
+# ---------------------------------------------------------------- 19  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Amazon karti (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 20  R
+tur: resim
+kamera: soldan
+vurgu: ozel @hedef | <<videoya ozel animasyon: tip ve metin>>
+prompt: At a desk, the man reads a small instruction booklet, nothing readable, the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side beside it, concentrated. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 21  F
+tur: flow
+kamera: disari
+yazi: 2 J. GARANTIE
+# >>> YENI FLOW URETIMI (8 sn, 12 kredi). Ortadan bolunup bu slot ve bir sonraki flow slotu olacak. Dosya: f04
+prompt: The smart plug from the reference image. The shot has two distinct halves, both of them moving. First four seconds: in an empty living room in the evening, a lamp switches on by itself while the camera glides through the room. Second four seconds: another lamp in the hallway switches on, as if someone were home. Wherever the smart plug is on a wall, it is already plugged into a clearly visible standard German wall socket: a round white Schuko socket on a square white faceplate mounted on the wall; it is never pressed against a bare wall. Nobody plugs in or unplugs anything during the shot. The smart plug is a rigid object: its shape, size, colour and details stay exactly the same from the first to the last frame and never morph. The plug is exactly the product in the reference image: same colour, same shape, same buttons and details. No people at all: no person, no hands, no faces, no body parts anywhere. The camera moves slowly and smoothly on a gimbal, never stopping and never fast. The whole frame stays in crisp focus. Lived-in German home with depth, strong directional light, atmosphere in the air. Photoreal, cinematic, high production value, 16:9, 8 seconds. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 22  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Urun sahnesi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 23  R
+tur: resim
+kamera: sagdan
+vurgu: egik 60,14 | <<BASLIK|AD:deger:birim;AD:deger:birim:*>>
+prompt: The man stands beside a small white fan heater, which is plugged into the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side, and looks at the heater with a thoughtful expression. The smart plug sits in a clearly visible standard German wall socket or power strip, never against a bare wall. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 24  F
+tur: flow
+kamera: yanlamasina
+yazi: ACHTUNG: TAPO P100 MISST NICHT
+# >>> URETIM YOK — f04 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
+prompt: — (f04 ikinci yarisi)
+
+# ---------------------------------------------------------------- 25  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Ikili panel (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 26  R
+tur: resim
+kamera: soldan
+yazi: NR. 1 BAUMARKT
+prompt: The man holds one white smart plug in each hand and compares them carefully. The smart plug sits in a clearly visible standard German wall socket or power strip, never against a bare wall. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 27  F
+tur: flow
+kamera: disari
+yazi: ERST MAL ZU DEM
+# >>> YENI FLOW URETIMI (8 sn, 12 kredi). Ortadan bolunup bu slot ve bir sonraki flow slotu olacak. Dosya: f05
+prompt: The smart plug from the reference image. The shot has two distinct halves, both of them moving. First four seconds: the camera pushes slowly towards a small instruction booklet lying open on a desk, nothing readable, the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side beside it. Second four seconds: it rises to show the tidy desk in warm lamp light. Wherever the smart plug is on a wall, it is already plugged into a clearly visible standard German wall socket: a round white Schuko socket on a square white faceplate mounted on the wall; it is never pressed against a bare wall. Nobody plugs in or unplugs anything during the shot. The smart plug is a rigid object: its shape, size, colour and details stay exactly the same from the first to the last frame and never morph. The plug is exactly the product in the reference image: same colour, same shape, same buttons and details. No people at all: no person, no hands, no faces, no body parts anywhere. The camera moves slowly and smoothly on a gimbal, never stopping and never fast. The whole frame stays in crisp focus. Lived-in German home with depth, strong directional light, atmosphere in the air. Photoreal, cinematic, high production value, 16:9, 8 seconds. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 28  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Amazon akisi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 29  R
+tur: resim
+kamera: sagdan
+prompt: On a spring morning at the mailbox, the man opens a letter and frowns at it; nothing on the paper is readable. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 30  F
+tur: flow
+kamera: yanlamasina
+yazi: NACHMESSEN KÖNNEN WIR DAS NICHT
+# >>> URETIM YOK — f05 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
+prompt: — (f05 ikinci yarisi)
+
+# ---------------------------------------------------------------- 31  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Urun sayfasi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 32  R
+tur: resim
+kamera: soldan
+yazi: DANN WÜSSTE MAN GERN
+prompt: At the kitchen table, the man sits with the opened letter and his phone, thoughtful. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 33  F
+tur: flow
+kamera: disari
+yazi: UND DU KANNST NOCH WAS ÄNDERN
+# >>> YENI FLOW URETIMI (8 sn, 12 kredi). Ortadan bolunup bu slot ve bir sonraki flow slotu olacak. Dosya: f06
+prompt: The smart plug from the reference image. The shot has two distinct halves, both of them moving. First four seconds: on a spring morning, the camera drifts towards a letter sticking out of a mailbox at a front door. Second four seconds: the letter flutters slightly in the breeze, nothing on it readable. Wherever the smart plug is on a wall, it is already plugged into a clearly visible standard German wall socket: a round white Schuko socket on a square white faceplate mounted on the wall; it is never pressed against a bare wall. Nobody plugs in or unplugs anything during the shot. The smart plug is a rigid object: its shape, size, colour and details stay exactly the same from the first to the last frame and never morph. The plug is exactly the product in the reference image: same colour, same shape, same buttons and details. No people at all: no person, no hands, no faces, no body parts anywhere. The camera moves slowly and smoothly on a gimbal, never stopping and never fast. The whole frame stays in crisp focus. Lived-in German home with depth, strong directional light, atmosphere in the air. Photoreal, cinematic, high production value, 16:9, 8 seconds. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 34  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Amazon karti (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 35  R
+tur: resim
+kamera: sagdan
+vurgu: ozel @hedef | <<videoya ozel animasyon: tip ve metin>>
+prompt: In a dark hallway at night, several small devices glow with standby lights; the man looks at them. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 36  F
+tur: flow
+kamera: yanlamasina
+yazi: VERBRAUCH LIVE + VERLAUF
+# >>> URETIM YOK — f06 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
+prompt: — (f06 ikinci yarisi)
+
+# ---------------------------------------------------------------- 37  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Urun sahnesi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 38  R
+tur: resim
+kamera: soldan
+vurgu: egik 60,14 | <<BASLIK|AD:deger:birim;AD:deger:birim:*>>
+prompt: The man plugs the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side into a wall socket and smiles slightly. The smart plug sits in a clearly visible standard German wall socket or power strip, never against a bare wall. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 39  F
+tur: flow
+kamera: disari
+yazi: ERSATZTEILE 7 JAHRE
+# >>> YENI FLOW URETIMI (8 sn, 12 kredi). Ortadan bolunup bu slot ve bir sonraki flow slotu olacak. Dosya: f07
+prompt: The smart plug from the reference image. The shot has two distinct halves, both of them moving. First four seconds: a small white fan heater stands on the floor, its cable already plugged into the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side in the wall socket; the camera pushes slowly in as the heater starts glowing. Second four seconds: an empty armchair beside it is bathed in warm light. Wherever the smart plug is on a wall, it is already plugged into a clearly visible standard German wall socket: a round white Schuko socket on a square white faceplate mounted on the wall; it is never pressed against a bare wall. Nobody plugs in or unplugs anything during the shot. The smart plug is a rigid object: its shape, size, colour and details stay exactly the same from the first to the last frame and never morph. The plug is exactly the product in the reference image: same colour, same shape, same buttons and details. No people at all: no person, no hands, no faces, no body parts anywhere. The camera moves slowly and smoothly on a gimbal, never stopping and never fast. The whole frame stays in crisp focus. Lived-in German home with depth, strong directional light, atmosphere in the air. Photoreal, cinematic, high production value, 16:9, 8 seconds. No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 40  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Ikili panel (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 41  R
+tur: resim
+kamera: sagdan
+yazi: ACHTUNG: TAPO P100 MISST NICHT
+prompt: The white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side fills a double wall socket so that the second socket is hard to reach; the man shrugs with a half-smile. The smart plug sits in a clearly visible standard German wall socket or power strip, never against a bare wall. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 42  F
+tur: flow
+kamera: yanlamasina
+yazi: 4,5 ★ (16.855)
+# >>> URETIM YOK — f07 videosunun IKINCI yarisi buraya gelir (klip_bol.py uretir)
+prompt: — (f07 ikinci yarisi)
+
+# ---------------------------------------------------------------- 43  R
+tur: resim
+kamera: iceri
+prompt: The man looks into the camera, the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side in his hand, calm and friendly. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
+
+# ---------------------------------------------------------------- 44  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Galeri (icerigi promptlar/icerik.py)
+prompt: — (animasyon)

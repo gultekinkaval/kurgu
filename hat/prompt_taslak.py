@@ -169,7 +169,10 @@ FLOW_ADAM = ("The man is exactly the man in the first reference image: "
              "person in focus and wears no other coat or blazer. "
              "His body moves little and the camera does the moving, but "
              "his face is alive: clear, natural expressions that fit the "
-             "moment and change during the shot, as in a real film scene. ")
+             "moment and change during the shot, as in a real film scene. "
+             "The emotion is understated and believable, never exaggerated, "
+             "theatrical or cartoonish. ")
+# 2026-11-28: kullanici "insanlar duygusuz olmayacak, konuya gore duygu, ABARTISIZ; cok hareket verme".
 # 2026-11-22: kullanici "resimlerde adamda duygu var, videolarda yok".
 # "moves very little and calmly" Flow'da donuk yuz uretiyordu. Govde az
 # hareket eder ama YUZ CANLI; her Flow sahnesine o anin duygusu yazilir

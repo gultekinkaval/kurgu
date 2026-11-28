@@ -20,6 +20,7 @@ import { vitalAnimasyon } from "./Vital";
 import { rohrAnimasyon } from "./Rohr";
 import { pulsoxAnimasyon } from "./Pulsox";
 import { starthilfeAnimasyon, UrunAdi } from "./Starthilfe";
+import { steckdoseAnimasyon } from "./Steckdose";
 import { BantSarici, belgeselAnimasyon, BolumSesleri, sesListesi } from "./Belgesel2";
 import { Buyutec, FilmDokusu, punch as punchOlcek } from "./Belgesel";
 import { UrunSahne, UrunSahneOz } from "./UrunSahne";
@@ -841,6 +842,7 @@ export const PlanSahne: React.FC<{
             // urun videosu artik kuculup saga kayiyor, arkasi koyu bulanik -> ince tarz orada da okunuyor
             ?? pulsoxAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? starthilfeAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? steckdoseAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? belgeselAnimasyon(v.tip, `u${i}`, parca, bas, s);
           if (hz) return hz;
         }
@@ -1006,7 +1008,7 @@ const KatmanCiz: React.FC<{ k: Katman; b: Bolum; fps: number }> = ({ k, b, fps }
   }
   // 08: part basi buyuk urun adi girisi (kullanici: "afilli ama abartisiz")
   if (k.tip === "urunadi") {
-    return <UrunAdi ad={k.metin ?? b.urun ?? ""} alt={b.rol} bas={bas} sure={sure} />;
+    return <UrunAdi ad={k.metin ?? b.urun ?? ""} alt={(k as { alt?: string }).alt ?? b.rol} ust={(k as { ust?: number }).ust} bas={bas} sure={sure} />;   // alt: imza cumlesinin 2. satiri (10)
   }
   return null;
 };

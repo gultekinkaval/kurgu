@@ -1,0 +1,178 @@
+[00:00 – 00:14] HOOK
+[matter-of-fact] Dein Stromzähler sagt dir nur, wie viel. Nicht wofür. Diese fünf Steckdosen sagen es dir pro Gerät – aber auf einer einzigen Produktseite stehen zwei verschiedene Grenzen dafür, was die Steckdose überhaupt aushält. Welche stimmt, klären wir, bevor du deinen Heizlüfter einsteckst.
+
+[00:14 – 00:18] LOGO (4 sn)
+
+[00:18 – 00:23] IMZA
+Wir loben nicht blind, wir übertreiben nicht — fünf Produkte, wir zeigen sie sofort.
+
+[00:23 – 03:23] PRODUCT 5: SHELLY PLUG S GEN3
+Sol Alt (00:23 – 03:23 sabit): 05 | Shelly Plug S Gen3 — BASTLER
+Sağ Kutu (00:38 – 00:58 | 20 sn):
+* max. 12 A / 2500 W
+* misst Strom, Spannung, Leistung + Temperatur
+* Eigenverbrauch < 1 W
+* WLAN 2,4 GHz + Bluetooth · Matter
+* 44 × 44 × 70 mm
+* 4,6 ★ (1.536) · Nr. 33 Smarte Steckdosen
+
+Shelly. Die einzige Steckdose in dieser Liste, an die du nicht jeden Heizlüfter hängen solltest, obwohl im Titel sogar das Wort Heizen steht. Am Ende weißt du, wie du in einer Minute am Typenschild deines Geräts prüfst, welche Steckdose es trägt. Und eine kommt ganz nach oben, obwohl auf ihrer eigenen Seite eine Zahl steht, die dich stutzig machen sollte.
+
+Erst mal ein Bild, das in vielen Wohnungen gerade so aussieht. Homeoffice im Dezember, unterm Schreibtisch läuft der kleine Heizlüfter, den ganzen Tag, und abends fragt man sich, was dieser warme Fußraum gekostet hat. Diese Frage beantwortet so eine Steckdose. Sie misst, was das Gerät zieht, und am Abend siehst du schwarz auf weiß, wie viel es über den Tag war, ganz ohne Rätselraten. [curious] Nur: Reichen zweitausendfünfhundert Watt, wenn auf dem Typenschild deines Heizlüfters zweitausend steht, oder wird's knapp?
+
+[matter-of-fact] Die Shelly misst mehr als die anderen. Strom, Spannung und Leistung, dazu hat sie einen eingebauten Temperatursensor. Sie schützt sich gegen Überstrom, Überleistung, Überspannung und Überhitzung, und eine bunte Leuchte zeigt dir an der Steckdose selbst, was gerade los ist. Ihr eigener Verbrauch liegt laut Seite unter einem Watt. Das ist die einzige Seite hier, die das überhaupt angibt. Bei den anderen vier steht dazu nichts drin, da fehlt's einfach.
+
+Wenn dir solche Vergleiche weiterhelfen, abonnier den Kanal, dann bekommst du den nächsten gleich mit.
+
+Eingerichtet wird sie per Bluetooth, das geht in der Regel schneller als über das WLAN. Danach läuft sie im WLAN, aber nur auf zwei Komma vier Gigahertz, mit bis zu dreißig Metern Reichweite in der Wohnung. Gesteuert wird sie über die Shelly-App, dazu Alexa, Google und SmartThings, und sie ist für Matter zertifiziert. Wer gern bastelt, bekommt Skripte, M Q T T und Webhooks obendrauf. Sagt dir das nichts, brauchst du's auch nicht, die Steckdose funktioniert ganz normal ohne.
+
+Wir haben angefangen mitzuzählen, wie viele Apps fünf Steckdosen brauchen. [chuckles] Das hier ist App Nummer eins, mal sehen, wo wir landen.
+
+Mit vierundvierzig mal vierundvierzig Millimetern ist sie die kleinste Steckdose in dieser Liste. Sie arbeitet zwischen minus zwanzig und plus vierzig Grad. Im Dreierpack liegt sie beim Stückpreis allerdings am höchsten von allen fünf, und die weiße Variante kostet noch mal rund die Hälfte mehr als die schwarze. Wer die Farbe egal findet, spart also mit Schwarz, die Steckdose steckt ja eh meistens hinterm Sofa. Zur Garantie nennt die Seite nichts.
+
+[thoughtful] Zurück zum Heizlüfter. Zweitausend Watt auf dem Typenschild, zweitausendfünfhundert als Grenze der Steckdose, das passt. Bei einem Gerät mit dreitausend Watt wird's dagegen eng, und dann schaltet die Shelly laut Seite wegen Überleistung ab. Dass sie abschaltet, ist gut. Dass dein Bad dann kalt bleibt, eher nicht. Die Bewertung: vier Komma sechs Sterne, eintausendfünfhundertsechsunddreißig Stimmen, Platz dreiunddreißig in der Kategorie, und monatlich wird sie über hundert Mal bestellt.
+
+Wer hat am meisten von ihr? Alle, die gern einrichten und automatisieren, mit kleinen bis mittleren Geräten arbeiten und Wert auf saubere Messwerte legen. Für den großen Heizlüfter mit dreitausend Watt ist sie die falsche Wahl.
+
+Platz vier verträgt deutlich mehr, nämlich bis zu dreitausendsechshundertachtzig Watt, und kostet pro Stück fast nur die Hälfte. Dafür sieht sie etwas nicht, das bei dir vermutlich gerade leuchtet.
+
+[03:23 – 06:54] PRODUCT 4: ANTELA WLAN STECKDOSE MIT STROMMESSUNG
+Sol Alt (03:23 – 06:54 sabit): 04 | Antela WLAN Steckdose — SPARTIPP
+Sağ Kutu (03:38 – 03:58 | 20 sn):
+* 16 A / 3680 W
+* Anzeige erst ab 3 W (laut Seite: 3 Wh)
+* App: Smart Life / Tuya · nur 2,4 GHz
+* 4er-Pack · 2 Jahre Herstellergarantie
+* IP20 · bis 35 °C
+* 4,3 ★ (17.232) · Nr. 7 Smarte Steckdosen
+
+Antela. Abends im dunklen Wohnzimmer, Fernseher aus, Soundbar aus, Konsole aus, und trotzdem glimmen da drei, vier kleine rote Lämpchen. So sieht Strom aus, den man nicht bemerkt. Den wollen die meisten von uns mit so einer Steckdose finden. Man steckt sie an, schaut aufs Handy und will endlich wissen, was da nachts so mitläuft. Und ausgerechnet hier hat die Antela eine Lücke.
+
+[thoughtful] Auf der Seite steht wörtlich: Der Verbrauch wird erst angezeigt, wenn er über drei Wattstunden liegt. Gemeint sind vermutlich drei Watt. Alles, was darunter bleibt, zeigt die Steckdose also gar nicht an, und das sind ausgerechnet die kleinen Dauerverbraucher. Wie viel da im Jahr zusammenkommt, rechnen wir bei Platz eins aus, und die Zahl ist größer, als man denkt.
+
+Bevor's um die Schwäche geht, die Stärken, denn davon gibt's einige. Sechzehn Ampere, bis zu dreitausendsechshundertachtzig Watt, da passt auch der große Heizlüfter dran. Merk dir diese Zahl, am Ende legen wir sie neben dein Typenschild. Über viertausend Käufe im letzten Monat, Amazons Tipp, Platz sieben in der Kategorie und vier Komma drei Sterne aus siebzehntausendzweihundertzweiunddreißig Bewertungen. Im Viererpack ist sie pro Stück die günstigste Steckdose in dieser Liste, zusammen mit Platz drei. Es gibt sie auch im Zweierpack, dann wird's pro Stück etwas teurer. Für den Anfang reichen zwei aber oft: eine für den Heizlüfter, eine fürs Wohnzimmer.
+
+[curious] Aber funktioniert sie überhaupt, wenn dein Router nur noch auf fünf Gigahertz funkt?
+
+Gesteuert wird sie über die App Smart Life oder Tuya Smart. Damit wären wir bei App Nummer zwei. Du kannst Zeitpläne anlegen, damit Geräte zu festen Zeiten an- und ausgehen, etwa die Kaffeemaschine oder der Trockner im Keller. Laut Text klappt auch die Sprachsteuerung über Alexa und Google.
+
+Bei Alexa lohnt sich allerdings ein zweiter Blick. Amazon selbst schreibt über der Beschreibung, dass das Gerät nicht als funktioniert mit Alexa zertifiziert ist. Der Text darunter sagt, es sei kompatibel. Zertifiziert heißt, Amazon hat's geprüft. Kompatibel heißt, der Hersteller sagt, es klappt. Das ist nicht dasselbe, und das solltest du wissen, bevor du gleich vier Stück bestellst.
+
+Dazu kommt ein kleines Durcheinander bei der Bezeichnung. Die Modellnummer endet auf zweitausendfünfundzwanzig, die Teilenummer auf zweitausenddreiundzwanzig. Welche Version bei dir ankommt, sagt die Seite nicht eindeutig. Garantie: zwei Jahre vom Hersteller. Schutzklasse I P zwanzig, also nur für drinnen, und laut Tabelle bis fünfunddreißig Grad Umgebungstemperatur. Gebaut ist sie aus schwer entflammbarem Kunststoff, jede Steckdose wiegt rund hundert Gramm. Im Karton liegen die vier Steckdosen und eine Anleitung, mehr braucht's auch nicht.
+
+[matter-of-fact] Zurück zum Router. Die Antela kennt nur zwei Komma vier Gigahertz, mit fünf kann sie nichts anfangen. Die meisten Router zu Hause funken auf beiden Bändern gleichzeitig, dann ist das kein Problem. Hast du das Zwei-Komma-vier-Netz irgendwann abgeschaltet, musst du's für die Steckdose wieder einschalten. Das geht im Router meistens mit einem Klick, man muss halt nur wissen, dass man's machen muss. Und dieselbe Einschränkung hat auch Platz drei, das merken wir uns gleich mal.
+
+Schreib uns mal unten rein, welches Gerät bei dir abends noch rot leuchtet, obwohl es eigentlich aus ist.
+
+Für wen ist die Antela? Für dich, wenn du gleich mehrere Steckdosen willst, günstig, und vor allem die großen Verbraucher im Blick behalten möchtest: Heizlüfter, Waschmaschine, Trockner. Bei denen spielen drei Watt mehr oder weniger keine Rolle, da geht's um ganz andere Größen. Ein Heizlüfter zieht in einer Stunde so viel wie ein Standby-Gerät in mehreren Wochen. Für die Jagd nach Standby-Verbrauch ist sie wegen dieser Grenze die schwächere Wahl.
+
+Platz drei kostet pro Stück fast dasselbe, nutzt sogar dieselbe App und soll so klein sein, dass zwei davon nebeneinander in eine Doppelsteckdose passen. Ob das stimmt, ist eine Frage von knapp einem Zentimeter, und den schauen wir uns jetzt mal an.
+
+[06:54 – 10:22] PRODUCT 3: EIGHTREE WLAN STECKDOSE MINI ET24
+Sol Alt (06:54 – 10:22 sabit): 03 | Eightree WLAN Steckdose Mini — PLATZSPARER
+Sağ Kutu (07:09 – 07:29 | 20 sn):
+* 16 A / 3680 W
+* Mini: 4,4 × 4,4 cm (Tabelle: 5,1 × 5,2 cm)
+* App: Smart Life · nur 2,4 GHz
+* „TÜV-zertifiziert“ (laut Titel)
+* Garantie: keine Angabe
+* 4,4 ★ (9.581) · Nr. 5 Smarte Steckdosen
+
+Eightree. Passen zwei davon wirklich nebeneinander in eine Doppelsteckdose? [curious] Auf der Seite stehen dazu zwei verschiedene Maße, und der Unterschied ist knapp ein Zentimeter.
+
+Wie wichtig dieser Zentimeter ist, zeigt ein Blick hinter den Schreibtisch oder hinter den Fernseher. Da liegt die Mehrfachsteckdose, und ein einziger dicker Stecker blockiert gleich zwei Plätze. Das passiert den meisten von uns, und dann wird umgesteckt, bis gar nichts mehr passt. Am Ende hängt doch wieder ein Verlängerungskabel dran, und keiner weiß mehr, welcher Stecker wozu gehört. Für so einen Platz ist die Eightree gemacht, da passt sie rein, wo sonst nichts mehr geht: Die Seite verspricht, dass sie benachbarte Steckdosen nicht blockiert.
+
+[matter-of-fact] Technisch ist sie solide aufgestellt, da gibt's wenig zu meckern. Sechzehn Ampere und dreitausendsechshundertachtzig Watt, die gleiche Grenze wie bei Platz vier, also auch für den großen Heizlüfter geeignet. Die App zeigt dir den Tagesverbrauch und dazu langfristige Trends, damit siehst du zum Beispiel, ob der Kühlschrank im Sommer mehr zieht als im Winter. Und hier kommt die gute Nachricht für unsere App-Zählung: Es ist wieder Smart Life, dieselbe App wie bei Platz vier. Endlich mal keine neue. Wer beide kauft, hat also alles in einer App drin und muss sich nicht noch ein Passwort merken.
+
+Im Titel steht T Ü V-zertifiziert. Ein Prüfzeichen oder eine Zertifikatsnummer nennt die Seite nicht, also bleibt's bei: laut Seite, mehr wissen wir nicht. Außerdem schreibt der Hersteller, dass ein Chip von Realtek drinsteckt, der die Verbindung stabiler halten soll und die Steckdose seltener offline gehen lässt. Nachmessen können wir das nicht, wir geben's so weiter, wie's dasteht.
+
+Wie bei Platz vier gibt's auch hier den Alexa-Haken, und der ist bei beiden gleich gebaut. Amazon schreibt, das Gerät sei nicht als funktioniert mit Alexa zertifiziert, der Text verspricht die Sprachsteuerung trotzdem. Und auch die Eightree funkt ausschließlich im Zwei-Komma-vier-Gigahertz-Band. Schutzklasse I P null null, also nur für trockene Innenräume, bis vierzig Grad.
+
+Vier Komma vier Sterne aus neuntausendfünfhunderteinundachtzig Stimmen, das ist schon eine ordentliche Basis. Platz fünf in der Kategorie, über fünfhundert Bestellungen im Monat, dazu Amazons Tipp. Im Viererpack kostet sie pro Stück fast so viel wie die Antela, es gibt sie aber auch einzeln und im Zweierpack, in Weiß, Schwarz und Matt. Zur Garantie findest du auf der Seite kein Wort. Keine Angabe, also keine Vermutung von uns. Die gesetzliche Gewährleistung von zwei Jahren hast du natürlich trotzdem.
+
+Und die Grenze vom Typenschild? Dreitausendsechshundertachtzig Watt, die gleiche Zahl wie bei Platz vier. Bei Platz eins steht dieselbe Zahl auch, allerdings nicht als einzige.
+
+[thoughtful] Zurück zu den beiden Steckdosen nebeneinander. Vier Komma vier mal vier Komma vier Zentimeter, steht im Text. Moment, in der Tabelle steht fünf Komma eins mal fünf Komma zwei. Mit dem kleineren Maß passt das in fast jede Doppelsteckdose.
+
+Mit dem größeren wird's bei manchen Modellen eng, je nachdem, wie dicht die beiden Dosen beieinander liegen. Wenn dir das wichtig ist, miss den Abstand an deiner Steckdose vorher kurz nach, das dauert mit dem Zollstock keine halbe Minute. Die Shelly auf Platz fünf ist mit vierundvierzig Millimetern übrigens die einzige, bei der man sich auf das kleine Maß verlassen kann, weil es in den Daten nur einmal und eindeutig steht.
+
+Für wen ist die Eightree? Für dich, wenn bei dir in der Steckdosenleiste jeder Platz zählt, wenn du mehrere Geräte nebeneinander messen willst und auch große Verbraucher dranhängen möchtest. Wer schon die Smart-Life-App für andere Geräte nutzt, hat sie in einer Minute eingebunden. Und wer vier Stück auf einmal kauft, kann gleich das ganze Wohnzimmer auf einmal durchmessen.
+
+Zwei Plätze bleiben. Der nächste gehört einer Steckdose, die allein gar nicht funktioniert, und trotzdem rund viermal so oft gekauft wird wie die Eightree.
+
+[10:22 – 13:53] PRODUCT 2: SONOFF S60ZBTPF ZIGBEE STECKDOSE
+Sol Alt (10:22 – 13:53 sabit): 02 | Sonoff Zigbee Steckdose — ALEXA-NUTZER
+Sağ Kutu (10:37 – 10:57 | 20 sn):
+* Zigbee – Gateway nötig (z. B. Echo mit Zigbee)
+* 16 A (Tabelle: 4000 W)
+* Verbrauch Tag / Woche / Monat (eWeLink)
+* Zigbee-Repeater · „Funktioniert mit Alexa“
+* 83 g · 50 × 50 × 61 mm
+* 4,4 ★ (1.362) · Nr. 4 Smarte Steckdosen
+
+Sonoff. Eine Steckdose, die ohne Zusatzgerät gar nicht erst startet. Klingt erst mal nach Fehlkauf. [thoughtful] Ist es aber nicht, jedenfalls nicht für alle, und über zweitausend Käufe im letzten Monat zeigen, dass viele das so sehen.
+
+Der Grund ist ein Wort im Titel: Zigbee. Die Sonoff hängt nicht im WLAN, sondern funkt über Zigbee, und dafür braucht sie eine Zentrale, ein sogenanntes Gateway. Amazon schlägt auf der Seite direkt ein Echo der vierten Generation dazu vor, denn manche Echo-Geräte haben so ein Zigbee-Gateway schon eingebaut. Wer so ein Echo in der Küche stehen hat, braucht also nichts extra. Wer keins hat, muss etwas dazukaufen. Ob dein Echo so ein Gateway drin hat, steht in den Daten deines Echos, das lohnt sich vorher kurz nachzuschauen.
+
+[curious] Was bringen dir also viertausend Watt in der Tabelle, wenn die Steckdose ohne dieses Zusatzgerät gar nichts tut?
+
+Erst mal zu dem, was sie kann, wenn sie dann läuft.
+
+Die App heißt eWeLink und zeigt dir den Verbrauch live sowie pro Tag, Woche und Monat. Dazu Zeitpläne, Countdowns und ein Überlastschutz, der bei zu hohem Strom abschaltet. Die Seite nennt selbst ein paar Beispiele: Kaffeemaschine um sieben an, Schlafzimmerlampe um elf aus, Ladegeräte nach zwei Stunden stoppen. Und weil sie Zigbee spricht, verstärkt sie gleich das Netz für andere Zigbee-Geräte im Haus, etwa Sensoren oder Lampen. Jede weitere Sonoff macht das Netz also stabiler, gerade in größeren Wohnungen oder im Haus mit Keller.
+
+Ein Fall, den gerade im Dezember viele kennen: Die Lichterkette im Fenster soll jeden Abend um fünf an und um elf wieder aus. Meistens erinnert sich keiner, und sie leuchtet die ganze Nacht. Mit einem Zeitplan auf so einer Steckdose ist das erledigt, und du siehst sogar, was die Lichterkette im Monat zieht. Bei den alten Ketten mit normalen Glühbirnen kann da einiges zusammenkommen, bei modernen Lichterketten ist's meistens deutlich weniger.
+
+[matter-of-fact] Bei der Sonoff ist sogar das Prüfzeichen von Amazon dabei: funktioniert mit Alexa. Anders als bei Platz drei und vier ist das hier also offiziell bestätigt. Platz vier in der Kategorie, vier Komma vier Sterne aus eintausenddreihundertzweiundsechzig Stimmen, Amazons Tipp. Für eine Steckdose, die man nicht einfach so einsteckt, ist das eine Menge. Mit dreiundachtzig Gramm und fünf mal fünf Zentimetern ist sie klein und leicht. Wer gleich vier nimmt, zahlt pro Stück weniger.
+
+Jetzt zur Tabelle. Sechzehn Ampere und viertausend Watt. Moment, sechzehn Ampere mal zweihundertdreißig Volt ergeben dreitausendsechshundertachtzig Watt, nicht viertausend. Die Tabelle rundet hier also großzügig, für dein Typenschild zählen die dreitausendsechshundertachtzig. Und im Text werden als Beispiele Lampen, Ventilatoren und kleine Geräte genannt. Laut Tabelle sind die Kontakte aus Aluminium, bei den anderen hier steht Kupfer. Was das im Alltag bedeutet, sagt die Seite nicht, und wir raten nicht. Zur Garantie gibt's ebenfalls keine Angabe.
+
+Zurück zur Frage vom Anfang. Die viertausend Watt bringen dir dann etwas, wenn du schon ein Gateway hast. Dann ist die Sonoff pro Stück günstiger als die Shelly und offiziell mit Alexa verbunden. Ohne Gateway kommt zur Steckdose noch ein Gerät dazu, und dann rechnet sich die Sache nur, wenn du dein Zuhause ohnehin weiter vernetzen willst. Für eine einzige Steckdose lohnt sich so ein Umweg kaum.
+
+Für wen ist die Sonoff? Für dich, wenn bei dir schon ein Echo mit Zigbee steht oder du ein Zigbee-Netz aufbauen willst, mit Sensoren, Lampen und Steckdosen, die sich gegenseitig verstärken. Wer einfach nur wissen will, was der Heizlüfter kostet, und sonst nichts vernetzt, ist mit einer WLAN-Steckdose schneller am Ziel. Da muss man halt ehrlich zu sich sein, bevor man bestellt.
+
+Und die schnellste von allen steht auf Platz eins: kein Gateway, keine Bastelei, Nummer eins im ganzen Baumarkt. Nur auf ihrer Seite steht eben diese Zahl, die nicht zu den anderen passt.
+
+[13:53 – 17:26] PRODUCT 1: TAPO P110 WLAN STECKDOSE MIT ENERGIEMESSUNG
+Sol Alt (13:53 – 17:26 sabit): 01 | Tapo P110 — BESTSELLER
+Sağ Kutu (14:08 – 14:28 | 20 sn):
+* 16 A / 3680 W (Tabelle: 7,5 A)
+* Verbrauch live + Verlauf · kein Hub
+* 2 J. Garantie · Ersatzteile 7 Jahre
+* 7,4 × 5,3 × 8,4 cm · IP00
+* Achtung: Tapo P100 misst NICHT
+* 4,5 ★ (16.855) · Nr. 1 Baumarkt
+
+Tapo. Platz eins, nicht nur bei den smarten Steckdosen, sondern im gesamten Baumarkt-Bereich von Amazon. Über fünftausend Käufe im letzten Monat, vier Komma fünf Sterne aus sechzehntausendachthundertfünfundfünfzig Bewertungen, und Amazon schreibt dazu, dass Kunden diesen Artikel selten zurückschicken.
+
+[curious] Was nützt dir allerdings die Nummer eins der Bestsellerliste, wenn du aus Versehen die Nummer zwei kaufst? Das passiert hier schneller, als man denkt, und zwar nicht aus Dummheit, sondern weil die beiden fast gleich aussehen.
+
+Erst mal zu dem, was die Tapo P hundertzehn kann. Sie zeigt dir den Verbrauch des angeschlossenen Geräts live und im Verlauf. Dazu Zeitpläne, Timer und ein Abwesenheitsmodus, der zu wechselnden Zeiten Licht an- und ausschaltet, damit es so aussieht, als wäre jemand zu Hause. Sie hängt direkt im WLAN, ganz ohne Gateway, und lässt sich mit Alexa und Google steuern. [matter-of-fact] Die Tapo-App ist App Nummer vier, und die letzte auf unserer Liste. Eingerichtet ist sie in wenigen Minuten, die App führt dich Schritt für Schritt durch.
+
+Bei der Haltbarkeit macht ihr hier keiner was vor. Zwei Jahre Herstellergarantie, und Ersatzteile gibt es laut Seite sieben Jahre lang. Das ist mit Abstand die längste Angabe in dieser Liste. Preislich liegt sie in der Mitte, im Viererpack wird sie pro Stück noch mal günstiger, die matte Variante kostet etwas mehr.
+
+[thoughtful] Und jetzt die Zahl aus dem Hook. Im Text steht: maximal sechzehn Ampere, dreitausendsechshundertachtzig Watt. In der Tabelle steht bei der Leistung ebenfalls dreitausendsechshundertachtzig Watt. Und eine Zeile darüber steht bei der Strombelastbarkeit: sieben Komma fünf Ampere. Sieben Komma fünf Ampere bei zweihundertdreißig Volt sind nur rund eintausendsiebenhundert Watt. Ein Heizlüfter mit zweitausend Watt läge da schon drüber.
+
+Welche Angabe stimmt? Zwei von drei Stellen auf der Seite sagen sechzehn Ampere, und das ist auch das, was der Hersteller im Text verspricht. Die Sieben-Komma-fünf steht nur ein einziges Mal, in der Tabelle. Nachmessen können wir das nicht. Wer ein Gerät mit mehr als eintausendsiebenhundert Watt dauerhaft anschließen will, wirft deshalb vorher einen Blick in die Anleitung des Herstellers. Das dauert zwei Minuten und klärt's endgültig. Bei einem Heizlüfter mit eintausendfünfhundert Watt liegst du mit beiden Werten im grünen Bereich.
+
+Zurück zur Nummer zwei der Bestsellerliste. Direkt hinter der P hundertzehn steht ihr kleiner Bruder, die Tapo P hundert. Sie sieht fast gleich aus, kostet etwas weniger und hat sogar noch mehr Bewertungen. Nur misst sie keinen Strom. Sie kann schalten, aber nicht zählen, und das merkst du erst, wenn sie schon drin steckt. Wer nach einer Steckdose sucht, die den Verbrauch zeigt, muss beim Bestellen also auf die Zehn am Ende achten. Kurios dabei: Die P hundert nennt auf ihrer Seite Matter, bei der P hundertzehn steht davon nichts.
+
+Ein Moment, den fast jeder kennt: Im Frühjahr kommt der Brief vom Stromanbieter, und da steht eine Nachzahlung drauf. Dann wüsste man gern, woher die kommt. Mit einer Steckdose wie dieser weißt du's, bevor der Brief kommt. Und du kannst noch was ändern, solange sich's lohnt.
+
+Und die Rechnung von Platz vier lösen wir hier auf. Ein Gerät, das rund um die Uhr drei Watt zieht, kommt im Jahr auf etwa sechsundzwanzig Kilowattstunden. Bei fünf solchen Geräten im Haushalt sind das über hundertdreißig Kilowattstunden, und dieser Bereich bleibt bei der Antela unsichtbar. Die Tapo zeigt ihn dir, auch die kleinen Werte, die sonst durchrutschen.
+
+Schreib uns gern, welches Gerät bei dir als Erstes an so eine Steckdose kommen würde.
+
+Wem nützt die Tapo am meisten? Allen, die einfach anfangen wollen: einstecken, App installieren, messen. Ohne Gateway, ohne Bastelei, mit der längsten Ersatzteilzusage hier. Sie ist allerdings auch die größte Steckdose in dieser Liste, mit gut sieben mal fünf Zentimetern, und neben ihr wird es in einer Doppelsteckdose eng. Bleibt die Frage, wie du in einer Minute herausfindest, welche Steckdose zu deinem Heizlüfter passt.
+
+[17:26 – 18:57] FINAL
+[thoughtful] Die Antwort steht auf dem Typenschild deines Geräts, meistens unten oder hinten drauf. Da steht eine Zahl mit einem W dahinter, die Leistung in Watt. Diese Zahl legst du neben die Grenze der Steckdose. Mehr musst du nicht rechnen, das schafft man auch mal eben im Stehen.
+
+Shelly: zweitausendfünfhundert Watt. Antela, Eightree und Sonoff: dreitausendsechshundertachtzig, auch wenn die Sonoff-Tabelle viertausend sagt. Tapo: laut Text ebenfalls dreitausendsechshundertachtzig, laut einer Tabellenzeile nur rund eintausendsiebenhundert. Liegt dein Heizlüfter darüber, schau bei der Tapo vorher in die Anleitung.
+
+[matter-of-fact] Und noch ein Rat, der für alle fünf gilt: Häng die Steckdose zuerst mal vor die Geräte, bei denen du dir am wenigsten sicher bist. Der Heizlüfter ist meistens klar, da weißt du ungefähr, was er so zieht. Die Überraschungen kommen von dem, was nachts leise weiterläuft, im Flur, im Keller, hinterm Fernseher.
+
+Unsere App-Zählung endet bei vier Apps für fünf Steckdosen. Wer gleich mehrere kauft, bleibt also besser bei einer Marke, sonst hast du am Ende mehr Apps auf dem Handy als Steckdosen in der Wand.
+
+Kurz sortiert: Zum Basteln und Automatisieren die Shelly, solange das Gerät unter zweitausendfünfhundert Watt bleibt. Viele Steckdosen für wenig Geld, die Antela. Wenig Platz in der Steckdosenleiste, die Eightree. Echo mit Zigbee im Haus, die Sonoff. Und für den einfachsten Start mit der längsten Ersatzteilzusage, die Tapo P hundertzehn, mit der Zehn am Ende.
+
+[short pause] Die Links zu allen fünf stehen unter dem Video, mit der richtigen Variante, damit du nicht aus Versehen die ohne Messung erwischst. Dein Zähler sagt dir weiter nur, wie viel. Ab jetzt weißt du aber auch, wofür, und zwar Gerät für Gerät.
