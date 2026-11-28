@@ -306,9 +306,14 @@ def bolum_yaz(k: Path, ad: str, b, urun: str,
     # --urun-plan part03=6 ile ust sinir verilir, kalani Flow'a doner.
     if urunSiniri is not None:
         urunAdet = min(urunAdet, max(0, urunSiniri))
-    sl = slotlar(sure, DONGU if urunAdet else DONGU_URUNSUZ)
+    # SABIT ISKELET (2026-11-28, hat/iskelet.py): galeri | resim -> video -> animasyon ... | galeri
+    from iskelet import slot_dizisi, anim_turleri, resim_turleri, TR as ANIM_TR
+    iskTur = slot_dizisi(sure, "klip" if urunAdet else "flow")
+    sl = [(t, PLAN_SURE) for t in iskTur]
     if urunAdet:
         sl = klip_seyrelt(sl, urunAdet)
+    atur = anim_turleri(iskTur, final=(ad == "final"))
+    rtur = resim_turleri(iskTur)
     oneriler = yazi_onerileri(b)
     resimNo = flowNo = klipNo = 0
 
@@ -317,13 +322,14 @@ def bolum_yaz(k: Path, ad: str, b, urun: str,
         f"# sure: {sure:.1f} sn · {len(sl)} slot = "
         f"{sum(1 for t, _ in sl if t == 'resim')} resim + "
         f"{sum(1 for t, _ in sl if t == 'flow')} Flow plani + "
-        f"{sum(1 for t, _ in sl if t == 'klip')} urun videosu plani",
+        f"{sum(1 for t, _ in sl if t == 'klip')} urun videosu plani + "
+        f"{sum(1 for t, _ in sl if t == 'anim')} tam ekran animasyon",
         f"# Flow uretimi: {(sum(1 for t, _ in sl if t == 'flow') + 1) // 2} "
         f"adet (8 sn, ikiye bolunur) = "
         f"{((sum(1 for t, _ in sl if t == 'flow') + 1) // 2) * 12} kredi",
-        f"# dongu: resim · resim · "
-        + ("URUN VIDEOSU (yetmedigi yerde Flow)" if urunAdet
-           else "FLOW   (bu urunun tanitim videosu YOK)"),
+        "# iskelet: GALERI | resim -> "
+        + ("URUN VIDEOSU" if urunAdet else "FLOW (iki yarisi ayri yerde)")
+        + " -> ANIMASYON ... | GALERI   (hat/iskelet.py)",
         "#",
         "# BU BIR TASLAKTIR. 'prompt:' satirlarindaki <<...>> kismini",
         "# sahneyi anlatacak sekilde sen doldur. Gerisi hazir.",
@@ -336,11 +342,22 @@ def bolum_yaz(k: Path, ad: str, b, urun: str,
         yazi = oneriler[(i - 1) % len(oneriler)] if oneriler else "YAZI"
         vurgu = VURGU[(i - 1) % len(VURGU)]
         kamera = KAMERA[(i - 1) % len(KAMERA)]
-        satir.append(f"# {'-' * 64} {i}  {'F' if tur == 'flow' else 'R'}")
+        satir.append(f"# {'-' * 64} {i}  {'F' if tur == 'flow' else ('A' if tur == 'anim' else 'R')}")
         satir.append(f"tur: {tur}")
+        if tur == "anim":
+            satir.append(f"# >>> URETIM YOK — tam ekran animasyon: {ANIM_TR[atur[i - 1]]} "
+                         f"(icerigi promptlar/icerik.py)")
+            satir.append("prompt: — (animasyon)")
+            satir.append("")
+            continue
         satir.append(f"kamera: {kamera}")
-        satir.append(f"yazi: {yazi}")
-        satir.append(f"vurgu: {vurgu} @hedef | -")
+        rt = rtur[i - 1]
+        if tur != "resim" or rt == "yazi":
+            satir.append(f"yazi: {yazi}")
+        elif rt == "ozel":
+            satir.append("vurgu: ozel @hedef | <<videoya ozel animasyon: tip ve metin>>")
+        elif rt == "egik":
+            satir.append("vurgu: egik 60,14 | <<BASLIK|AD:deger:birim;AD:deger:birim:*>>")
         if tur == "klip":
             klipNo += 1
             satir.append(f"# >>> URETIM YOK — urunun kendi videosu. "

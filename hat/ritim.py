@@ -32,7 +32,7 @@ pl = b["planlar"]
 # urun_videosu_yazili.txt'de listelenen bolumde eski kural gecerli.
 yd = k / "urun_videosu_yazili.txt"
 klipYazili = yd.exists() and ad in yd.read_text(encoding="utf-8-sig").split()
-bosMu = lambda p: not (p.get("yazi") or {}).get("metin") and not p.get("vurgu")
+bosMu = lambda p: not (p.get("yazi") or {}).get("metin") and not p.get("vurgu") and p.get("klipTuru") != "anim"   # anim: tam ekran animasyon, dolu sayilir (iskelet.py)
 bos = lambda p: bosMu(p) and not (klipYazili and p.get("klipTuru") == "klip")
 mevcut = {(p.get("yazi") or {}).get("metin") for p in pl}
 dolan = 0

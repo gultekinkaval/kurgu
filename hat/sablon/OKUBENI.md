@@ -22,3 +22,7 @@ Otomatik ses (Video.tsx -> BolumSesleri): urun adi = tok vurus, punch = darbe, k
 dokuman = tik + tok, egik = tiklar, panel = hafif tik. Gecis sesi YOK (kullanici begenmedi). Dosyalar animasyon/public/sfx/.
 Teslim: `hat/teslim_birlestir.py <klasor> <bolum>` — efekt seslerini karisimla birlikte karistirir.
 Her bolume cok hafif film dokusu (gren + isik sizmasi) otomatik biner.
+
+## ornek09/ (09 Jump Starter, Tech EN, 2026-11-28)
+09'un calisan kurulum betikleri: Amazon sahnesi (AmazonSahne.tsx), urunSahne efektleri (hud/enerji/huzme),
+hook ayari, yazi baglama. Yeni videoda kopyalanip klasor adi/urunler degistirilir.

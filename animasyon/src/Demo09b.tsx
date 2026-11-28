@@ -8,63 +8,12 @@ import { EgikPanel, FilmDokusu, KinetikYazi } from "./Belgesel";
 import { DokumanSahne3B, KararHaritasi3B, BANT } from "./Belgesel2";
 import { UrunAdi } from "./Starthilfe";
 import { UrunAksiyon } from "./UrunAksiyon";
+import { AmazonGaleri3B, AmazonKartBuyutec } from "./AmazonSahne";
 
 const kl = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
 const eo = Easing.bezier(0.16, 1, 0.3, 1);
 const KONTUR = "drop-shadow(0 0 1px rgba(0,0,0,1)) drop-shadow(0 0 2px rgba(0,0,0,0.95)) drop-shadow(0 1px 4px rgba(0,0,0,0.85))";
 const F = "Archivo, Arial, sans-serif";
-
-/* AMAZON GALERISI 3B: listeleme resimleri egik duzlemde kart kart dizilir, kamera onlerinden suzulur */
-export const AmazonGaleri3B: React.FC<{ resimler: string[]; baslik: string; dur: number }> = ({ resimler, baslik, dur }) => {
-  const f = useCurrentFrame(); const { width: W, height: H } = useVideoConfig();
-  const kay = interpolate(f, [0, dur], [300, -900]);
-  const c = tema().vurgu;
-  return (
-    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 60%, #1a2230, #05070a)", perspective: 1400, perspectiveOrigin: "50% 40%" }}>
-      <div style={{ position: "absolute", top: H * 0.08, width: "100%", textAlign: "center", filter: KONTUR, opacity: interpolate(f, [4, 18], [0, 1], kl) }}>
-        <div style={{ fontFamily: F, fontVariationSettings: "'wght' 700, 'wdth' 75", fontSize: 30, letterSpacing: "0.3em", color: c }}>{baslik}</div>
-      </div>
-      <div style={{ position: "absolute", left: W * 0.1, top: H * 0.24, transformStyle: "preserve-3d", transform: `rotateY(-28deg) rotateX(6deg) translateX(${kay}px)` }}>
-        {resimler.map((r, i) => {
-          const u = interpolate(f, [4 + i * 5, 22 + i * 5], [0, 1], { ...kl, easing: eo });
-          return <div key={i} style={{ position: "absolute", left: i * 470, top: 0, width: 430, height: 560, transform: `translateZ(${(1 - u) * -300}px) translateY(${(1 - u) * 60}px)`,
-            opacity: u, borderRadius: 10, overflow: "hidden", background: "#fff", boxShadow: "0 40px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.25)" }}>
-            <Img src={staticFile(r)} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
-          </div>;
-        })}
-      </div>
-    </AbsoluteFill>);
-};
-
-/* AMAZON KARTI + BUYUTEC: dikey listeleme resmi kart olarak durur, buyutec resmin icindeki iddiaya iner */
-export const AmazonKartBuyutec: React.FC<{ src: string; iw: number; ih: number; nx: number; ny: number; etiket: string; alt?: string; dur: number }> =
-  ({ src, iw, ih, nx, ny, etiket, alt, dur }) => {
-  const f = useCurrentFrame(); const { width: W, height: H } = useVideoConfig();
-  const KH = H * 0.84, KW = KH * iw / ih, kx = W * 0.3 - KW / 2, ky = (H - KH) / 2;
-  const gir = interpolate(f, [0, 16], [0, 1], { ...kl, easing: eo });
-  const ac = interpolate(f, [24, 40], [0, 1], { ...kl, easing: eo });
-  const sx = kx + nx * KW, sy = ky + ny * KH, R = 150 * ac, m = 2.6;
-  const et = interpolate(f, [38, 54], [0, 1], { ...kl, easing: eo });
-  const ex = W * 0.6, ey = H * 0.42;
-  return (
-    <AbsoluteFill style={{ perspective: 1600 }}>
-      <Img src={staticFile(src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "blur(30px) brightness(0.4)" }} />
-      <div style={{ position: "absolute", left: kx, top: ky, width: KW, height: KH, borderRadius: 10, overflow: "hidden", opacity: gir,
-        transform: `rotateY(${8 * (1 - gir) + 6 + f * 0.02}deg) translateY(${(1 - gir) * 50}px)`, boxShadow: "0 40px 90px rgba(0,0,0,0.7)", filter: `brightness(${1 - 0.25 * ac})` }}>
-        <Img src={staticFile(src)} style={{ width: "100%", height: "100%" }} />
-      </div>
-      {R > 1 && <div style={{ position: "absolute", left: sx - R, top: sy - R, width: R * 2, height: R * 2, borderRadius: "50%", overflow: "hidden",
-        boxShadow: "0 0 0 3px rgba(255,255,255,0.95), 0 0 0 9px rgba(0,0,0,0.25), 0 20px 50px rgba(0,0,0,0.6)", background: "#000",
-        backgroundImage: `url(${staticFile(src)})`, backgroundSize: `${KW * m}px ${KH * m}px`, backgroundPosition: `${R - nx * KW * m}px ${R - ny * KH * m}px` }} />}
-      <svg width={W} height={H} style={{ position: "absolute", filter: KONTUR }}>
-        {et > 0 && <polyline points={`${sx + R * 0.9},${sy - R * 0.3} ${sx + R + (ex - sx - R) * et},${sy - R * 0.3 + (ey - sy + R * 0.3) * et} ${ex + 40 * et},${ey}`} fill="none" stroke="#fff" strokeWidth={2.5} />}
-      </svg>
-      <div style={{ position: "absolute", left: ex + 56, top: ey - 74, opacity: et, transform: `translateY(${(1 - et) * 16}px)`, filter: KONTUR }}>
-        <div style={{ fontFamily: F, fontVariationSettings: "'wght' 830, 'wdth' 68", fontSize: 76, color: "#fff", lineHeight: 1 }}>{etiket}</div>
-        {alt && <div style={{ marginTop: 10, fontFamily: F, fontVariationSettings: "'wght' 650, 'wdth' 78", fontSize: 26, letterSpacing: "0.18em", color: tema().vurgu }}>{alt}</div>}
-      </div>
-    </AbsoluteFill>);
-};
 
 const S: React.FC<{ src: string; at: number; vol?: number }> = ({ src, at, vol = 1 }) => (
   <Sequence from={at} durationInFrames={70}><Audio src={staticFile(`sfx/${src}.wav`)} volume={vol} /></Sequence>);

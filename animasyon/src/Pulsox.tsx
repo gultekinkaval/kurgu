@@ -11,7 +11,7 @@
  */
 import React from "react";
 import { interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { sayiOku, sayiYaz } from "./dil";
+import { dil, sayiOku, sayiYaz } from "./dil";
 import { ALT, Alt, BEYAZ, FONT, isilti, kademe, KIRMIZI, konum, Ozellik, Sar, SIKI, SOLUK, vurgu } from "./Vital";
 import { Baslik, Buyuk, Panel, Stil, StilCtx } from "./Rohr";
 import { temaAyarla } from "./tema";
@@ -457,11 +457,11 @@ export const Bewertung: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const dolu = A(14, 40, 0, yildiz / 5);
   return (
     <Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
-      <Baslik t="BEWERTUNGEN" />
+      <Baslik t={dil() === "en" ? "REVIEWS" : "BEWERTUNGEN"} />
       <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
         <Buyuk t={sayiYaz(Math.round(v))} boy={60} />
         <div style={{ opacity: exakt ? 1 : 0, transform: `scale(${exakt ? interpolate(f, [60, 66], [1.6, 1], { extrapolateRight: "clamp" }) : 1})`,
-          border: `2px solid ${vurgu()}`, padding: "2px 8px", borderRadius: 4 }}><Sat t="EXAKT" boy={15} renk={vurgu()} /></div>
+          border: `2px solid ${vurgu()}`, padding: "2px 8px", borderRadius: 4 }}><Sat t={dil() === "en" ? "EXACT" : "EXAKT"} boy={15} renk={vurgu()} /></div>
       </div>
       {yildiz > 0 && <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 14 }}>
         <div style={{ position: "relative", fontSize: 34, letterSpacing: 4, lineHeight: 1 }}>
@@ -471,7 +471,7 @@ export const Bewertung: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
           {f > 40 && <div style={{ position: "absolute", top: -4, bottom: -4, width: 26, left: `${((f - 40) % 45) / 45 * 110 - 10}%`,
             background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent)", mixBlendMode: "screen" }} />}
         </div>
-        <Buyuk t={virgul(dolu * 5, 1)} boy={34} />
+        <Buyuk t={sayiYaz(dolu * 5, 1)} boy={34} />
       </div>}
       <Alt t={parca[3]} op={A(40, 50, 0, 1)} />
     </Panel></Sar>

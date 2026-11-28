@@ -73,7 +73,7 @@ DONGU_KLIPSIZ = [("resim", PLAN_SURE), ("flow", AI_SURE),
 SLOT_BASLIK = re.compile(r"^#\s*-+\s*(\d+)")
 
 # tur -> nominal slot boyu (saniye)
-NOMINAL = {"resim": PLAN_SURE, "klip": PLAN_SURE, "flow": AI_SURE}
+NOMINAL = {"resim": PLAN_SURE, "klip": PLAN_SURE, "flow": AI_SURE, "anim": PLAN_SURE}   # anim: tam ekran animasyon (hat/iskelet.py)
 
 
 def slotlari_promptan(kayitlar: list[dict], sure: float
@@ -127,6 +127,7 @@ TUR_DOSYA = {
     "resim": ("gorsel", "p", ".png"),
     "klip":  ("klip",   "k", ".mp4"),
     "flow":  ("flow",   "f", ".mp4"),
+    "anim":  ("gorsel", "a", ".png"),   # dosyasi yok; iskelet.py arka resmi ve icerigi atar
 }
 
 
@@ -583,6 +584,8 @@ def planlari_kur(kayitlar, hedefler, bas, bit, bolumAdi,
         # Klip varsa kurgu onu kullanir; yoksa duz resme geri doner.
         efekt = (f"{bolumAdi}/{Path(k['dosya']).stem}.mp4"
                  if tur == "resim" else None)
+        if tur == "anim":   # tam ekran animasyon slotu: resim/klip yok, vurgu/yazi iskelet.py'de
+            vurgular = []
         # Ozne katmani: alfali WEBP DIZISI tutan klasor. Remotion bunu
         # vurgularin USTUNE koyar, boylece etiket ve cizgi oznenin
         # ARKASINA girer. efekt.py bitince burayi kutu bilgisiyle
@@ -605,13 +608,13 @@ def planlari_kur(kayitlar, hedefler, bas, bit, bolumAdi,
             "dizin": bolumAdi,
             "efekt": efekt,
             "onKlip": onKlip,
-            "klip": None if tur == "resim" else f"{bolumAdi}/{k['dosya']}",
+            "klip": None if tur in ("resim", "anim") else f"{bolumAdi}/{k['dosya']}",
             "klipTuru": tur if tur != "resim" else None,
             "bas": round(t0, 2),
             "bit": round(t1, 2),
             "kamera": k.get("kamera", "iceri"),
             "derinlik": 1.0,
-            "yazi": k.get("yazi"),
+            "yazi": None if tur == "anim" else k.get("yazi"),
             "vurgu": vurgular,
         })
         t0 = t1

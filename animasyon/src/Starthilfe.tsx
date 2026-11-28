@@ -19,7 +19,7 @@
  */
 import React from "react";
 import { interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { sayiOku, sayiYaz } from "./dil";
+import { dil, sayiOku, sayiYaz } from "./dil";
 import { Alt, BEYAZ, FONT, isilti, kademe, KIRMIZI, konum, Ozellik, Sar, SOLUK, vurgu } from "./Vital";
 import { Baslik, Buyuk, Panel, Stil, StilCtx } from "./Rohr";
 import { tema, temaAyarla } from "./tema";
@@ -27,7 +27,9 @@ import { tema, temaAyarla } from "./tema";
 const YESIL = "rgba(80,220,140,0.98)";
 const BUZ = "rgba(150,210,255,0.95)";
 const sayi = (s: string | undefined, v = 0) => { const d = sayiOku(s ?? "").deger; return isNaN(d) ? v : d; };
-const virgul = (x: number, ond = 0) => x.toFixed(ond).replace(".", ",");
+const virgul = (x: number, ond = 0) => dil() === "en" ? x.toFixed(ond) : x.toFixed(ond).replace(".", ",");
+/* 09 (EN): etiketler dile gore */
+const T = (de: string, en: string) => dil() === "en" ? en : de;
 const kl = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
 const Sat: React.FC<{ t: string; boy?: number; renk?: string; op?: number }> = ({ t, boy = 16, renk = "#fff", op = 1 }) => (
   <div style={{ fontFamily: FONT, fontVariationSettings: "'wght' 650, 'wdth' 75", fontSize: boy, letterSpacing: "0.1em",
@@ -55,7 +57,7 @@ export const Strichliste: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   };
   const say = Math.round(interpolate(f, [BAS, BAS + yeni * ADIM + 6], [onceki, top], kl));
   return (<Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
-    <Baslik t={parca[2] || "STRICHLISTE"} />
+    <Baslik t={parca[2] || T("STRICHLISTE", "TALLY")} />
     <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
       <svg width={280} height={92} style={{ overflow: "visible" }}>
         {[22, 46, 70].map(y => <line key={y} x1={-6} x2={280} y1={y + 12} y2={y + 12} stroke="rgba(255,255,255,0.22)" />)}
@@ -63,7 +65,7 @@ export const Strichliste: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
       </svg>
       <Buyuk t={String(say)} boy={64} renk={vurgu()} />
     </div>
-    <Alt t={parca[3] || "AMPERE-ANGABEN"} op={A(20, 30, 0, 1)} />
+    <Alt t={parca[3] || T("AMPERE-ANGABEN", "AMP CLAIMS")} op={A(20, 30, 0, 1)} />
   </Panel></Sar>);
 };
 
@@ -77,7 +79,7 @@ export const AmpereSalat: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const SON = 10 + satir.length * 12;
   const soru = interpolate(f, [SON, SON + 10], [0, 1], kl);
   return (<Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
-    <Baslik t="AMPERE LAUT SEITE" />
+    <Baslik t={T("AMPERE LAUT SEITE", "AMPS PER THE LISTING")} />
     <div style={{ display: "flex", gap: 20, alignItems: "center" }}>
       <div>{satir.map(([deger, kaynak], i) => {
         const t0 = 8 + i * 12, g = interpolate(f, [t0, t0 + 8], [0, 1], kl);
@@ -117,7 +119,7 @@ export const Hubraum: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
     </div>);
   };
   return (<Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
-    <Baslik t="HUBRAUM LAUT SEITE" />
+    <Baslik t={T("HUBRAUM LAUT SEITE", "ENGINE SIZE PER LISTING")} />
     <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
       <svg width={54} height={104} style={{ overflow: "visible", opacity: A(4, 14, 0, 1) }}>
         <rect x={6} y={4} width={42} height={96} rx={3} fill="none" stroke="rgba(255,255,255,0.8)" strokeWidth={2} />
@@ -126,7 +128,7 @@ export const Hubraum: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
           <line x1={27} y1={56} x2={27} y2={86} stroke={vurgu()} strokeWidth={2} />
         </g>
       </svg>
-      <div>{cubuk("BENZIN", ben, 0)}{cubuk("DIESEL", die, 1)}</div>
+      <div>{cubuk(T("BENZIN", "GAS"), ben, 0)}{cubuk("DIESEL", die, 1)}</div>
     </div>
     <Alt t={parca[2]} op={A(36, 46, 0, 1)} />
   </Panel></Sar>);
@@ -141,7 +143,7 @@ export const AmpVHub: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const EN = 640, BOY = 130 + satir.length * 46, p = konum(yer, w, h, EN, BOY), GA = 200, GH = 150;
   return (<Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
     <div style={{ display: "flex", gap: 16, marginBottom: 6 }}>
-      <div style={{ width: 130 }} /><div style={{ width: GA + 74 }}><Baslik t="AMPERE" /></div><Baslik t="HUBRAUM DIESEL" />
+      <div style={{ width: 130 }} /><div style={{ width: GA + 74 }}><Baslik t={T("AMPERE", "AMPS")} /></div><Baslik t={T("HUBRAUM DIESEL", "DIESEL ENGINE")} />
     </div>
     {satir.map((s, i) => {
       const d = A(8 + i * 6, 30 + i * 6, 0, 1);
@@ -173,7 +175,7 @@ export const Lumen: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const max = Math.max(...s.map(x => x.l), 1);
   const EN = 520, BOY = 110 + s.length * 64, p = konum(yer, w, h, EN, BOY);
   return (<Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
-    <Baslik t="LAMPE · LUMEN" />
+    <Baslik t={T("LAMPE · LUMEN", "LIGHT · LUMENS")} />
     {s.map((x, i) => {
       const d = A(8 + i * 10, 34 + i * 10, 0, 1), L = (x.l / max) * 300 * d;
       const tit = 0.85 + 0.15 * Math.sin(f / 3.3 + i);
@@ -191,7 +193,7 @@ export const Lumen: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
       </div>);
     })}
     {s.length > 1 && <div style={{ display: "flex", alignItems: "baseline", gap: 10, opacity: A(40, 50, 0, 1) }}>
-      <Buyuk t={`${virgul(s[0].l / Math.max(1, s[1].l))}×`} boy={40} renk={vurgu()} /><Sat t="SO HELL" boy={15} />
+      <Buyuk t={`${virgul(s[0].l / Math.max(1, s[1].l))}×`} boy={40} renk={vurgu()} /><Sat t={T("SO HELL", "AS BRIGHT")} boy={15} />
     </div>}
     <Alt t={parca.find(x => !x.includes(":"))} op={A(46, 56, 0, 1)} />
   </Panel></Sar>);
@@ -202,22 +204,24 @@ export const Ladestand: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const frame = useCurrentFrame(); const { width: w, height: h } = useVideoConfig();
   const { f, A, cik } = kademe(frame, bas, sure); if (f < 0 || f > sure) return null;
   const esik = sayi(parca[0], 75), EN = 470, BOY = 250, p = konum(yer, w, h, EN, BOY);
-  const dol = A(8, 46, 0, 100), BW = 220, BH = 56;
-  const gecti = dol >= esik;
+  // 09: esik < 20 ise BOSALMA ("phone at 4 percent"): 100'den esige iner, kirmizi
+  const bosal = esik < 20;
+  const dol = bosal ? A(8, 46, 100, esik) : A(8, 46, 0, 100), BW = 220, BH = 56;
+  const gecti = !bosal && dol >= esik;
   const ay = Math.floor(((f - 50) / 18) % 12 + 12) % 12;
   return (<Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
-    <Baslik t="LADESTAND" />
+    <Baslik t={T("LADESTAND", "CHARGE LEVEL")} />
     <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
       <svg width={BW + 14} height={BH + 26} style={{ overflow: "visible" }}>
         <rect x={0} y={10} width={BW} height={BH} rx={6} fill="none" stroke="rgba(255,255,255,0.75)" strokeWidth={1.8} />
         <rect x={BW + 2} y={10 + BH / 2 - 10} width={8} height={20} rx={2} fill="rgba(255,255,255,0.75)" />
-        <rect x={5} y={15} width={(BW - 10) * dol / 100} height={BH - 10} rx={3} fill={gecti ? YESIL : vurgu()} opacity={0.85}
-          style={{ filter: parla(gecti ? YESIL : vurgu(), 6) }} />
-        {dol >= 100 && <rect x={5 + ((f * 4) % (BW - 30))} y={15} width={20} height={BH - 10} fill="rgba(255,255,255,0.35)" style={{ filter: "blur(4px)" }} />}
+        <rect x={5} y={15} width={(BW - 10) * dol / 100} height={BH - 10} rx={3} fill={bosal ? KIRMIZI : gecti ? YESIL : vurgu()} opacity={0.85}
+          style={{ filter: parla(bosal ? KIRMIZI : gecti ? YESIL : vurgu(), 6) }} />
+        {!bosal && dol >= 100 && <rect x={5 + ((f * 4) % (BW - 30))} y={15} width={20} height={BH - 10} fill="rgba(255,255,255,0.35)" style={{ filter: "blur(4px)" }} />}
         <line x1={5 + (BW - 10) * esik / 100} x2={5 + (BW - 10) * esik / 100} y1={2} y2={BH + 18} stroke="#fff" strokeWidth={1.5} strokeDasharray="3 3" />
-        <text x={5 + (BW - 10) * esik / 100} y={BH + 30} textAnchor="middle" fontFamily="Archivo, Arial" fontSize={13} fill="#fff">START AB {esik} %</text>
+        <text x={5 + (BW - 10) * esik / 100} y={BH + 30} textAnchor="middle" fontFamily="Archivo, Arial" fontSize={13} fill="#fff">{bosal ? "" : T(`START AB ${esik} %`, `START AT ${esik} %`)}</text>
       </svg>
-      <Buyuk t={`${Math.round(dol)} %`} boy={36} renk={gecti ? YESIL : undefined} />
+      <Buyuk t={`${Math.round(dol)} %`} boy={36} renk={bosal ? KIRMIZI : gecti ? YESIL : undefined} />
     </div>
     <div style={{ display: "flex", gap: 5, marginTop: 18, opacity: A(44, 54, 0, 1) }}>
       {Array.from({ length: 12 }, (_, i) => { const on = i % 3 === 0; const akt = i === ay;
@@ -236,7 +240,7 @@ export const Kaelte: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const t = A(6, 44, 20, min), H = 150, yT = (v: number) => 10 + (20 - v) / (20 - min) * H;
   const buz = interpolate(-t, [0, Math.max(1, -min)], [0, 1], kl);
   return (<Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
-    <Baslik t="BETRIEBSTEMPERATUR" />
+    <Baslik t={T("BETRIEBSTEMPERATUR", "OPERATING TEMPERATURE")} />
     <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
       <svg width={40} height={H + 30} style={{ overflow: "visible" }}>
         <line x1={20} x2={20} y1={10} y2={H + 10} stroke="rgba(255,255,255,0.5)" strokeWidth={2} />
@@ -245,7 +249,7 @@ export const Kaelte: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
         {[20, 0, min].map(v => <line key={v} x1={26} x2={34} y1={yT(v)} y2={yT(v)} stroke="#fff" strokeWidth={1} />)}
       </svg>
       <div>
-        <Buyuk t={`${t < 0 ? "−" : ""}${Math.abs(Math.round(t))} °C`} boy={56} renk={buz > 0.5 ? BUZ : undefined} />
+        <Buyuk t={dil() === "en" ? `${t * 9 / 5 + 32 < 0 ? "−" : ""}${Math.abs(Math.round(t * 9 / 5 + 32))} °F` : `${t < 0 ? "−" : ""}${Math.abs(Math.round(t))} °C`} boy={56} renk={buz > 0.5 ? BUZ : undefined} />
         <svg width={170} height={70} style={{ marginTop: 12, overflow: "visible" }}>
           <rect x={0} y={10} width={120} height={46} rx={5} fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth={1.6} />
           <rect x={122} y={25} width={7} height={16} fill="rgba(255,255,255,0.7)" />
@@ -269,10 +273,10 @@ export const WhRechnung: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const tutar = Math.abs(hes - wh) / wh < 0.03, r = tutar ? YESIL : KIRMIZI;
   const EN = 640, BOY = 230, p = konum(yer, w, h, EN, BOY);
   const g = (t0: number) => interpolate(f, [t0, t0 + 8], [0, 1], kl);
-  const parca3 = [`${sayiYaz(mah)} mAh`, "× 3,7 V", `= ${virgul(hes, 1)} Wh`];
+  const parca3 = [`${sayiYaz(mah)} mAh`, T("× 3,7 V", "× 3.7 V"), `= ${virgul(hes, 1)} Wh`];
   const sonuc = g(44);
   return (<Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
-    <Baslik t={`NACHGERECHNET · ${parca[2] || ""}`} />
+    <Baslik t={`${T("NACHGERECHNET", "DOUBLE-CHECKED")} · ${parca[2] || ""}`} />
     <div style={{ display: "flex", gap: 14, alignItems: "baseline" }}>
       {parca3.map((s, i) => <div key={i} style={{ opacity: g(8 + i * 12), transform: `translateY(${(1 - g(8 + i * 12)) * 14}px)` }}>
         <Buyuk t={s} boy={i === 2 ? 38 : 32} renk={i === 2 ? r : undefined} /></div>)}
@@ -280,8 +284,8 @@ export const WhRechnung: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
     <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 18, opacity: sonuc }}>
       <div style={{ width: 44, height: 44, borderRadius: 22, border: `2px solid ${r}`, display: "flex", alignItems: "center", justifyContent: "center",
         fontSize: 26, color: r, boxShadow: `0 0 ${10 + 6 * Math.sin(f / 7)}px ${r}`, transform: `scale(${interpolate(f, [44, 52], [1.5, 1], kl)})` }}>{tutar ? "✓" : "✗"}</div>
-      <Sat t={`LAUT SEITE ${virgul(wh, wh % 1 ? 1 : 0)} Wh`} boy={17} />
-      {!tutar && <Sat t={`→ PASST ZU ≈ ${sayiYaz(Math.round(wh / 3.7 * 1000 / 100) * 100)} mAh`} boy={15} renk="rgba(255,255,255,0.88)" />}
+      <Sat t={`${T("LAUT SEITE", "LISTING SAYS")} ${virgul(wh, wh % 1 ? 1 : 0)} Wh`} boy={17} />
+      {!tutar && <Sat t={`→ ${T("PASST ZU", "MATCHES")} ≈ ${sayiYaz(Math.round(wh / 3.7 * 1000 / 100) * 100)} mAh`} boy={15} renk="rgba(255,255,255,0.88)" />}
     </div>
     <Alt t={parca[3]} op={A(52, 62, 0, 1)} />
   </Panel></Sar>);
@@ -297,7 +301,7 @@ export const Gewicht: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const t = Math.max(0, f - 10);
   const aci = hedef + (f > 10 ? 18 * Math.exp(-t / 14) * Math.cos(t / 3.2) : 0) + Math.sin(f / 20) * 0.8;
   return (<Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
-    <Baslik t="GEWICHT" />
+    <Baslik t={T("GEWICHT", "WEIGHT")} />
     <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
       <svg width={200} height={120} style={{ overflow: "visible", opacity: A(4, 14, 0, 1) }}>
         <line x1={100} y1={30} x2={100} y2={112} stroke="rgba(255,255,255,0.85)" strokeWidth={2} />
@@ -312,7 +316,7 @@ export const Gewicht: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
         <circle cx={100} cy={30} r={4} fill="#fff" />
       </svg>
       <div>
-        <Buyuk t={g >= 1000 ? `${virgul(A(10, 40, 0, g) / 1000, 1)} kg` : `${Math.round(A(10, 40, 0, g))} g`} boy={46} />
+        <Buyuk t={dil() === "en" ? `${virgul(A(10, 40, 0, g) / 453.6, 1)} lb` : g >= 1000 ? `${virgul(A(10, 40, 0, g) / 1000, 1)} kg` : `${Math.round(A(10, 40, 0, g))} g`} boy={46} />
         {kiyasAd && <div style={{ marginTop: 8, opacity: A(30, 40, 0, 1) }}><Sat t={`VS. ${kiyasAd}`} boy={14} renk="rgba(255,255,255,0.88)" /></div>}
       </div>
     </div>
@@ -328,7 +332,7 @@ export const Kabel: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   const d = A(10, 40, 0, 1), L = (cm / MAX) * G * d;
   const gez = ((f * 4) % Math.max(10, L));
   return (<Sar cik={cik}><Panel en={EN} boy={BOY} op={A(0, 10, 0, 1)} left={p.left} top={p.top}>
-    <Baslik t="KABELLÄNGE" />
+    <Baslik t={T("KABELLÄNGE", "CABLE LENGTH")} />
     <svg width={G + 20} height={90} style={{ overflow: "visible" }}>
       <path d={`M 0 26 C ${L * 0.3} 12, ${L * 0.6} 40, ${L} 26`} fill="none" stroke={KIRMIZI} strokeWidth={4} strokeLinecap="round"
         style={{ filter: parla(KIRMIZI, 5) }} />
@@ -340,7 +344,7 @@ export const Kabel: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
           {i % 2 === 0 && <text x={x} y={82} textAnchor="middle" fontFamily="Archivo, Arial" fontSize={12} fill="rgba(255,255,255,0.88)">{i * 5}</text>}</g>; })}
       <line x1={L} x2={L} y1={30} y2={70} stroke={vurgu()} strokeWidth={1.5} strokeDasharray="3 3" opacity={d} />
     </svg>
-    <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}><Buyuk t={`${Math.round(cm * d)} cm`} boy={40} renk={vurgu()} /></div>
+    <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}><Buyuk t={dil() === "en" ? `${Math.round(cm * d / 2.54)} in` : `${Math.round(cm * d)} cm`} boy={40} renk={vurgu()} /></div>
     <Alt t={parca[1]} op={A(40, 50, 0, 1)} />
   </Panel></Sar>);
 };
@@ -366,7 +370,7 @@ export const ZwoelfVolt: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
         <circle cx={cx} cy={cy} r={5} fill="#fff" />
         <text x={cx + (R + 18) * Math.cos(a(lim))} y={cy + (R + 18) * Math.sin(a(lim))} textAnchor="middle" fontFamily="Archivo, Arial" fontSize={13} fill={KIRMIZI}>{lim} A</text>
       </svg>
-      <div><Buyuk t={`MAX. ${lim} A`} boy={34} /><div style={{ marginTop: 8 }}><Sat t="KÜHLBOX · LAMPE · PUMPE" boy={13} renk="rgba(255,255,255,0.88)" /></div></div>
+      <div><Buyuk t={`MAX. ${lim} A`} boy={34} /><div style={{ marginTop: 8 }}><Sat t={T("KÜHLBOX · LAMPE · PUMPE", "COOLER · LIGHT · PUMP")} boy={13} renk="rgba(255,255,255,0.88)" /></div></div>
     </div>
     <Alt t={parca[2]} op={A(36, 46, 0, 1)} />
   </Panel></Sar>);

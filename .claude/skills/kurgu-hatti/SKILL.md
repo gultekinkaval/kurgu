@@ -118,6 +118,22 @@ tarafına koyar.
 
 ## 3. Tarz kuralları
 
+### SABİT İSKELET — ÖNCE BU (KURAL, 2026-11-28)
+
+Her partın sırası `hat/iskelet.py`'de, tek kaynak; elle dizme yok.
+`iskelet.py <klasör> <bölüm> --goster` sırayı yazar.
+
+- 1. plan galeri + ürün adı · ortada **resim → video → animasyon** · son plan galeri.
+- Video = Flow (iki yarısı ayrı yerde) ya da ürün videosu.
+- Animasyon (5'li döngü): Amazon kartı → ürün sahnesi → ikili → Amazon akışı (yan/çapraz sırayla) → ürün sayfası.
+- Resim içi: yazı → özel animasyon → eğik panel → yazı → boş.
+- Geçiş: 4 planda bir itme (yan/çapraz sırayla), arası büyüyerek → yumuşak → ani.
+
+Akış: `prompt_taslak.py` iskeletle yazar (anim slotunun promptu yok) → içerik
+`promptlar/icerik.py` (şablon `hat/sablon/icerik_sablon.py`) → efekt sonrası
+`bash hat/kur.sh <klasör> <bölüm>` → **"ISKELET KALDI" ise render yok.**
+Aşağıdaki eski geçiş/ritim notları tarihçedir; çelişirse iskelet geçerli.
+
 Bunların hepsi kullanıcının izleyip itiraz etmesiyle oluştu.
 
 ### Geçişler

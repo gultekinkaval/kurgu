@@ -61,7 +61,7 @@ const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
                  "spo2", "pulswelle", "perfusion", "toleranz", "messdauer",
                  "fehlerliste", "helligkeit", "drehen", "rang", "unruhe", "garantie", "bewertung",
                  // belgesel (Belgesel2.tsx)
-                 "egik", "dokuman", "karar",
+                 "egik", "dokuman", "karar", "galeri", "amazonkart", "ikili", "akis",
                  // 08 Starthilfe (Starthilfe.tsx)
                  "strichliste", "amperesalat", "hubraum", "ampvhub", "lumen", "ladestand", "kaelte", "whrechnung", "gewicht", "kabel", "zwoelfvolt", "fahrzeugschein"];
 
@@ -230,14 +230,15 @@ export const GECIS_KARE = 13;
 /* 0,95 -> 1,8 -> 2,6 sn ("daha yavas"). Kullanici: "gozle takip edilecek kadar yavas,
  * bir resim digerini getirmeli". 0,95'te itme okunuyordu ama goz
  * gelen resmi ve ustundeki yaziyi izleyemiyordu. */
-const YAPISIK_SURE = 2.6;
+const YAPISIK_SURE = 0.8;   // 09: kullanici "yan ve capraz akisi biraz hizlandir" (2,6 -> 1,5 -> 1,0 -> 0,8)
 const YUMUSAK_SURE = 0.80;
 
 /* Gecis yonleri: yukari, asagi, sola, saga — sirayla doner.
  * Bir gecisin yonu, O GECISE giren planin sirasindan okunur; hem
  * giden hem gelen plan ayni vektoru kullanir, boylece yapisik kalir. */
+// 09: kullanici "hem capraz hem yan, ikisini de kullan": yan ve capraz sirayla
 const YON: [number, number][] = [
-  [0, -100], [0, 100], [-100, 0], [100, 0],
+  [-100, 0], [-100, -100], [100, 0], [100, 100],   // iskelet (2026-11-28): itme bir YAN bir CAPRAZ, sirayla (hat/iskelet.py)
 ];
 
 /* YAPISIK = CIFT SIRALI PLAN. Yazi da cift sirali planlarda
@@ -270,12 +271,14 @@ export const planYon = (sira: number): [number, number] =>
  *  3 gec       : goruntu iyice otursun, yazi geç girsin  */
 const YAZI_KALIP = [0, 1, 2, 3];
 
+/* 09: takas (3B panel) gecisi yavas: kullanici "cok hizli, belli olmuyor" dedi */
+export const TAKAS_SURE = 1.8;
 export const planGecisKare = (sira: number, fps: number, yum?: Set<number>) =>
   Math.round(fps * (planYapisikMi(sira, yum) ? YAPISIK_SURE : YUMUSAK_SURE));
 
 export const PlanSahne: React.FC<{
-  p: Plan; ilk?: boolean; sira?: number; sonMu?: boolean; yum?: Set<number>;
-}> = ({ p, ilk, sira = 0, sonMu, yum }) => {
+  p: Plan; ilk?: boolean; sira?: number; sonMu?: boolean; yum?: Set<number>; sonrakiGiris?: string;
+}> = ({ p, ilk, sira = 0, sonMu, yum, sonrakiGiris }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const k = KAMERA[p.kamera] ?? KAMERA.iceri;
@@ -343,7 +346,7 @@ export const PlanSahne: React.FC<{
   // GIRIS: kendi gecisinin yonunden kayarak gelir. Kaydiran gecis
   // SOLMAZ — solunca kayma okunmuyor, "bulanik bir sey oldu" oluyor.
   const g = ilk ? 1 : interpolate(frame, [0, GECIS_KARE], [0, 1],
-    { easing: Easing.bezier(0.6, 0, 0.3, 1),
+    { easing: Easing.bezier(0.42, 0, 0.58, 1),
       extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   // CIKIS: plan kendi suresinin sonunda, BIR SONRAKI plan ustune
@@ -356,28 +359,58 @@ export const PlanSahne: React.FC<{
      Sonraki gecis yumusaksa bu plan kaymaz, altinda solar. */
   const sonrakiYapisik = planYapisikMi(sira + 1, yum);
   const [cikisX, cikisY] = planYon(sira + 1);
-  const cikisKare = planGecisKare(sira + 1, fps, yum);
+  const cikisKare = sonrakiGiris === "takas" ? Math.round(fps * TAKAS_SURE) : planGecisKare(sira + 1, fps, yum);
   const cikisBas = Math.max(0, durationInFrames - cikisKare);
-  const c = sonMu || !sonrakiYapisik ? 0
+  // TAKAS cikisi: sonraki plan "takas" ile geliyorsa bu plan kuculup sola cekilir (kullanicinin istedigi: biri kuculur, biri buyur)
+  const takasCik = !sonMu && sonrakiGiris === "takas"
+    ? interpolate(frame, [cikisBas, durationInFrames], [0, 1], { easing: Easing.inOut(Easing.cubic), extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  const c = sonMu || !sonrakiYapisik || sonrakiGiris ? 0
     : interpolate(frame, [cikisBas, durationInFrames], [0, 1],
-        { easing: Easing.bezier(0.6, 0, 0.3, 1),
+        { easing: Easing.bezier(0.42, 0, 0.58, 1),
           extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   // Giren: -yon'dan 0'a. Cikan: 0'dan +yon'a. Ayni vektor, yapisik.
   const tx = -(1 - g) * yonX * (kaydirir ? 1 : 0) + c * cikisX;
   const ty = -(1 - g) * yonY * (kaydirir ? 1 : 0) + c * cikisY;
-  const olcek0 = kaydirir ? 1 : interpolate(g, [0, 1], [1.06, 1]);
+  /* 09: KOPUP GELME — kullanici "kayarken bir resim kopup gelsin": gelen resim itme sirasinda
+     kucuk bir kart gibi ayrilip egik gelir, yerine oturunca tam ekran olur (arada studyo zemini gorunur) */
+  const kop = kaydirir && !ilk ? 1 - g : 0;
+  const olcek0 = kaydirir ? interpolate(g, [0, 0.7, 1], [0.8, 0.93, 1]) : interpolate(g, [0, 1], [1.06, 1]);
+  const kopRz = kop * (sira % 8 < 4 ? 4 : -4);
   // belgesel: ANI YAKINLASMA (plan.punch saniye) — ritim kirici
   const pz = (p as { punch?: number }).punch;
   const olcek = olcek0 * (pz != null ? punchOlcek(frame, S(pz)) : 1);
-  const gecisOp = ilk || kaydirir ? 1 : g;
+  let gecisOp = ilk || kaydirir ? 1 : g;
+  /* 09 (kullanici: "ani gecisi goremedim, kucululp buyumeyi goremedim"): GORUNUR GIRISLER, plan.giris
+     zoom  — buyuk gelir (1,5 -> 1), hizli; kucul — kucuk gelir, buyur, hafif tasar (0,55 -> 1,04 -> 1);
+     yan   — yandan hizla kayar, hareket bulanikligiyla. Onceki plan kaymaz, altinda kalir. */
+  const giris = (p as { giris?: string }).giris;
+  let gTx = tx, gOlcek = olcek, gBlur = 0, gRy = 0, gYansima = false;
+  if (giris && !ilk) {
+    const GK = 14;
+    const k = interpolate(frame, [0, GK], [0, 1], { easing: Easing.out(Easing.cubic), extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    gecisOp = Math.min(1, frame / 4);
+    if (giris === "zoom") { gOlcek = olcek * (1.5 - 0.5 * k); gTx = 0; gBlur = (1 - k) * 8; }
+    else if (giris === "kucul") { gOlcek = olcek * interpolate(frame, [0, GK * 0.7, GK + 4], [0.55, 1.04, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }); gTx = 0; }
+    else if (giris === "yan") { gTx = (1 - k) * (sira % 2 ? -100 : 100); gBlur = (1 - k) * 14; gecisOp = 1; }
+    else if (giris === "takas") {   // 3B PANEL: sagdan egik panel olarak gelir, duzlesip buyur (Clore videosundaki gecis)
+      const kt = interpolate(frame, [0, Math.round(fps * TAKAS_SURE)], [0, 1], { easing: Easing.inOut(Easing.cubic), extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      // carousel: once kucuk panel olarak sagdan kayar (yarisina kadar kucuk kalir), sonra duzlesip buyur
+      gOlcek = olcek * interpolate(kt, [0, 0.55, 1], [0.56, 0.56, 1]); gTx = (1 - kt) * 60; gRy = -38 * Math.min(1, (1 - kt) * 1.6); gecisOp = 1; gYansima = kt < 0.999;
+    }
+  }
+  // onceki plan: egik panel olup kuculerek sola ucar
+  if (takasCik > 0) { gOlcek = gOlcek * interpolate(takasCik, [0, 0.45, 1], [1, 0.56, 0.56]); gTx = gTx - 60 * takasCik; gRy = 38 * Math.min(1, takasCik * 1.6); gYansima = true; }
 
   return (
     <AbsoluteFill style={{
       backgroundColor: "#000",
       opacity: gecisOp,
-      transform: `translate(${tx.toFixed(2)}%, ${ty.toFixed(2)}%)`
-        + (olcek === 1 ? "" : ` scale(${olcek.toFixed(4)})`),
+      transform: (gRy ? "perspective(1700px) " : "") + `translate(${gTx.toFixed(2)}%, ${(giris && !ilk ? 0 : ty).toFixed(2)}%)`
+        + (gOlcek === 1 ? "" : ` scale(${gOlcek.toFixed(4)})`) + (gRy ? ` rotateY(${gRy.toFixed(2)}deg)` : "") + (kopRz ? ` rotate(${kopRz.toFixed(2)}deg)` : ""),
+      WebkitBoxReflect: gYansima ? "below 6px linear-gradient(transparent 62%, rgba(255,255,255,0.28))" : undefined,
+      boxShadow: gYansima || kop > 0.01 ? "0 30px 80px rgba(0,0,0,0.6)" : undefined,
+      filter: gBlur > 0.3 ? `blur(${gBlur.toFixed(1)}px)` : undefined,
       transformOrigin: pz != null ? "55% 35%" : undefined,
       willChange: "transform",
     }}>
@@ -788,8 +821,10 @@ export const PlanSahne: React.FC<{
         const bas = S(v.bas ?? (0.5 + i * 1.15));
         const sure = S(v.sure ?? 0)
           || Math.max(S(1.8), durationInFrames - bas - S(0.35));
-        const s = Math.min(sure,
-          Math.max(S(0.6), durationInFrames - bas - S(0.2)));
+        // 09: tam ekran ust sahneler (galeri/kart/sayfa) planin SONUNA kadar kalir; erken kapaninca alttaki sahne bir an gorunuyordu
+        const tamEkran = ["galeri", "amazonkart", "dokuman", "ikili", "akis"].includes(v.tip);
+        const s = tamEkran ? Math.max(S(0.6), durationInFrames - bas)
+          : Math.min(sure, Math.max(S(0.6), durationInFrames - bas - S(0.2)));
         const parca = (v.metin ?? "").split("|").map(x => x.trim());
         const cRenk = (v.renk as string) ?? "amber";
         if (!n.length) return null;
@@ -1004,6 +1039,8 @@ export const Video: React.FC<{ plan: PlanDosyasi; kaydir: number }> = ({ plan, k
               bir an birlikte gorunur: capraz gecis.
               Eskiden plan tam suresinde bitiyor ve araya karartma
               konuyordu — o gecis degil, gecis yoklugunun ortulmesiydi. */}
+          {/* 3B panel gecisinde (takas) panellerin arkasi: koyu studyo zemini, yansima bunun ustunde gorunur */}
+          <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, #2b2f36 0%, #111317 55%, #050607 100%)" }} />
           <BantSarici b={b}>
           {b.planlar.map((p, pi) => (
             <Sequence key={pi} from={Math.round((p.bas - b.bas) * fps)}
@@ -1011,9 +1048,11 @@ export const Video: React.FC<{ plan: PlanDosyasi; kaydir: number }> = ({ plan, k
                         1,
                         Math.round((p.bit - p.bas) * fps)
                         + (pi < b.planlar.length - 1
-                           ? planGecisKare(pi + 1, fps, kisaPlan(b.planlar)) : 0))}>
+                           ? ((b.planlar[pi + 1] as { giris?: string }).giris === "takas" ? Math.round(fps * TAKAS_SURE)
+                              : planGecisKare(pi + 1, fps, kisaPlan(b.planlar))) : 0))}>
               <PlanSahne p={p} ilk={pi === 0} sira={pi} yum={kisaPlan(b.planlar)}
-                         sonMu={pi === b.planlar.length - 1} />
+                         sonMu={pi === b.planlar.length - 1}
+                         sonrakiGiris={(b.planlar[pi + 1] as { giris?: string } | undefined)?.giris} />
             </Sequence>
           ))}
           </BantSarici>

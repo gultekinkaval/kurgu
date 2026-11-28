@@ -13,6 +13,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { tema } from "./tema";
+import { sayiOku, sayiYaz } from "./dil";
 
 export type Cagri = { metin: string; alt?: string; nokta?: [number, number]; taraf?: number };
 export type UrunAksiyonOz = {
@@ -46,14 +47,12 @@ const ark = (x0: number, y0: number, x1: number, y1: number, tohum: number, sert
 };
 
 const sayarak = (metin: string, u: number) => {
+  // 09 (EN): dil.ts ile okunur/yazilir; eski Almanca kod "1.1 lb"yi "11 lb" yaziyordu
   const m = metin.match(/^([\d.,]+)(.*)$/);
   if (!m) return metin;
-  const ham = m[1], ond = ham.includes(",") ? ham.split(",")[1].length : 0;
-  const deger = parseFloat(ham.replace(/\./g, "").replace(",", "."));
-  if (isNaN(deger)) return metin;
-  const v = deger * u;
-  const s = ond ? v.toFixed(ond).replace(".", ",") : Math.round(v).toLocaleString("de-DE");
-  return s + m[2];
+  const { deger, ondalik } = sayiOku(m[1]);
+  if (!deger) return metin;
+  return sayiYaz(deger * u, ondalik) + m[2];
 };
 
 const Etiket: React.FC<{ metin: string; alt?: string; u: number; f: number; taraf: number; boyut?: number }> = ({ metin, alt, u, f, taraf, boyut = 64 }) => (

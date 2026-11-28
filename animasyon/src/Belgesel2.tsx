@@ -31,6 +31,7 @@ export const BantliResim: React.FC<{ src: string; dur: number; bant: number; p?:
 
 /* DOKUMAN: gercek urun sayfasi gorunumu Dokuman3B.tsx icinde (2026-11-27) */
 import { DokumanSahne3B } from "./Dokuman3B";
+import { AmazonAkisBuyutec, AmazonGaleri3B, AmazonIkili3B, AmazonKartBuyutec } from "./AmazonSahne";
 export { DokumanSahne3B };
 
 /* ---------- KARAR HARITASI 3B ---------- */
@@ -161,7 +162,7 @@ export const BelgeselDemo2: React.FC = () => {
  *   dokuman "BASLIK|satir1;satir2;...|vurguSatirNo|vurgu metni|BUYUK YAZI"
  *   karar   "BASLIK|soru:cevap:ikon;soru:cevap:ikon;..."       ikon: lavabo boru simsek lamba kar cadir araba kutu
  */
-export const BELGESEL_TURLER = ["egik", "dokuman", "karar"];
+export const BELGESEL_TURLER = ["egik", "dokuman", "karar", "galeri", "amazonkart", "ikili", "akis"];
 export const belgeselAnimasyon = (tip: string, key: string, parca: string[], bas: number, sure: number): React.ReactElement | null => {
   if (!BELGESEL_TURLER.includes(tip)) return null;
   let el: React.ReactElement | null = null;
@@ -173,6 +174,16 @@ export const belgeselAnimasyon = (tip: string, key: string, parca: string[], bas
     el = <DokumanSahne3B baslik={parca[0] || ""} satirlar={(parca[1] || "").split(";")} vurgu={{ satir: parseInt(parca[2] || "0", 10), metin: parca[3] || "" }}
       buyuk={parca[4] || ""} dur={sure} kase={parca[5] || (dil() === "en" ? "PER THE LISTING" : "LAUT SEITE")}
       ust={parca[6] || (dil() === "en" ? "Product information" : "Produktinformationen")} resim={parca[7] || undefined} adres={parca[8] || ""} yildiz={parca[9] || ""} />;
+  } else if (tip === "galeri") {      // "BASLIK|resim1;resim2;..."  (resimler public yolu)
+    el = <AmazonGaleri3B baslik={parca[0] || ""} resimler={(parca[1] || "").split(";").filter(Boolean)} dur={sure} />;
+  } else if (tip === "akis") {        // "iw|ih|nx|ny|ETIKET|ALT|secilen|resim1;resim2;...|yan/capraz"
+    el = <AmazonAkisBuyutec iw={parseFloat(parca[0])} ih={parseFloat(parca[1])} nx={parseFloat(parca[2])} ny={parseFloat(parca[3])} etiket={parca[4] || ""}
+      alt={parca[5] || undefined} sec={parseInt(parca[6] || "0", 10)} resimler={(parca[7] || "").split(";").filter(Boolean)} dur={sure} capraz={parca[8] === "capraz"} />;
+  } else if (tip === "ikili") {       // "resimA|resimB|ETIKET|ALT"
+    el = <AmazonIkili3B a={parca[0]} b={parca[1]} etiket={parca[2] || ""} alt={parca[3] || undefined} dur={sure} />;
+  } else if (tip === "amazonkart") {  // "resim|iw|ih|nx|ny|ETIKET|ALT"
+    el = <AmazonKartBuyutec src={parca[0]} iw={parseFloat(parca[1])} ih={parseFloat(parca[2])} nx={parseFloat(parca[3])} ny={parseFloat(parca[4])}
+      etiket={parca[5] || ""} alt={parca[6] || undefined} dur={sure} />;
   } else if (tip === "karar") {
     const dallar = (parca[1] || "").split(";").filter(Boolean).map(s => { const [soru, cevap, ikon] = s.split(":"); return { soru, cevap, ikon: (ikon || "kutu") as Ikon }; });
     el = <KararHaritasi3B baslik={parca[0] || ""} dallar={dallar} bas={0} />;
@@ -192,8 +203,7 @@ export const sesListesi = (b: { bas: number; planlar: { bas: number; vurgu: { ti
     if (p.buyutec) L.push({ dosya: "tick", t: t0 + 1.5, vol: 0.6 });
     p.vurgu.forEach((v, i) => {
       const vb = t0 + (v.bas ?? (0.5 + i * 1.15));
-      if (v.tip === "karar") { L.push({ dosya: "riser", t: Math.max(0, vb - 1.7), vol: 0.75 }); L.push({ dosya: "tok", t: vb, vol: 1 });
-        [0, 1, 2, 3, 4].forEach(j => L.push({ dosya: "tick", t: vb + 0.9 + j * 0.96, vol: 0.55 })); }
+      if (v.tip === "karar") { /* karar agaci SESSIZ gelir (kullanici 09 finalde: "ses cok kotu, sessiz gelsin") */ }
       else if (v.tip === "dokuman") { L.push({ dosya: "tick", t: vb + 1.5, vol: 0.5 }); L.push({ dosya: "tok", t: vb + 2.6, vol: 0.55 }); }
       else if (v.tip === "egik") [0.6, 1.0, 1.4].forEach(d => L.push({ dosya: "tick", t: vb + d, vol: 0.45 }));
       else if (panelTurleri.includes(v.tip)) L.push({ dosya: "tick", t: vb + 0.2, vol: 0.3 });

@@ -35,7 +35,7 @@ export const DokumanSahne3B: React.FC<{ baslik: string; satirlar: string[]; vurg
   const selX = vx + vi * VF * 0.565, selW = vurgu.metin.length * VF * 0.565 * sec;
   const yer = { position: "absolute" as const, pointerEvents: "none" as const };
   return (
-    <AbsoluteFill style={{ perspective: 1800, opacity: interpolate(f, [dur - 12, dur], [1, 0], kl) }}>
+    <AbsoluteFill style={{ perspective: 1800 }}>
       <AbsoluteFill style={{ background: `radial-gradient(ellipse at 45% 50%, rgba(10,14,20,${0.35 * gir}), rgba(0,0,0,${0.8 * gir}))` }} />
       <div style={{ position: "absolute", left: L, top: T, width: PW, height: PH, opacity: gir, transformOrigin: `${px}px ${py}px`,
         transform: `translate(${tx}px, ${ty + (1 - gir) * 60}px) scale(${z}) rotateY(${ry}deg) rotateX(${rx}deg)`,
