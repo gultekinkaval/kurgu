@@ -40,9 +40,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ortak import plan_oku  # noqa: E402
 
 FPS = 25
-EN, BOY = 1920, 1080
+# 2026-11-29: EFEKT_OLCEK=1.3333 -> 2560x1440 (1440p render denemesi). Piksel cinsinden kaymalar da ayni oranda olceklenir.
+import os as _os
+OLCEK = float(_os.environ.get("EFEKT_OLCEK", "1"))
+EN, BOY = int(round(1920 * OLCEK)) // 2 * 2, int(round(1080 * OLCEK)) // 2 * 2
 # Tuval cikistan genis: kamera kayarken kenar bosa dusmesin
-TUVAL_EN, TUVAL_BOY = 2304, 1296
+TUVAL_EN, TUVAL_BOY = int(round(2304 * OLCEK)) // 2 * 2, int(round(1296 * OLCEK)) // 2 * 2
 
 # plan.json'daki kamera adlari -> kitteki hareket adlari
 HAREKET = {
@@ -110,6 +113,7 @@ def _hareket(hareket: str, t: float):
 
 def _ham_matrisler(hareket, t, taban, eksenX, eksenY, fk, oy):
     sb, sf, dxb, dxf, dyb, dyf = _hareket(hareket, t)
+    dxb, dxf, dyb, dyf = dxb * OLCEK, dxf * OLCEK, dyb * OLCEK, dyf * OLCEK
     sf = sb + (sf - sb) * fk
     # Yana paralaks fk'den BAGIMSIZ: kafayi yukari itmez, kirpmaz.
     # fk yalniz olcek ve dikey farki kisar (kafa korumasi).
@@ -327,7 +331,8 @@ def klip_yap(resimYol: Path, maskeYol: Path, hareket: str,
     p = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24",
          "-s", f"{EN}x{BOY}", "-r", str(FPS), "-i", "-",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+         # 2026-11-29: ara klip render'da IKINCI kez kodlaniyor; crf 18 ilk kodlamada kumas/cilt dokusunu ve greni siliyordu -> crf 13
+         "-c:v", "libx264", "-preset", "fast", "-crf", "13",
          "-pix_fmt", "yuv420p", str(cikti)],
         stdin=subprocess.PIPE,
     )
@@ -383,10 +388,10 @@ def klip_yap(resimYol: Path, maskeYol: Path, hareket: str,
         fr = B * (1 - A) + F * A
 
         # Capraz sicak isik huzmesi
-        yer = -600 + (EN * 0.8 + BOY * 0.6 + 1200) * (i / max(kare - 1, 1))
+        yer = -600 * OLCEK + (EN * 0.8 + BOY * 0.6 + 1200 * OLCEK) * (i / max(kare - 1, 1))
         # Huzme yari genislikte (kullanici: "isilti cok buyuk, yarisi
         # olmali"); Video.tsx'teki 18 birimlik bantla ayni olcude.
-        bantK = np.exp(-((caprazK - yer) / 90.0) ** 2)
+        bantK = np.exp(-((caprazK - yer) / (90.0 * OLCEK)) ** 2)
         bant = cv2.resize(bantK, (EN, BOY), interpolation=cv2.INTER_LINEAR)[..., None]
         # 2026-11-21 bir kez daha kisildi (genislik 130 -> 90, guc %55):
         # kullanici "isik huzmesi hala cok fazla" dedi.

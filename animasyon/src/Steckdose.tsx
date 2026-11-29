@@ -10,7 +10,7 @@
  *   typenschild     cihaz etiketi, Watt satiri vurgulanir, priz sinirina ok                       "2000|2500|alt"
  */
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { sayiOku, sayiYaz } from "./dil";
 import { Alt, FONT, isilti, kademe, KIRMIZI, konum, Ozellik, Sar, vurgu } from "./Vital";
 import { Baslik, Buyuk, Panel, Stil, StilCtx } from "./Rohr";
@@ -138,7 +138,7 @@ export const Doppeldose: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
       </svg>
       <div>
         <Buyuk t={`${virgul(olcu, 1)} cm`} boy={46} renk={renk} />
-        <div style={{ marginTop: 8 }}><Sat t={ikinci ? "LAUT TABELLE" : "LAUT TEXT"} boy={15} /></div>
+        <div style={{ marginTop: 8 }}><Sat t={ikinci ? (parca[4] || "LAUT TABELLE") : (parca[3] || "LAUT TEXT")} boy={15} /></div>
         <div style={{ marginTop: 10 }}><Sat t={carp ? "WIRD ENG" : "PASST"} boy={20} renk={renk} op={g} /></div>
       </div>
     </div>
@@ -200,12 +200,37 @@ export const Typenschild: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
   </Panel></Sar>);
 };
 
-export const STECKDOSE_TURLER = ["wattgrenze", "standbyluecke", "appzaehler", "doppeldose", "ampererechnung", "typenschild"];
+
+/* 7. RAKAM CARPMASI — kilit iddia soylendigi anda: buyuk gelir, sekerek oturur, flas + halka, sonra hafif titresir.
+   "7,5 A|NUR EINMAL · IN DER TABELLE"   yer.x: rakamin merkezi (% ekran), yuz bos tarafa verilir */
+export const Carpma: React.FC<Ozellik> = ({ yer, parca, bas, sure }) => {
+  const frame = useCurrentFrame(); const { fps, width: W, height: H } = useVideoConfig();
+  const f = frame - bas; if (f < 0 || f > sure) return null;
+  const s = spring({ frame: f, fps, config: { damping: 8, stiffness: 200, mass: 0.7 } });
+  const flas = interpolate(f, [4, 10], [0.55, 0], kl), halka = interpolate(f, [4, 26], [0, 1], kl);
+  const tit = f > 20 ? Math.sin(f / 4) * 1.5 : 0, cik = interpolate(f, [sure - 8, sure], [1, 0], kl);
+  const cx = (yer.x / 100) * W, cy = (yer.y / 100) * H;
+  return (<AbsoluteFill style={{ pointerEvents: "none", opacity: cik }}>
+    <AbsoluteFill style={{ background: `rgba(255,255,255,${flas})` }} />
+    <div style={{ position: "absolute", left: cx, top: cy, width: 0, height: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <div style={{ position: "absolute", width: 300 + 900 * halka, height: 300 + 900 * halka, borderRadius: "50%", border: `4px solid ${vurgu()}`, opacity: 1 - halka }} />
+      <div style={{ transform: `scale(${2.6 - 1.6 * s}) translateY(${tit}px)`, textAlign: "center",
+        filter: "drop-shadow(0 0 1px rgba(0,0,0,1)) drop-shadow(0 0 2px rgba(0,0,0,0.95)) drop-shadow(0 2px 8px rgba(0,0,0,0.85))" }}>
+        <div style={{ fontFamily: FONT, fontVariationSettings: "'wght' 850, 'wdth' 66", fontSize: 170, color: "#fff", lineHeight: 0.9, whiteSpace: "nowrap",
+          textShadow: `0 0 30px ${vurgu()}` }}>{parca[0]}</div>
+        {parca[1] && <div style={{ marginTop: 18, fontFamily: FONT, fontVariationSettings: "'wght' 650, 'wdth' 78", fontSize: 34, letterSpacing: "0.16em",
+          color: vurgu(), whiteSpace: "nowrap", opacity: interpolate(f, [12, 22], [0, 1], kl) }}>{parca[1]}</div>}
+      </div>
+    </div>
+  </AbsoluteFill>);
+};
+
+export const STECKDOSE_TURLER = ["wattgrenze", "standbyluecke", "appzaehler", "doppeldose", "ampererechnung", "typenschild", "carpma"];
 
 export const steckdoseAnimasyon = (tip: string, key: string, yer: { x: number; y: number }, parca: string[],
   bas: number, sure: number, zorStil?: Stil): React.ReactElement | null => {
   const M: Record<string, React.FC<Ozellik>> = { wattgrenze: Wattgrenze, standbyluecke: Standbyluecke, appzaehler: Appzaehler,
-    doppeldose: Doppeldose, ampererechnung: Ampererechnung, typenschild: Typenschild };
+    doppeldose: Doppeldose, ampererechnung: Ampererechnung, typenschild: Typenschild, carpma: Carpma };
   const C = M[tip];
   return C ? <StilCtx.Provider key={key} value={{ stil: zorStil ?? "cizgi", bas }}><C yer={yer} parca={parca} bas={bas} sure={sure} /></StilCtx.Provider> : null;
 };

@@ -21,6 +21,7 @@ import { rohrAnimasyon } from "./Rohr";
 import { pulsoxAnimasyon } from "./Pulsox";
 import { starthilfeAnimasyon, UrunAdi } from "./Starthilfe";
 import { steckdoseAnimasyon } from "./Steckdose";
+import { UrunCanli, UrunCanliOz } from "./UrunCanli";
 import { BantSarici, belgeselAnimasyon, BolumSesleri, sesListesi } from "./Belgesel2";
 import { Buyutec, FilmDokusu, punch as punchOlcek } from "./Belgesel";
 import { UrunSahne, UrunSahneOz } from "./UrunSahne";
@@ -64,7 +65,9 @@ const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
                  // belgesel (Belgesel2.tsx)
                  "egik", "dokuman", "karar", "galeri", "amazonkart", "ikili", "akis",
                  // 08 Starthilfe (Starthilfe.tsx)
-                 "strichliste", "amperesalat", "hubraum", "ampvhub", "lumen", "ladestand", "kaelte", "whrechnung", "gewicht", "kabel", "zwoelfvolt", "fahrzeugschein"];
+                 "strichliste", "amperesalat", "hubraum", "ampvhub", "lumen", "ladestand", "kaelte", "whrechnung", "gewicht", "kabel", "zwoelfvolt", "fahrzeugschein",
+                 // 10 Steckdose (Steckdose.tsx) — 2026-11-29: listede olmadigi icin part01'de HIC CIZILMEDI
+                 "wattgrenze", "standbyluecke", "appzaehler", "doppeldose", "ampererechnung", "typenschild", "carpma"];
 
 /** Her vurgu tipinin varsayilan rengi. Planda "renk" verilirse o kullanilir. */
 const VARSAYILAN_RENK: Record<string, string> = {
@@ -131,6 +134,7 @@ export type Plan = {
     x: number; y: number; // kirpma kutusunun kadrajdaki yeri (piksel)
     en: number; boy: number;
     kare: number;
+    kadrajEn?: number; kadrajBoy?: number;
   } | null;
   klip?: string | null;
   bas: number; bit: number;
@@ -419,7 +423,20 @@ export const PlanSahne: React.FC<{
           icin kamera hareketi uygulanmaz, derinlik ayrimi da yapilmaz. */}
       {/* URUN SAHNESI (06): Flow yerine gercek urun fotografi, dekupe;
           arka plan partin kendi resmi, bulanik. Kamera/derinlik yok. */}
-      {(p as { urunSahne?: UrunSahneOz }).urunSahne && (() => {
+      {/* 10 FLOWSUZ (kullanici 2026-11-29): Flow yerine CANLI sahne — tip "urun": cok hareketli urun sahnesi (gercek dekupe urun),
+          tip "ikinci": onceki resmin derinlik klibinden YAKIN PLAN ikinci aci (yaklasarak kayar) */}
+      {(p as { canli?: { tip: string } }).canli && (() => {
+        const cv = (p as { canli: { tip: string; klip?: string; nx?: number; ny?: number; z?: number } & Partial<UrunCanliOz> }).canli;
+        if (cv.tip === "urun") return <AbsoluteFill><UrunCanli urun={cv.urun!} arka={cv.arka!} oran={cv.oran ?? 1} cagrilar={cv.cagrilar ?? []} panel={cv.panel} mod={cv.mod} olcu={cv.olcu} /></AbsoluteFill>;
+        const t = frame / Math.max(1, durationInFrames), z = (cv.z ?? 1.7) + 0.18 * t;
+        const ox = (cv.nx ?? 0.5) * 100, oy = (cv.ny ?? 0.6) * 100;
+        const kayX = (sira % 2 ? 1 : -1) * (t - 0.5) * 3;
+        return <AbsoluteFill style={{ overflow: "hidden" }}>
+          {cv.klip ? <OffthreadVideo src={staticFile(cv.klip)} muted style={{ width: "100%", height: "100%", objectFit: "cover",
+            transform: `translateX(${kayX}%) scale(${z})`, transformOrigin: `${ox}% ${oy}%` }} /> : null}
+        </AbsoluteFill>;
+      })()}
+      {(p as { urunSahne?: UrunSahneOz }).urunSahne && !(p as { canli?: unknown }).canli && (() => {
         const u = (p as { urunSahne: UrunSahneOz }).urunSahne;
         return <AbsoluteFill><UrunSahne {...u} yon={u.yon ?? 1} boy={u.boy ?? 0.55}
           x={u.x ?? 50} sure={durationInFrames} /></AbsoluteFill>;
@@ -430,10 +447,16 @@ export const PlanSahne: React.FC<{
            Eller/urun kadraji doldurdugunda kose secimi yetmiyordu. */
         const panelli = (p as { klipTuru?: string }).klipTuru === "klip"
           && p.vurgu.some(v => UST_TUR.includes(v.tip));
+        /* 10 (kullanici: "kamera duruyor, videolar resimden farksiz"): Flow klibine SABIT HIZDA dijital kamera
+           hareketi — yaklasma + yana kayma, yon plandan plana doner. Flow kendi hareketini verse de ustune biner. */
+        const flowMu = (p as { klipTuru?: string }).klipTuru === "flow";
+        const kt = frame / Math.max(1, durationInFrames);
+        const ky = [[1, 0], [-1, 0], [0, 1], [1, -1]][sira % 4];
+        const kTr = flowMu ? `scale(${(1.06 + 0.14 * kt).toFixed(4)}) translate(${(ky[0] * (kt - 0.5) * 4).toFixed(3)}%, ${(ky[1] * (kt - 0.5) * 2.5).toFixed(3)}%)` : undefined;
         if (!panelli) return (
-          <AbsoluteFill>
+          <AbsoluteFill style={{ overflow: "hidden" }}>
             <OffthreadVideo src={staticFile(p.klip!)} muted
-              style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              style={{ width: "100%", height: "100%", objectFit: "cover", transform: kTr }} />
           </AbsoluteFill>);
         const G = 0.6;
         return (
@@ -804,10 +827,11 @@ export const PlanSahne: React.FC<{
             style={{
               position: "absolute",
               // Yuzde: kadraj olcusu degisse de yeri kaymasin
-              left: `${(o.x / 1920) * 100}%`,
-              top: `${(o.y / 1080) * 100}%`,
-              width: `${(o.en / 1920) * 100}%`,
-              height: `${(o.boy / 1080) * 100}%`,
+              // 2026-11-29: 1440p efektte kadraj 2560x1440 — sabit 1920/1080'e bolununce ozne katmani kayip adam CIFT gorundu
+              left: `${(o.x / (o.kadrajEn ?? 1920)) * 100}%`,
+              top: `${(o.y / (o.kadrajBoy ?? 1080)) * 100}%`,
+              width: `${(o.en / (o.kadrajEn ?? 1920)) * 100}%`,
+              height: `${(o.boy / (o.kadrajBoy ?? 1080)) * 100}%`,
             }}
           />
         );

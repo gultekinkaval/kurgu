@@ -132,6 +132,11 @@ Her partın sırası `hat/iskelet.py`'de, tek kaynak; elle dizme yok.
 Akış: `prompt_taslak.py` iskeletle yazar (anim slotunun promptu yok) → içerik
 `promptlar/icerik.py` (şablon `hat/sablon/icerik_sablon.py`) → efekt sonrası
 `bash hat/kur.sh <klasör> <bölüm>` → **"ISKELET KALDI" ise render yok.**
+kur.sh sonunda `hat/kare_pafta.py` her plandan 1 kare çıkarır (~3 dk, render'dan ÖNCE):
+`uretim/tarama/<bölüm>_onpafta.jpg` — GÖZLE bak; "ONKONTROL KALDI" ise render yok.
+Denetim ayrıca: çizilmeyen animasyon tipi, boş plan, sağ kutu çakışması, yazısız ürün sahnesi,
+taşan yazı (ürün sayfası büyük yazı ≤7 harf, ürün sahnesi etiketi ≤16/24), panel–ürün çakışması, donuk Flow (uyarı).
+Yeni bir hata türü bulunursa önce KONTROLE çevrilir, sonra düzeltilir.
 Aşağıdaki eski geçiş/ritim notları tarihçedir; çelişirse iskelet geçerli.
 
 Bunların hepsi kullanıcının izleyip itiraz etmesiyle oluştu.

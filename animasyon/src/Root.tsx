@@ -19,6 +19,10 @@ import { RohrStilDeneme } from "./RohrStil";
 import { PulsoxDeneme } from "./Pulsox";
 import { StarthilfeDeneme } from "./Starthilfe";
 import { SteckdoseDeneme } from "./Steckdose";
+import { Steckdose3D } from "./Steckdose3D";
+import { Sahne3BDeneme, EvIci3B } from "./Sahne3B";
+import { UrunCanliDeneme, UrunCanliModlar } from "./UrunCanli";
+import { CanliDemo } from "./CanliDemo";
 import { YenilikDemo } from "./Yenilik";
 import { BelgeselDemo } from "./Belgesel";
 import { BelgeselDemo2 } from "./Belgesel2";
@@ -36,6 +40,12 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="BelgeselDemo2" component={BelgeselDemo2} durationInFrames={770} fps={25} width={1920} height={1080} />
       <Composition id="BelgeselDemo" component={BelgeselDemo} durationInFrames={980} fps={25} width={1920} height={1080} />
       <Composition id="YenilikDemo" component={YenilikDemo} durationInFrames={835} fps={25} width={1920} height={1080} />
+      <Composition id="CanliDemo" component={CanliDemo} durationInFrames={500} fps={25} width={1920} height={1080} />
+      <Composition id="UrunCanliModlar" component={UrunCanliModlar} durationInFrames={600} fps={25} width={1920} height={1080} />
+      <Composition id="UrunCanliDeneme" component={UrunCanliDeneme} durationInFrames={250} fps={25} width={1920} height={1080} />
+      <Composition id="EvIci3B" component={EvIci3B} durationInFrames={250} fps={25} width={1920} height={1080} />
+      <Composition id="Sahne3BDeneme" component={Sahne3BDeneme} durationInFrames={500} fps={25} width={1920} height={1080} />
+      <Composition id="Steckdose3D" component={Steckdose3D} durationInFrames={250} fps={25} width={1920} height={1080} />
       <Composition id="SteckdoseDeneme" component={SteckdoseDeneme} durationInFrames={600} fps={25} width={1920} height={1080} />
       <Composition id="StarthilfeDeneme" component={StarthilfeDeneme} durationInFrames={1750} fps={25} width={1920} height={1080}
         defaultProps={{ arka: "deneme08_arka.jpg" }} />

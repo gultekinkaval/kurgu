@@ -33,12 +33,14 @@ Kullanim:
 """
 
 import argparse
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 FPS = 25
+RIFE = Path(__file__).resolve().parent.parent / "kit" / "araclar" / "rife" / "rife-ncnn-vulkan.exe"
 PARCA_SURE = 4.0           # kaynaktan alinan dilim
 UZANTILAR = (".mp4", ".mov", ".webm", ".m4v", ".mkv")   # 05: urun videolari mkv geldi
 
@@ -144,6 +146,27 @@ def dilim_yaz(kaynak: Path, cikti: Path, bas: float, uzunluk: float,
                   f",crop=1920:1080:'{hx}':'{hy}'")
 
     cikti.parent.mkdir(parents=True, exist_ok=True)
+    # 2026-11-29: RIFE (yapay zeka ara kare, GTX 1650 Vulkan) — mci kadar temiz, cok daha hizli. Varsa onu kullan.
+    if RIFE.exists() and abs(hedefSure / uzunluk - 1.0) >= 0.01 and os.environ.get("RIFE", "1") == "1":
+        import shutil, tempfile
+        tmp = Path(tempfile.mkdtemp(prefix="rife_"))
+        try:
+            (tmp / "g").mkdir(); (tmp / "c").mkdir()
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{bas}", "-t", f"{uzunluk}", "-i", str(kaynak),
+                            "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080", str(tmp / "g" / "%06d.png")],
+                           check=True, capture_output=True)
+            n = int(round(hedefSure * FPS)) + 2
+            subprocess.run([str(RIFE), "-i", str(tmp / "g"), "-o", str(tmp / "c"), "-n", str(n), "-m", str(RIFE.parent / "rife-v4.6")],
+                           check=True, capture_output=True, cwd=str(RIFE.parent))
+            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(tmp / "c" / "%08d.png"),
+                                "-vf", olcek, "-t", f"{hedefSure}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+                                "-pix_fmt", "yuv420p", str(cikti)], capture_output=True, text=True)
+            if r.returncode == 0:
+                return
+        except subprocess.CalledProcessError:
+            pass
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
     r = subprocess.run(
         ["ffmpeg", "-v", "error", "-y",
          "-ss", f"{bas}", "-t", f"{uzunluk}", "-i", str(kaynak),

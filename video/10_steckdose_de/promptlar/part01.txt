@@ -17,7 +17,7 @@ prompt: — (animasyon)
 # ---------------------------------------------------------------- 2  R
 tur: resim
 kamera: soldan
-yazi: VERBRAUCH LIVE + VERLAUF
+vurgu: egik 60,14 | BEWERTUNGEN|ANTELA:17232:;TAPO:16855::*;EIGHTREE:9581:
 prompt: The man holds the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side up towards the camera with a calm, confident look. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 3  F
@@ -35,7 +35,7 @@ prompt: — (animasyon)
 # ---------------------------------------------------------------- 5  R
 tur: resim
 kamera: sagdan
-vurgu: ozel @hedef | <<videoya ozel animasyon: tip ve metin>>
+vurgu: egik 60,14 | KÄUFE IM LETZTEN MONAT|TAPO:5000:+:*;ANTELA:4000:+;SONOFF:2000:+;EIGHTREE:500:+;SHELLY:100:+
 prompt: At the kitchen table, two almost identical white smart plugs lie side by side, one of them the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side; the man compares them, slightly puzzled. The smart plug sits in a clearly visible standard German wall socket or power strip, never against a bare wall. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 6  F
@@ -53,7 +53,7 @@ prompt: — (animasyon)
 # ---------------------------------------------------------------- 8  R
 tur: resim
 kamera: soldan
-vurgu: egik 60,14 | <<BASLIK|AD:deger:birim;AD:deger:birim:*>>
+yazi: LICHT AN · KEINER DA
 prompt: At a desk, a desk lamp is plugged into the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side; the man looks at his phone, screen only glowing, interested. The smart plug sits in a clearly visible standard German wall socket or power strip, never against a bare wall. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 9  F
@@ -71,7 +71,7 @@ prompt: — (animasyon)
 # ---------------------------------------------------------------- 11  R
 tur: resim
 kamera: sagdan
-yazi: UND JETZT DIE ZAHL AUS DEM HOOK
+vurgu: appzaehler 4,16 | 4|SHELLY;SMART LIFE;EWELINK;TAPO|DIE LETZTE AUF UNSERER LISTE
 prompt: In the evening, the man leaves through the front door with a small suitcase while a lamp in the empty living room is on behind him. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 12  F
@@ -89,6 +89,7 @@ prompt: — (animasyon)
 # ---------------------------------------------------------------- 14  R
 tur: resim
 kamera: soldan
+vurgu: egik 60,14 | GARANTIE LAUT SEITE|TAPO:2:J.:*;ANTELA:2:J.;SHELLY:0:J.;EIGHTREE:0:J.;SONOFF:0:J.
 prompt: On the sofa, the man sets up the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side on his phone, screen only glowing, relaxed. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 15  F
@@ -106,7 +107,7 @@ prompt: — (animasyon)
 # ---------------------------------------------------------------- 17  R
 tur: resim
 kamera: sagdan
-yazi: WEM NÜTZT DIE TAPO AM MEISTEN
+vurgu: egik 60,14 | STROMBELASTBARKEIT|TEXT:16:A:*;TABELLE:7,5:A
 prompt: At the kitchen table, the man rests his hand on the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side next to its plain cardboard box, reassured. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 18  F
@@ -124,7 +125,7 @@ prompt: — (animasyon)
 # ---------------------------------------------------------------- 20  R
 tur: resim
 kamera: soldan
-vurgu: ozel @hedef | <<videoya ozel animasyon: tip ve metin>>
+vurgu: ampererechnung 4,16 | 7,5|230|3680|STEHT NUR EINMAL IN DER TABELLE
 prompt: At a desk, the man reads a small instruction booklet, nothing readable, the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side beside it, concentrated. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 21  F
@@ -142,7 +143,7 @@ prompt: — (animasyon)
 # ---------------------------------------------------------------- 23  R
 tur: resim
 kamera: sagdan
-vurgu: egik 60,14 | <<BASLIK|AD:deger:birim;AD:deger:birim:*>>
+vurgu: wattgrenze 4,16 | 1725|2000|HEIZLÜFTER|VORHER IN DIE ANLEITUNG SCHAUEN
 prompt: The man stands beside a small white fan heater, which is plugged into the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side, and looks at the heater with a thoughtful expression. The smart plug sits in a clearly visible standard German wall socket or power strip, never against a bare wall. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 24  F
@@ -160,7 +161,7 @@ prompt: — (animasyon)
 # ---------------------------------------------------------------- 26  R
 tur: resim
 kamera: soldan
-yazi: NR. 1 BAUMARKT
+vurgu: wattgrenze 4,16 | 1725|1500|HEIZLÜFTER|MIT BEIDEN WERTEN IM GRÜNEN BEREICH
 prompt: The man holds one white smart plug in each hand and compares them carefully. The smart plug sits in a clearly visible standard German wall socket or power strip, never against a bare wall. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 27  F
@@ -213,7 +214,7 @@ prompt: — (animasyon)
 # ---------------------------------------------------------------- 35  R
 tur: resim
 kamera: sagdan
-vurgu: ozel @hedef | <<videoya ozel animasyon: tip ve metin>>
+vurgu: standbyluecke 4,16 | 3|26|130|DIE TAPO ZEIGT AUCH DAS
 prompt: In a dark hallway at night, several small devices glow with standby lights; the man looks at them. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 36  F
@@ -231,7 +232,7 @@ prompt: — (animasyon)
 # ---------------------------------------------------------------- 38  R
 tur: resim
 kamera: soldan
-vurgu: egik 60,14 | <<BASLIK|AD:deger:birim;AD:deger:birim:*>>
+yazi: AUCH DIE KLEINEN WERTE
 prompt: The man plugs the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side into a wall socket and smiles slightly. The smart plug sits in a clearly visible standard German wall socket or power strip, never against a bare wall. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 39  F
@@ -249,7 +250,7 @@ prompt: — (animasyon)
 # ---------------------------------------------------------------- 41  R
 tur: resim
 kamera: sagdan
-yazi: ACHTUNG: TAPO P100 MISST NICHT
+vurgu: egik 60,14 | BREITE DER STECKDOSE|SHELLY:4,4:cm;EIGHTREE:4,4:cm;SONOFF:5:cm;TAPO:5,3:cm:*
 prompt: The white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side fills a double wall socket so that the second socket is hard to reach; the man shrugs with a half-smile. The smart plug sits in a clearly visible standard German wall socket or power strip, never against a bare wall. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 42  F
@@ -262,6 +263,7 @@ prompt: — (f07 ikinci yarisi)
 # ---------------------------------------------------------------- 43  R
 tur: resim
 kamera: iceri
+vurgu: doppeldose 4,16 | 4,4|5,3|DIE TAPO IST DIE GRÖSSTE|SHELLY|TAPO
 prompt: The man looks into the camera, the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side in his hand, calm and friendly. The man wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The product matches the second reference image. Absolutely no text, no labels, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.
 
 # ---------------------------------------------------------------- 44  A

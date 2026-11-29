@@ -29,7 +29,7 @@ def tur(p: dict) -> str:
     for v in p.get("vurgu", []):
         if v["tip"] in I.UST_SAHNE:
             return v["tip"]
-    if p.get("klipTuru") in ("flow", "klip"):
+    if p.get("klipTuru") in ("flow", "klip", "canli"):
         return "video"
     return "resim"
 
@@ -85,6 +85,64 @@ def denetle(k: Path, B: str) -> list[str]:
         s = json.dumps({"y": p.get("yazi"), "v": p.get("vurgu"), "u": p.get("urunSahne")}, ensure_ascii=False)
         if "<<" in s or re.search(r'"tip": "ozel"', s):
             H.append(f"{i + 1}. plan: doldurulmamis yer tutucu")
+    # cizilebilir mi (Video.tsx UST_TUR) — 10 part01'de yeni animasyonlar listede yoktu, hic cizilmedi
+    vt = (Path(__file__).parent.parent / "animasyon" / "src" / "Video.tsx").read_text(encoding="utf-8")
+    ust = set(re.findall(r'"([a-z0-9]+)"', vt[vt.index("const UST_TUR"):vt.index("];", vt.index("const UST_TUR"))]))
+    for i, p in enumerate(pl):
+        for v in p.get("vurgu", []):
+            if v["tip"] not in ust and v["tip"] not in ("cagri",):
+                H.append(f"{i + 1}. plan: '{v['tip']}' Video.tsx UST_TUR listesinde yok — EKRANA CIZILMEZ")
+    # urun sahnesi yazisiz kalmasin (hud -> cagrilar, digerleri -> etiket)
+    for i, p in enumerate(pl):
+        us = p.get("urunSahne") if p.get("klipTuru") == "urunsahne" else None
+        if us and not ((us.get("efekt") == "hud" and us.get("cagrilar")) or (us.get("efekt") != "hud" and us.get("etiket"))):
+            H.append(f"{i + 1}. plan: urun sahnesi yazisiz (efekt {us.get('efekt')} bu icerigi cizmez)")
+    # TASAN YAZI (statik): 10'da "ALUMINIUM" (urun sayfasi buyuk yazi) ve "AUCH UNTER 3 W" kadrajdan tasti
+    for i, p in enumerate(pl):
+        for v in p.get("vurgu", []):
+            if v["tip"] == "dokuman":
+                buyuk = (v["metin"].split("|") + [""] * 5)[4]
+                if len(buyuk) > 7:
+                    H.append(f"{i + 1}. plan: urun sayfasi buyuk yazisi '{buyuk}' {len(buyuk)} harf (en cok 7) — kadrajdan tasar")
+        us = p.get("urunSahne") if p.get("klipTuru") == "urunsahne" else None
+        if us:
+            et = (us.get("etiket") or {}).get("metin", "")
+            sinir = 16 if us.get("x", 40) >= 54 else 24   # urun saga kaymissa (panelli) etikete yer az
+            if len(et) > sinir:
+                H.append(f"{i + 1}. plan: urun sahnesi etiketi '{et}' {len(et)} harf (en cok {sinir})")
+            for c in us.get("cagrilar") or []:
+                if len(c.get("metin", "")) > 16:
+                    H.append(f"{i + 1}. plan: urun sahnesi cagrisi '{c['metin']}' cok uzun (en cok 16)")
+    # ayni yazi tekrar etmesin (10 final: "DEIN ZAHLER SAGT DIR WEITER NUR" uc kez geldi)
+    gor = {}
+    for i, p in enumerate(pl):
+        t = (p.get("yazi") or {}).get("metin")
+        if t:
+            if t in gor:
+                H.append(f"{i + 1}. plan: yazi '{t}' {gor[t]}. planda da var — tekrar")
+            else:
+                gor[t] = i + 1
+    # bos plan
+    for i, p in enumerate(pl):
+        if T[i] in ("resim", "video") and not p.get("vurgu") and not (p.get("yazi") or {}).get("metin") and (p.get("canli") or {}).get("tip") != "urun":
+            H.append(f"{i + 1}. plan bos (yazi da animasyon da yok)")
+    # sag kutu acikken sagdaki yazi
+    et = [(x["bas"], x["bas"] + x["sure"]) for x in b["katmanlar"] if x["tip"] == "etiket"]
+    for i, p in enumerate(pl):
+        if (p.get("yazi") or {}).get("yer") in ("TR", "BR") and any(p["bas"] < e1 and p["bit"] > e0 for e0, e1 in et):
+            H.append(f"{i + 1}. plan: yazi sagda, sag kutuyla cakisiyor")
+    for i, p in enumerate(pl):
+        cv = p.get("canli")
+        if p.get("klipTuru") == "canli" and not cv:
+            H.append(f"{i + 1}. plan canli sahne ama icerik atanmadi")
+        if p.get("klipTuru") == "urunsahne" and not (cv and cv.get("tip") == "urun"):
+            H.append(f"{i + 1}. plan: urun sahnesi CANLI degil (ek hareket yok) — kullanici 'tek urun, hani baska animasyon' dedi")
+        if cv and cv.get("tip") == "urun" and cv.get("mod") is None:
+            H.append(f"{i + 1}. plan: canli urun sahnesinde ek hareket modu yok")
+        if cv and cv.get("tip") == "urun" and not cv.get("cagrilar"):
+            H.append(f"{i + 1}. plan canli urun sahnesinde cagri yok")
+        if cv and cv.get("tip") == "ikinci" and not cv.get("klip"):
+            H.append(f"{i + 1}. plan ikinci acinin klibi yok")
     return H
 
 

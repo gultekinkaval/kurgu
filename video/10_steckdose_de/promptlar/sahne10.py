@@ -6,18 +6,27 @@ from pathlib import Path
 
 K = Path(__file__).resolve().parent
 GIYIM = "He wears a charcoal grey knitted wool sweater over a white collared shirt and dark blue jeans."
-URUN = {
-    "p01": "the white rectangular smart plug with rounded corners, a flat front with a round German Schuko socket and a small button on its left side",
-    "p02": "the round white smart plug with a light grey ring around its socket opening and a small status light near its base",
-    "p03": "the compact black cylindrical mini smart plug with a round socket opening and a thin blue status light on its side",
-    "p04": "the white compact smart plug with a round blue-lit power button on its front",
-    "p05": "the small black round smart plug with a clear transparent ring around its socket face",
+URUN = {   # 2026-11-29: urun BIREBIR cikmasi icin ayrintili tarif (sekil, oran, malzeme, dugme, isik, pim)
+    "p01": "the white rectangular smart plug, about 7 cm tall and 5 cm wide with softly rounded corners, a matte white flat front with a round recessed German Schuko socket, a small round button on its left side and a tiny green status light above the socket",
+    "p02": "the round white cylindrical smart plug, about 5 cm across and 6 cm deep, with a light grey ring around the top of its socket opening, a small dark oval status window near its base and two silver pins at the back",
+    "p03": "the compact matte black cylindrical mini smart plug, about 4.4 cm across, with a round black German Schuko socket on its front, a small embossed house-shaped logo above the socket, a thin vertical blue status light on its side and two silver pins at the back",
+    "p04": "the compact glossy white smart plug with a rounded cylindrical body, a round light-blue power button with a power symbol on its front face, a round German Schuko socket on its top face and two silver pins at the bottom",
+    "p05": "the small matte black round smart plug, about 4.4 cm across and 7 cm deep, with a transparent clear plastic ring around its front socket face, a black Schuko socket inside and two silver pins at the back",
     "5": "five different smart plugs standing in a neat row on the table: a white rectangular one, a round white one with a grey ring, a small black cylindrical one, a white one with a blue power button and a small black one with a clear ring",
 }
+# Kullanici 2026-11-29: "bizim resimler neden bu sekilde derin degil" -> sinematik ic mekan derinligi (onaylanan ornek prompt)
+DERINLIK = ("Cinematic interior photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers "
+            "with a softly out-of-focus object in the foreground, leading lines from the ceiling, floor and window frames, warm practical lamps glowing "
+            "against cool blue ambient light from the window, glowing lamps or city lights in the soft-focus background, deep shadows, high contrast, volumetric light. ")
+BIREBIR = ("The smart plug must be an exact replica of the product in the reference image: identical silhouette, proportions, colours, materials, button, "
+           "status light and every printed detail; do not redesign, simplify or invent any feature. ")
 HEIZ = "a small white fan heater"
 # 2026-11-28 kullanici: Flow prizi BOS DUVARA takti, elindeki priz SEKIL DEGISTIRDI. Flow'da takma/cikarma hareketi yok;
 # priz zaten takili, duvar prizi acikca tarif edilir, urun katidir.
-FLOW_KURAL = ("Wherever the smart plug is on a wall, it is already plugged into a clearly visible standard German wall socket: a round white Schuko socket on a square white faceplate mounted on the wall; it is never pressed against a bare wall. Nobody plugs in or unplugs anything during the shot. The smart plug is a rigid object: its shape, size, colour and details stay exactly the same from the first to the last frame and never morph. ")
+FLOW_KURAL = ("The smart plug is NOT plugged into anything: no wall socket, no power strip; it simply lies or stands on the surface described. "
+              "It always shows its round socket face with the two holes towards the camera or upwards, and its two metal pins point away from the camera or down onto the surface; it is never turned backwards. "
+              "Nobody plugs in or unplugs anything during the shot. The smart plug is a rigid object: its shape, size, colour and details stay exactly "
+              "the same from the first to the last frame and never morph. ")
 
 R = {
 "part05": [
@@ -114,55 +123,55 @@ R = {
 # 2026-11-28 kullanici: Flow'da adam tutmadi -> BUTUN Flow videolari INSANSIZ. Hareketi kamera, isik ve cihazlar yapar.
 F = {
 "part05": [
-("p05", "the camera glides slowly under a desk in a cosy home office towards {H} glowing orange, its cable already plugged into {P} in the wall socket",
+("p05", "the camera glides steadily under a desk in a cosy home office past {H} glowing orange on the floor, and rises to {P} lying on the desk next to a laptop",
         "the camera rises above the empty desk where a cup of tea steams beside a laptop whose screen only glows, warm winter light in the window"),
-("p05", "a slow, close orbit around {P} in a wall socket, its ring glowing softly",
+("p05", "a steady, close orbit around {P} standing on a wooden shelf, its ring glowing softly",
         "the ring light changes colour gently from white to green while the camera drifts back"),
-("p05", "on a living-room coffee table, a phone whose screen only glows lies next to {P} while the camera pushes in slowly",
+("p05", "on a living-room coffee table, a phone whose screen only glows lies next to {P} while the camera pushes in steadily",
         "the plug's light blinks and turns steady, soft lamp light fills the room"),
 ("p05", "the camera slides along a desk past a laptop whose screen only glows to {P}",
-        "it rises slowly to reveal a tidy home office at dusk with fairy lights in the window"),
-("p05", "in a tiled bathroom, a large fan heater glows and runs while the camera pushes slowly towards it",
-        "the heater's glow fades and it stops; steam on the mirror slowly clears"),
+        "it rises steadily to reveal a tidy home office at dusk with fairy lights in the window"),
+("p05", "in a tiled bathroom, a large fan heater glows and runs while the camera pushes steadily towards it",
+        "the heater's glow fades and it stops; steam on the mirror steadily clears"),
 ("p05", "the camera orbits a living-room coffee table on which {P} lies",
         "it settles on a low hero view of the plug with warm lamp light behind it"),
 ],
 "part04": [
 ("p04", "in a dark living room, the camera glides along the TV cabinet past small glowing red standby lights",
         "it pulls back to show the whole dark room with the switched-off TV, soundbar and console, their red lights glowing"),
-("p04", "a slow push towards {P} in the wall socket beside the TV cabinet",
+("p04", "a steady push towards {P} lying on the TV cabinet in a dark living room",
         "its button glows blue in the dark while a red standby light blinks nearby"),
 ("p04", "the camera orbits a kitchen table where four {P} stand next to an opened plain cardboard box",
         "morning light spreads across the table as the camera settles"),
-("p04", "the camera pans slowly across a home Wi-Fi router on a hallway shelf, its lights blinking",
-        "it drifts down to {P} in a socket below the shelf, its button glowing blue"),
-("p04", "in a bright morning kitchen, a coffee machine plugged into {P} starts and steam rises",
+("p04", "the camera pans steadily across a home Wi-Fi router on a hallway shelf, its lights blinking",
+        "it drifts along the shelf to {P} lying next to the router, its button glowing blue"),
+("p04", "in a bright morning kitchen, the camera slides along the counter past {P} lying beside a coffee machine that starts brewing, steam rising",
         "coffee flows into a cup while the camera slides along the counter"),
-("p04", "in a basement laundry room, a tumble dryer plugged into {P} runs while the camera slides past",
+("p04", "in a basement laundry room, the camera slides past {P} lying on top of a running tumble dryer",
         "the drum turns behind the glass door, warm light from a small window"),
-("p04", "in the living room, a large fan heater stands on the floor, its cable already plugged into {P} in the wall socket; the camera slides slowly from the socket to the heater as it starts glowing",
+("p04", "in the living room, the camera slides steadily from {P} lying on a side table to a large fan heater on the floor as it starts glowing",
         "warm air makes the curtains move gently as the camera rises"),
 ],
 "part03": [
 ("p03", "the camera glides behind a desk along tangled cables and a crowded power strip",
         "it stops on one thick plug that blocks two places on the strip"),
-("p03", "a close, slow orbit around two {P} plugged side by side into a double wall socket",
-        "their thin blue status lights glow as the camera pulls back"),
-("p03", "behind the TV, the camera rises slowly over a tangle of cables and an extension cord",
-        "it reveals a neat power strip with {P} plugged into it, its blue light glowing"),
-("p03", "in the kitchen, the camera pushes towards {P} in the socket beside the fridge",
-        "the fridge's light glows through the door gap as the camera drifts past"),
+("p03", "a steady, close orbit around two {P} lying side by side on a wooden desk",
+        "their thin blue status lights glow as the camera pulls back across the desk"),
+("p03", "behind the TV, the camera rises steadily over a tangle of cables and an extension cord",
+        "it reveals {P} lying on the TV cabinet next to a neatly coiled cable, its blue light glowing"),
+("p03", "in a kitchen, the camera pushes steadily along the worktop towards {P} lying next to a kettle and a fruit bowl",
+        "the camera arcs around it while the fridge stays out of focus far in the background"),
 ("p03", "the camera circles a desk on which {P} lies",
         "it ends on a close macro view of the plug's thin blue status light"),
-("p03", "a wooden folding ruler lies across a double wall socket while the camera slides in",
-        "the camera moves along the ruler from one socket to the other"),
-("p03", "the camera slides along a power strip with four {P} in a neat row",
+("p03", "a wooden folding ruler lies on a desk while the camera slides steadily along it",
+        "at the end of the ruler the camera reaches {P} lying on the desk"),
+("p03", "the camera slides steadily along a desk where four {P} lie in a neat row",
         "their blue lights glow one after another as the camera rises over the living room"),
 ],
 "part02": [
 ("p02", "the camera orbits {P} lying on a kitchen counter",
         "its small status light stays dark until a round smart speaker beside it glows blue"),
-("p02", "a slow push towards a round smart speaker whose ring glows blue on the kitchen counter",
+("p02", "a steady push towards a round smart speaker whose ring glows blue on the kitchen counter",
         "{P} in the socket beside it blinks once and lights up"),
 ("p02", "in the morning kitchen, a coffee machine plugged into {P} switches on and starts brewing",
         "steam rises from the cup in soft morning light"),
@@ -176,33 +185,33 @@ F = {
         "it settles on a hero view of the plug with the speaker's blue glow behind it"),
 ],
 "part01": [
-("p01", "a slow orbit around {P} on a wooden table in warm light",
+("p01", "a steady orbit around {P} on a wooden table in warm light",
         "the camera settles on a low hero view of the plug"),
 ("p01", "the camera slides across two almost identical white smart plugs on the kitchen table",
         "it stops on the one on the right, {P}, as soft light falls on it"),
-("p01", "at a desk, a desk lamp plugged into {P}; the camera pushes in slowly",
+("p01", "at a desk, a desk lamp plugged into {P}; the camera pushes in steadily",
         "the lamp switches on and lights the desk"),
 ("p01", "in an empty living room in the evening, a lamp switches on by itself while the camera glides through the room",
         "another lamp in the hallway switches on, as if someone were home"),
-("p01", "the camera pushes slowly towards a small instruction booklet lying open on a desk, nothing readable, {P} beside it",
+("p01", "the camera pushes steadily towards a small instruction booklet lying open on a desk, nothing readable, {P} beside it",
         "it rises to show the tidy desk in warm lamp light"),
 ("p01", "on a spring morning, the camera drifts towards a letter sticking out of a mailbox at a front door",
         "the letter flutters slightly in the breeze, nothing on it readable"),
-("p01", "{H} stands on the floor, its cable already plugged into {P} in the wall socket; the camera pushes slowly in as the heater starts glowing",
+("p01", "{H} stands on the floor, its cable already plugged into {P} in the wall socket; the camera pushes steadily in as the heater starts glowing",
         "an empty armchair beside it is bathed in warm light"),
 ],
 "final": [
-("p05", "a slow push towards {H} turned upside down on a desk",
+("p05", "a steady push towards {H} turned upside down on a desk",
         "the camera moves close to the plain plate on its underside, nothing readable"),
 ("5", "at night, the camera glides through a dark hallway and basement past small glowing standby lights",
         "it ends at an old freezer whose small light glows in the dark"),
 ("p01", "the camera drifts towards an open electricity meter cabinet in the hallway",
-        "the cabinet door slowly swings closed by itself and warm hallway light remains"),
+        "the cabinet door steadily swings closed by itself and warm hallway light remains"),
 ],
 }
 
 INSANSIZ = ("No people at all: no person, no hands, no faces, no body parts anywhere. "
-            "The camera moves slowly and smoothly on a gimbal, never stopping and never fast. The whole frame stays in crisp focus. "
+            "The camera is always clearly moving: one continuous, steady dolly, orbit or crane move that travels a visible distance through the scene from the first to the last frame; it never stops and never holds still, and the view at the end is clearly different from the start. The whole frame stays in crisp focus. "
             "Lived-in German home with depth, strong directional light, atmosphere in the air. Photoreal, cinematic, high production value, 16:9, 8 seconds. "
             "No text, no letters, no numbers anywhere, and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.")
 
@@ -219,13 +228,21 @@ def doldur(bolum: str) -> None:
             metin = sahne.replace("{P}", URUN[u]).replace("{H}", HEIZ)
             if re.search(r"socket|plugs? |plugged", sahne):   # resimde de bos duvar olmasin
                 metin += ". The smart plug sits in a clearly visible standard German wall socket or power strip, never against a bare wall"
-            satir = re.sub(r"<<SAHNE[^>]*>>", metin[0].upper() + metin[1:], satir); nr += 1
+            satir = re.sub(r"<<SAHNE[^>]*>>", metin[0].upper() + metin[1:], satir)
+            satir = satir.replace("prompt: ", "prompt: " + DERINLIK, 1)
+            satir = satir.replace("The product matches the second reference image.", BIREBIR.strip())
+            satir = satir.replace("and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.",
+                                  "and no added logos or stickers; the product keeps only its own printing exactly as in the reference."); nr += 1
         elif "<<BIRINCI ASAMA>>" in satir:
             u, a1, a2 = fl.pop(0)
             a1 = a1.replace("{P}", URUN[u]).replace("{H}", HEIZ); a2 = a2.replace("{P}", URUN[u]).replace("{H}", HEIZ)
+            for sayi in ("two", "three", "four"):
+                a1 = a1.replace(f"{sayi} the ", f"{sayi} identical units of the "); a2 = a2.replace(f"{sayi} the ", f"{sayi} identical units of the ")
             satir = ("prompt: The smart plug from the reference image. The shot has two distinct halves, both of them moving. "
                      f"First four seconds: {a1}. Second four seconds: {a2}. " + FLOW_KURAL
-                     + "The plug is exactly the product in the reference image: same colour, same shape, same buttons and details. " + INSANSIZ); nf += 1
+                     + BIREBIR + "The plug stays completely still and large enough in the frame to see every detail; only the camera and the light move. "
+                     + INSANSIZ.replace("and no logos, badges, seals, emblems or stickers anywhere, on the product or in the frame.",
+                                        "and no added logos or stickers; the product keeps only its own printing exactly as in the reference.")); nf += 1
         out.append(satir)
     p.write_text("\n".join(out), encoding="utf-8")
     print(f"  {bolum}: {nr} resim, {nf} Flow; artan resim {len(rl)}, Flow {len(fl)}")

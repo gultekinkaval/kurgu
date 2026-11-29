@@ -311,7 +311,9 @@ def bolum_yaz(k: Path, ad: str, b, urun: str,
         urunAdet = min(urunAdet, max(0, urunSiniri))
     # SABIT ISKELET (2026-11-28, hat/iskelet.py): galeri | resim -> video -> animasyon ... | galeri
     from iskelet import slot_dizisi, anim_turleri, resim_turleri, TR as ANIM_TR
-    iskTur = slot_dizisi(sure, "klip" if urunAdet else "flow")
+    import os
+    # FLOWSUZ (kullanici 2026-11-29): video yerleri uretilmez; canli urun sahnesi / resimden ikinci aci (iskelet doldurur)
+    iskTur = slot_dizisi(sure, "canli" if os.environ.get("FLOWSUZ") == "1" else ("klip" if urunAdet else "flow"))
     sl = [(t, PLAN_SURE) for t in iskTur]
     if urunAdet:
         sl = klip_seyrelt(sl, urunAdet)
@@ -345,8 +347,14 @@ def bolum_yaz(k: Path, ad: str, b, urun: str,
         yazi = oneriler[(i - 1) % len(oneriler)] if oneriler else "YAZI"
         vurgu = VURGU[(i - 1) % len(VURGU)]
         kamera = KAMERA[(i - 1) % len(KAMERA)]
-        satir.append(f"# {'-' * 64} {i}  {'F' if tur == 'flow' else ('A' if tur == 'anim' else 'R')}")
+        satir.append(f"# {'-' * 64} {i}  {'F' if tur == 'flow' else ('A' if tur == 'anim' else ('C' if tur == 'canli' else 'R'))}")
         satir.append(f"tur: {tur}")
+        if tur == "canli":
+            satir.append("# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)")
+            satir.append(f"yazi: {yazi}")
+            satir.append("prompt: — (canli sahne)")
+            satir.append("")
+            continue
         if tur == "anim":
             satir.append(f"# >>> URETIM YOK — tam ekran animasyon: {ANIM_TR[atur[i - 1]]} "
                          f"(icerigi promptlar/icerik.py)")

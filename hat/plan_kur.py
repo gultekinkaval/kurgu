@@ -73,7 +73,7 @@ DONGU_KLIPSIZ = [("resim", PLAN_SURE), ("flow", AI_SURE),
 SLOT_BASLIK = re.compile(r"^#\s*-+\s*(\d+)")
 
 # tur -> nominal slot boyu (saniye)
-NOMINAL = {"resim": PLAN_SURE, "klip": PLAN_SURE, "flow": AI_SURE, "anim": PLAN_SURE}   # anim: tam ekran animasyon (hat/iskelet.py)
+NOMINAL = {"resim": PLAN_SURE, "klip": PLAN_SURE, "flow": AI_SURE, "anim": PLAN_SURE, "canli": PLAN_SURE}   # anim: tam ekran animasyon (hat/iskelet.py)
 
 
 def slotlari_promptan(kayitlar: list[dict], sure: float
@@ -127,7 +127,8 @@ TUR_DOSYA = {
     "resim": ("gorsel", "p", ".png"),
     "klip":  ("klip",   "k", ".mp4"),
     "flow":  ("flow",   "f", ".mp4"),
-    "anim":  ("gorsel", "a", ".png"),   # dosyasi yok; iskelet.py arka resmi ve icerigi atar
+    "anim":  ("gorsel", "a", ".png"),
+    "canli": ("gorsel", "c", ".png"),   # Flow yerine canli urun sahnesi / ikinci aci (iskelet.py)   # dosyasi yok; iskelet.py arka resmi ve icerigi atar
 }
 
 
@@ -210,6 +211,9 @@ VURGU_BANT = {
     "rang": (4, 54, 6, 66), "unruhe": (4, 57, 6, 55), "garantie": (4, 57, 6, 61), "bewertung": (4, 57, 6, 62),
     # 08 Starthilfe (Starthilfe.tsx)
     "strichliste": (4, 66, 6, 62), "amperesalat": (4, 64, 6, 54), "hubraum": (4, 62, 6, 64), "ampvhub": (4, 49, 6, 47), "lumen": (4, 58, 6, 64), "ladestand": (4, 62, 6, 62), "kaelte": (4, 63, 6, 62), "whrechnung": (4, 49, 6, 65), "gewicht": (4, 62, 6, 62), "kabel": (4, 60, 6, 67), "zwoelfvolt": (4, 62, 6, 62), "fahrzeugschein": (4, 60, 6, 62),
+    # 10 Steckdose (Steckdose.tsx)
+    "wattgrenze": (4, 62, 6, 62), "standbyluecke": (4, 62, 6, 60), "appzaehler": (4, 64, 6, 60),
+    "doppeldose": (4, 60, 6, 60), "ampererechnung": (4, 58, 6, 66), "typenschild": (4, 60, 6, 62),
 }
 VURGU_BANT_VARSAYILAN = (12, 88, 14, 84)
 
@@ -608,7 +612,7 @@ def planlari_kur(kayitlar, hedefler, bas, bit, bolumAdi,
             "dizin": bolumAdi,
             "efekt": efekt,
             "onKlip": onKlip,
-            "klip": None if tur in ("resim", "anim") else f"{bolumAdi}/{k['dosya']}",
+            "klip": None if tur in ("resim", "anim", "canli") else f"{bolumAdi}/{k['dosya']}",
             "klipTuru": tur if tur != "resim" else None,
             "bas": round(t0, 2),
             "bit": round(t1, 2),

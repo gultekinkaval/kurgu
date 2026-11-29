@@ -11,6 +11,7 @@ Kullanim:
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -189,7 +190,11 @@ def main() -> int:
          "--image-format=jpeg", "--jpeg-quality=94",
          # 2026-11-27: varsayilan crf 18'de film grenine bit gidiyor, ilk kareden sonra
          # (I-kare -> P-kareler) goruntu belirgin yumusuyordu (09 hook, kullanici "girişte bulanıklık")
-         "--crf=13"],
+         # 2026-11-29: NVENC (GTX 1650) olculdu — 20 sn'de 155 -> 129 sn (%17 hizli), SSIM 0,993 (gozle ayni). crf NVENC'te gecmez -> bitrate.
+         *(os.environ.get("RENDER_EK", "--hardware-acceleration=if-possible --video-bitrate="
+                          + ("45M" if os.environ.get("RENDER_OLCEK") else "30M")).split()),
+         # RENDER_OLCEK=1.3333 -> 2560x1440 (kompozisyon 1920x1080 kalir, Remotion daha yuksek cozunurlukte cizer)
+         *([f"--scale={os.environ['RENDER_OLCEK']}"] if os.environ.get("RENDER_OLCEK") else [])],
         cwd=KOK / "animasyon", shell=True,
     )
     if r.returncode != 0:
