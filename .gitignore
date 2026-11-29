@@ -67,3 +67,7 @@ kit/araclar/
 !kit/ortak/
 !kit/ortak/*.mp4
 !kit/ortak/*
+
+# Kural belgeleri (rtf/docx genel olarak disarida, bu ikisi kural)
+!SCRIPT KURALLARI (YAZMADAN ÖNCE OKU).rtf
+!— METİN KONTROL LİSTESİ.docx
