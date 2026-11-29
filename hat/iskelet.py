@@ -104,6 +104,17 @@ def gecis_adi(sira: int, giris: str | None) -> str:
 
 
 # ---------------------------------------------------------------- plan.json
+def aydinlik(resim: str) -> float:
+    """Urun PNG'sinin (saydam olmayan kisim) ortalama parlakligi 0..1 — beyaz urun parlatilmasin diye (2026-11-29)."""
+    import cv2, numpy as np
+    f = Path(__file__).resolve().parent.parent / "animasyon" / "public" / resim
+    if not f.exists():
+        return 0.5
+    a = cv2.imdecode(np.fromfile(str(f), np.uint8), cv2.IMREAD_UNCHANGED)
+    m = a[:, :, 3] > 128 if a.ndim == 3 and a.shape[2] == 4 else np.ones(a.shape[:2], bool)
+    return round(float(cv2.cvtColor(a[:, :, :3], cv2.COLOR_BGR2GRAY)[m].mean()) / 255, 2)
+
+
 def bolum_bul(d: dict, B: str) -> dict:
     return [x for x in d["bolumler"] if (x["tur"] == "final" if B == "final"
             else (x["tur"] == "part" and f"part{x.get('no')}" == B))][0]
@@ -203,6 +214,7 @@ def uygula(k: Path, B: str) -> int:
     modlar = [0, 1, 2, 3, 4, 5] if C.get("urun", {}).get("olcu") else [1, 2, 3, 4, 5]
     for j, p in enumerate([q for q in pl if (q.get("canli") or {}).get("tip") == "urun"]):
         p["canli"]["mod"] = modlar[j % len(modlar)]
+        p["canli"]["aydinlik"] = aydinlik(p["canli"]["urun"])
     # gecisler
     for s, g in enumerate(giris_listesi(len(pl))):
         pl[s].pop("giris", None)

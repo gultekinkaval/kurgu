@@ -427,7 +427,7 @@ export const PlanSahne: React.FC<{
           tip "ikinci": onceki resmin derinlik klibinden YAKIN PLAN ikinci aci (yaklasarak kayar) */}
       {(p as { canli?: { tip: string } }).canli && (() => {
         const cv = (p as { canli: { tip: string; klip?: string; nx?: number; ny?: number; z?: number } & Partial<UrunCanliOz> }).canli;
-        if (cv.tip === "urun") return <AbsoluteFill><UrunCanli urun={cv.urun!} arka={cv.arka!} oran={cv.oran ?? 1} cagrilar={cv.cagrilar ?? []} panel={cv.panel} mod={cv.mod} olcu={cv.olcu} /></AbsoluteFill>;
+        if (cv.tip === "urun") return <AbsoluteFill><UrunCanli urun={cv.urun!} arka={cv.arka!} oran={cv.oran ?? 1} cagrilar={cv.cagrilar ?? []} panel={cv.panel} mod={cv.mod} olcu={cv.olcu} aydinlik={cv.aydinlik} /></AbsoluteFill>;
         const t = frame / Math.max(1, durationInFrames), z = (cv.z ?? 1.7) + 0.18 * t;
         const ox = (cv.nx ?? 0.5) * 100, oy = (cv.ny ?? 0.6) * 100;
         const kayX = (sira % 2 ? 1 : -1) * (t - 0.5) * 3;

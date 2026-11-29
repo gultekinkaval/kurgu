@@ -15,9 +15,14 @@ const KONTUR = "drop-shadow(0 0 1px rgba(0,0,0,1)) drop-shadow(0 0 2px rgba(0,0,
 const F = "Archivo, Arial, sans-serif";
 
 export type CanliCagri = { metin: string; alt?: string; deger?: number; birim?: string };
-export type UrunCanliOz = { urun: string; arka: string; oran: number; isik?: string; cagrilar: CanliCagri[]; panel?: { baslik: string; deger: number; birim: string }; mod?: number; olcu?: [number, number] };
+export type UrunCanliOz = { urun: string; arka: string; oran: number; isik?: string; cagrilar: CanliCagri[]; panel?: { baslik: string; deger: number; birim: string }; mod?: number; olcu?: [number, number]; aydinlik?: number };
 
-export const UrunCanli: React.FC<UrunCanliOz> = ({ urun, arka, oran, isik = "120,200,255", cagrilar, panel, mod, olcu }) => {
+export const UrunCanli: React.FC<UrunCanliOz> = ({ urun, arka, oran, isik = "120,200,255", cagrilar, panel, mod, olcu, aydinlik = 0.5 }) => {
+  // 2026-11-29 "urunler cok parlamis belli olmuyor": beyaz urun (aydinlik>0.7) parlatilmaz, kenari koyu golgeyle ayrilir
+  const beyaz = aydinlik > 0.7, orta = aydinlik > 0.45;
+  const urunFiltre = beyaz
+    ? `brightness(0.9) contrast(1.15) drop-shadow(0 0 2px rgba(0,0,0,0.75)) drop-shadow(0 0 10px rgba(${isik},0.3)) drop-shadow(0 30px 40px rgba(0,0,0,0.7))`
+    : `brightness(${orta ? 1.12 : 1.35}) contrast(1.05) drop-shadow(0 0 18px rgba(${isik},0.55)) drop-shadow(0 30px 40px rgba(0,0,0,0.6))`;
   const f = useCurrentFrame(); const { width: W, height: H, durationInFrames: D } = useVideoConfig();
   const c = tema().vurgu;
   // kamera
@@ -70,8 +75,8 @@ export const UrunCanli: React.FC<UrunCanliOz> = ({ urun, arka, oran, isik = "120
           opacity: gir, transform: `translateX(${(1 - gir) * -260}px)` }}>
           <div style={{ position: "relative", width: "100%", height: "100%", transform: `rotateY(${ry}deg)`,
             WebkitMaskImage: `url(${staticFile(urun)})`, WebkitMaskSize: "contain", WebkitMaskRepeat: "no-repeat", WebkitMaskPosition: "center" }}>
-            <Img src={staticFile(urun)} style={{ width: "100%", height: "100%", objectFit: "contain", filter: `brightness(1.35) contrast(1.05) drop-shadow(0 0 18px rgba(${isik},0.55)) drop-shadow(0 30px 40px rgba(0,0,0,0.6))` }} />
-            <div style={{ position: "absolute", inset: 0, background: `linear-gradient(105deg, transparent ${suz - 12}%, rgba(255,255,255,0.55) ${suz}%, transparent ${suz + 12}%)`,
+            <Img src={staticFile(urun)} style={{ width: "100%", height: "100%", objectFit: "contain", filter: urunFiltre }} />
+            <div style={{ position: "absolute", inset: 0, background: `linear-gradient(105deg, transparent ${suz - 12}%, rgba(255,255,255,${beyaz ? 0.18 : 0.55}) ${suz}%, transparent ${suz + 12}%)`,
               mixBlendMode: "screen" }} />
           </div>
         </div>
