@@ -28,7 +28,7 @@ Yeni klasör/
 # --- bagimliliklar ve onbellek ---
 .venv/
 animasyon/node_modules/
-animasyon/public/
+animasyon/public/*
 animasyon/.kontrol-paket/
 __pycache__/
 *.pyc
@@ -40,10 +40,6 @@ __pycache__/
 *.mp3
 *.wav
 
-# --- kit icindeki hazir varliklar (degismiyor, buyuk) ---
-kit/ortak/*.mp4
-kit/ortak/*.jpg
-kit/ortak/*.png
 
 # Sabit test klibinin verisi (hat/test_klip.py) gitte durur
 !video/_test/
@@ -57,3 +53,17 @@ kit/ortak/*.png
 
 # Dis araclar (Real-ESRGAN exe ve modelleri, ~45 MB) - git disi
 kit/araclar/
+
+# --- KURULUM: sabit varliklar depoda kalir (2026-11-29) ---
+# Videoya ozel dosyalar silinir; bunlar her videoda kullanilir ve kaybolursa
+# yeniden kurmak zor. Fontlar, efekt sesleri, logo, intro, referans resim.
+!animasyon/public/fonts/
+!animasyon/public/sfx/
+!animasyon/public/*.ttf
+!animasyon/public/logo.png
+!animasyon/public/logo_kose.png
+!animasyon/public/intro_4sn.mp4
+!animasyon/public/sfx/*.wav
+!kit/ortak/
+!kit/ortak/*.mp4
+!kit/ortak/*

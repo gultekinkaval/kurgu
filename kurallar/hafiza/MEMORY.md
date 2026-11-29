@@ -1,0 +1,50 @@
+﻿- [Hızlı Başlatma açık](fast-startup-acik.md) — "Kapat" gerçek yeniden başlatma saymıyor, boot zamanını doğrula
+- [Yüz ve ses kullanıcının](kullanici-yuz-ses.md) — kel gözlüklü adam kullanıcının kendisi, ses kendi klonu; "küçük artılar" stratejisi
+- [Premium Vital kanalı](kanal-premium-vital.md) — 3. kanal, Almanca evde sağlık cihazları, 8-12 dk; 2026-11-21'de yeniden başlıyor
+- [Kanalın kazanan konusu](kanal-kazanan-konu.md) — trafiğin %87'si öneri akışından; kazandıran tema bağımsızlık ve tasarruf, ürün değil
+- [Almancanın yanına Türkçe](almanca-yanina-turkce.md) — kullanıcı Almanca bilmiyor, her Almanca metnin karşılığını yaz
+- [Ses–görüntü senkronu](ses-goruntu-senkronu.md) — plan süreleri aritmetikle veriliyor, kayma birikiyor; her bölümü teslimden önce ölç
+- [Script kuralları](script-kurallari.md) — yazmadan önce 3 dosya okunur; önce 4 hook, kullanıcı seçmeden script yok
+- [MiniMax sözdizimi](minimax-sozdizimi.md) — İngilizce scriptte `(chuckle)` ve `<#0.5#>` çalışır; köşeli parantez ve duygu etiketi çalışmaz
+- [Ürün seçim filtresi](urun-secim-filtresi.md) — önce linki alınabiliyor mu bak; "sık iade edilen" ürüne ortaklık linki yok
+- [Donma ölçümü](donma-olcumu.md) — kısa klip uzun slota konunca donuyor; ölçmeden hiçbir partı teslim etme
+- [Çalışma biçimi](calisma-bicimi.md) — onaylanan part git etiketiyle işaretlenir, bir daha dokunulmaz; söylenmeyeni yapma, tarif etme göster
+- [Heizjacke Auslese bitti](sonraki-video-almanca.md) — 04 yapıldı; sıradaki Auslese konusunu kullanıcıdan al
+- [Videoya özel animasyon](videoya-ozel-animasyon.md) — KURAL: her video kendi konusunu çizen animasyon alır, promt aşamasında planlanır
+- [Almanca video kuralları](almanca-video-kurallari.md) — 2 resim+1 video, ürün partında da ≥2 Flow (ikiye bölünür), hook 17-18 sn'de 2-3 yazı, taranmadan teslim yok
+- [Derinlik efekti açık](derinlik-efekti-acik.md) — "resim kendi içinde hareket" = adam/arka plan ayrı kayar; uzak çekimle göster, kapatma
+- [Flow insansız](flow-sadece-urun.md) — insanlı denendi, adam tutmadı; Flow'da insan yok, adam yalnız resimlerde
+- [Flow promptunda adam](flow-prompt-adam.md) — adamı tarif et, yüzü net ve referansla aynı iste; "yüzü görünmesin" deme; montu rengiyle yaz
+- [Sorumluluk: kurgu klasörü](sorumluluk-kurgu-klasoru.md) — yalnız kurgu içi; masaüstü kullanıcının, karışma
+- [Sil deyince hepsi](sil-deyince-hepsi.md) — eski videonun video, metin, prompt, resim, müzik, sesi dahil her şeyi sil; yalnız altyapı kalır
+- [Prompt değişikliği sohbete](prompt-degisikligi-sohbete.md) — düzeltilen promptun tam metni sohbete yazılır, dosyada bırakılmaz
+- [Script başka Claude'da](script-baska-claude.md) — hook/script burada yazılmaz; ürünleri ver, metni bekle
+- [Tip karıştırma](tip-karistirma.md) — bir videoda tek tip ürün; kanalda yapılmış konuyu başlıktan değil içerikten kontrol et
+- [Büyütme ve dekupaj](buyutme-dekupaj.md) — resimler Real-ESRGAN (hat/buyut.py), ürün dekupajı rembg+BiRefNet (hat/dekupe.py)
+- [Flow video iptal](flow-video-iptal.md) — iptal kalıcı değil; hook'a her zaman Flow videosu, part'larda ürün videosu yetiyorsa Flow yok
+- [Kapak formatı sabit](kapak-formati-sabit.md) — thumbnail görseli önerme; yalnız kapak yazısı (derdi/ürünü söyleyen) + başlık
+- [Ürün videosu boş kalmaz](urun-videosu-bos-kalmaz.md) — yazısız ürün videosunun üstüne de animasyon/yazı; klip planı boş bırakılmaz
+- [Bitince bildir](bitince-bildir.md) — bölüm teslim edilince videoyu ana ekrana gönder + bildirim at
+- [Ürün videosu mkv temizle](urun-videosu-mkv-temizle.md) — mkv önce 25 fps mp4; yoksa mci parçaları kısa çıkıp kare donuyor, kare say
+- [Yeni kanal: evcil hayvan](yeni-kanal-evcil-hayvan.md) — kedi odaklı Almanca kanal ölçüldü, rafa kondu; şimdilik Vital + Auslese
+- [Hatayı her yerde ara](hata-her-yerde-ara.md) — bildirilen hatayı tüm partlarda bul ve birlikte düzelt; tek kareyle yetinme
+- [Kapak+başlık veriyle](kapak-baslik-veriyle.md) — her videoda birlikte, aranan ifadeye bakarak; "Die 5 besten 2026" kalıbı yasak
+- [Ürün sahnesi dolu](urun-sahnesi-dolu.md) — sol üst animasyon + sağ alt yazı ya da üründen çıkan animasyon; boş dönen ürün yok
+- [Part başı ürün adı](part-basi-urun-adi.md) — her partın başında ürün adı büyük sinematik giriş yazısı, söylendiği anda
+- [Animasyon arkası boş](animasyon-arkasi-bos.md) — zemin/karaltı yok; belirginlik sıkı koyu kontur + kalın çizgi + parlak etiketten
+- [İmza cümlesi ekranda](imza-cumlesi-ekranda.md) — Auslese hook: imza cümlesi söylendiği anda ekranda şık yazı
+- [Üretici yazısı ve katmanlar](uretici-yazisi-katmanlar.md) — alt bant/abone/kutu/başlık üretici altyazısına binmesin; yanlış model parçaları çıkar; 08 betikleri şablon
+- [Yayın takvimi](yayin-takvimi.md) — iki günde bir Auslese kesin; aradaki günler sırayla Vital ve Tech
+- [Belgesel tarzı hedef](belgesel-tarzi-hedef.md) — TV belgeseli dili; sentetik geçiş sesi kötü; büyüteç, 3B panel, doküman alıntısı, film dokusu
+- [Her partta hepsi](her-partta-hepsi.md) — KURAL: ürün videosu, yazılı ürün sahnesi, büyüteçli Amazon kartı, galeri, ikili panel, ürün sayfası, tüm geçişler karışık
+- [Kapak rekoru: akü videosu](kapak-rekor-aku.md) — 08 Starthilfe kapak+başlığı %7,5 TO, kanal rekoru; kalıbı örnek al
+- [Video içi iskelet](video-ici-iskelet.md) — KURAL: galeri | resim→video→animasyon | galeri; sıralar hat/iskelet.py, denetim kalırsa render yok
+- [Hook videoyla başlar](hook-video-ile-baslar.md) — hook'un 1. planı Flow videosu; şaşalı, ilgi çeken giriş, resimle açılmaz
+- [Flow'da takma yok](flow-takma-hareketi-yok.md) — ürün şekil değiştiriyor/boş duvara takılıyor: zaten takılı başlat, prizi tarif et, 'rigid, never morph'
+- [Part part çalış](part-part-calis.md) — hepsini birden hazırlama; gelen partı uçtan uca bitir, düzeltmeyi sonraki parta taşı
+- [3B kurulu](uc-boyut-kurulu.md) — @remotion/three + three + fiber kuruldu, demo Steckdose3D.tsx; onaysız hatta ekleme
+- [Apify kurulu](apify-hatirlat.md) — anahtar .env'de, FREE 5 $/ay; sıradaki ürün bulma betiği, çekimden önce maliyet sor
+- [Flowsuz canlı sahne](flowsuz-canli-sahne.md) — part03'ten beri Flow yok; canlı ürün sahnesi (6 farklı ek hareket) + ikinci açı + rakam çarpması
+- [Her video yeni oturum](her-video-yeni-oturum.md) — yeni video/ürün yeni sohbette; önceki durum git etiketlerinden
+- [Vital 11 Inhalator](vital-11-inhalator.md) — Kompressor tipi, 5 ürün onaylı; link kontrolü ve metin bekleniyor
+- [GitHub yedeği](github-yedek.md) — gizli depo origin/ana bağlı; onaylı etiketten sonra push --tags
