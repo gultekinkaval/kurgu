@@ -52,7 +52,7 @@ export const KinetikYazi: React.FC<{ kelimeler: string[]; bas: number; aralik?: 
         const sw = interpolate(f, [i * aralik + 10, i * aralik + 30], [-30, 130], kl);
         return (<div key={i} style={{ overflow: "hidden", paddingBottom: 8 }}>
           <div style={{ fontFamily: F, fontVariationSettings: "'wght' 820, 'wdth' 68", fontSize: boy, lineHeight: 1,
-            letterSpacing: `${0.12 - 0.1 * u}em`, color: son ? tema().vurgu : "#fff", transform: `translateY(${(1 - u) * 105}%)`,
+            letterSpacing: `${0.12 - 0.1 * u}em`, color: son ? (tema().yazi ?? tema().vurgu) : "#fff", transform: `translateY(${(1 - u) * 105}%)`,
             textShadow: son ? `0 0 24px ${tema().vurgu}` : `0 0 18px rgba(${c},0.35)`,
             WebkitMaskImage: `linear-gradient(100deg, #000 ${sw - 12}%, rgba(0,0,0,0.75) ${sw}%, #000 ${sw + 12}%)` }}>{k}</div>
         </div>);
@@ -91,7 +91,7 @@ export const Buyutec: React.FC<{ src: string; nx: number; ny: number; etiket: st
       <div style={{ position: "absolute", top: ey - 70, [taraf > 0 ? "left" : "right"]: taraf > 0 ? ex + 76 : W - ex + 76, opacity: et,
         transform: `translateY(${(1 - et) * 16}px)`, filter: KONTUR, textAlign: taraf > 0 ? "left" : "right" }}>
         <div style={{ fontFamily: F, fontVariationSettings: "'wght' 820, 'wdth' 68", fontSize: 64, color: "#fff", lineHeight: 1 }}>{etiket}</div>
-        {alt && <div style={{ marginTop: 8, fontFamily: F, fontVariationSettings: "'wght' 650, 'wdth' 78", fontSize: 24, letterSpacing: "0.18em", color: tema().vurgu }}>{alt}</div>}
+        {alt && <div style={{ marginTop: 8, fontFamily: F, fontVariationSettings: "'wght' 650, 'wdth' 78", fontSize: 24, letterSpacing: "0.18em", color: (tema().yazi ?? tema().vurgu) }}>{alt}</div>}
       </div>
     </AbsoluteFill>);
 };

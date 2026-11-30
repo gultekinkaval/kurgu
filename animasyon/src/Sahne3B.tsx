@@ -108,7 +108,7 @@ const Etiket: React.FC<{ ust?: string; alt?: string; op: number; renk?: string; 
   <div style={{ position: "absolute", top: "11%", [sag ? "right" : "left"]: "6%", opacity: op, transform: `translateY(${(1 - op) * 14}px)`,
     filter: "drop-shadow(0 0 1px rgba(0,0,0,0.95)) drop-shadow(0 3px 10px rgba(0,0,0,0.8))", textAlign: sag ? "right" : "left" } as React.CSSProperties}>
     {ust && <div style={{ fontFamily: F, fontVariationSettings: "'wght' 820, 'wdth' 70", fontSize: 72, color: renk ?? "#fff", lineHeight: 1 }}>{ust}</div>}
-    {alt && <div style={{ marginTop: 10, fontFamily: F, fontVariationSettings: "'wght' 650, 'wdth' 78", fontSize: 26, letterSpacing: "0.16em", color: tema().vurgu }}>{alt}</div>}
+    {alt && <div style={{ marginTop: 10, fontFamily: F, fontVariationSettings: "'wght' 650, 'wdth' 78", fontSize: 26, letterSpacing: "0.16em", color: (tema().yazi ?? tema().vurgu) }}>{alt}</div>}
   </div>
 );
 
@@ -175,7 +175,7 @@ export const AsiriYuk3B: React.FC<{ urun: string; sinir: number; cihaz: number; 
     </Zemin>
     {/* sinir gostergesi */}
     <div style={{ position: "absolute", left: "6%", top: "10%", width: 640, filter: "drop-shadow(0 0 1px rgba(0,0,0,0.95)) drop-shadow(0 3px 10px rgba(0,0,0,0.8))" }}>
-      <div style={{ fontFamily: F, fontVariationSettings: "'wght' 700, 'wdth' 75", fontSize: 22, letterSpacing: "0.2em", color: tema().vurgu }}>
+      <div style={{ fontFamily: F, fontVariationSettings: "'wght' 700, 'wdth' 75", fontSize: 22, letterSpacing: "0.2em", color: (tema().yazi ?? tema().vurgu) }}>
         GRENZE {sayiDe(sinir)} W · {cihazAd}</div>
       <div style={{ position: "relative", height: 26, marginTop: 12, border: "1.5px solid rgba(255,255,255,0.6)", borderRadius: 4 }}>
         <div style={{ position: "absolute", left: 2, top: 2, bottom: 2, width: `${Math.min(99, (Math.min(yuk, cihaz) / Math.max(cihaz, sinir) / 1.12) * 100)}%`, background: renk, borderRadius: 3, boxShadow: `0 0 12px ${renk}` }} />
@@ -233,7 +233,7 @@ export const Boy3B: React.FC<{ secili?: string; etiket?: string; alt?: string }>
     <div style={{ position: "absolute", left: 0, right: 0, bottom: "14%", display: "flex", justifyContent: "center", gap: 46,
       filter: "drop-shadow(0 0 1px rgba(0,0,0,0.95)) drop-shadow(0 3px 10px rgba(0,0,0,0.8))", opacity: interpolate(f, [30, 44], [0, 1], kl) }}>
       {sira.map(k => <div key={k} style={{ textAlign: "center", fontFamily: F }}>
-        <div style={{ fontVariationSettings: "'wght' 800, 'wdth' 70", fontSize: 40, color: k === secili ? tema().vurgu : "#fff" }}>{String(PRIZLER[k].w).replace(".", ",")} cm</div>
+        <div style={{ fontVariationSettings: "'wght' 800, 'wdth' 70", fontSize: 40, color: k === secili ? (tema().yazi ?? tema().vurgu) : "#fff" }}>{String(PRIZLER[k].w).replace(".", ",")} cm</div>
         <div style={{ fontVariationSettings: "'wght' 650, 'wdth' 78", fontSize: 18, letterSpacing: "0.16em", color: "#ddd" }}>{PRIZLER[k].ad}</div></div>)}
     </div>
     <Etiket ust={etiket} alt={alt} op={interpolate(f, [12, 26], [0, 1], kl)} />

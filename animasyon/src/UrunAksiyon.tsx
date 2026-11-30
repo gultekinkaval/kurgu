@@ -60,7 +60,7 @@ const Etiket: React.FC<{ metin: string; alt?: string; u: number; f: number; tara
     <div style={{ fontFamily: "Archivo, Arial", fontVariationSettings: "'wght' 800, 'wdth' 68", fontSize: boyut, color: "#fff", lineHeight: 1,
       textShadow: `0 0 16px rgba(${tema().bantIsilti},0.5)` }}>{sayarak(metin, eoc(Math.min(1, u * 1.15)))}</div>
     {alt && <div style={{ marginTop: 8, fontFamily: "Archivo, Arial", fontVariationSettings: "'wght' 650, 'wdth' 75", fontSize: 22,
-      letterSpacing: "0.16em", color: tema().vurgu }}>{alt}</div>}
+      letterSpacing: "0.16em", color: (tema().yazi ?? tema().vurgu) }}>{alt}</div>}
     <div style={{ marginTop: 10, height: 3, width: 220 * eoc(u), marginLeft: taraf > 0 ? 0 : "auto", background: `linear-gradient(90deg, ${tema().vurgu}, rgba(255,255,255,0.9))`,
       boxShadow: `0 0 10px ${tema().vurgu}` }} />
     {u >= 1 && <div style={{ position: "relative", height: 0 }}><div style={{ position: "absolute", top: -6, width: 30, height: 9, borderRadius: 5,

@@ -66,6 +66,7 @@ export const OlcuKotasi: React.FC<{
   const f = frame - bas;
   if (f < 0 || f > sure) return null;
   const v = renk === "amber" || !VURGU[renk] ? tema().amber : VURGU[renk];
+  const vy = renk === "amber" || !VURGU[renk] ? (tema().yazi ?? v) : v;
 
   const ax = (a.x / 100) * w, ay = (a.y / 100) * h;
   const bx = (b.x / 100) * w, by = (b.y / 100) * h;
@@ -147,7 +148,7 @@ export const OlcuKotasi: React.FC<{
           {birim && <span style={{
             fontFamily: "Archivo, Arial, sans-serif",
             fontVariationSettings: ORTA, fontSize: 19,
-            letterSpacing: "0.08em", color: v,
+            letterSpacing: "0.08em", color: vy,
           }}>{birim}</span>}
         </div>
       </div>
@@ -173,6 +174,7 @@ export const VeriCubugu: React.FC<{
   const f = frame - bas;
   if (f < 0 || f > sure) return null;
   const v = renk === "amber" || !VURGU[renk] ? tema().amber : VURGU[renk];
+  const vy = renk === "amber" || !VURGU[renk] ? (tema().yazi ?? v) : v;
 
   const x = (yer.x / 100) * w, y = (yer.y / 100) * h;
   const A = (p: number, q: number, c: number, d: number) =>
@@ -220,7 +222,7 @@ export const VeriCubugu: React.FC<{
         {birim && <span style={{
           fontFamily: "Archivo, Arial, sans-serif",
           fontVariationSettings: ORTA, fontSize: 21,
-          letterSpacing: "0.07em", color: v,
+          letterSpacing: "0.07em", color: vy,
         }}>{birim}</span>}
       </div>
 
@@ -264,6 +266,7 @@ export const DetayKutusu: React.FC<{
   const f = frame - bas;
   if (f < 0 || f > sure) return null;
   const v = renk === "amber" || !VURGU[renk] ? tema().amber : VURGU[renk];
+  const vy = renk === "amber" || !VURGU[renk] ? (tema().yazi ?? v) : v;
 
   const ax = (hedef.x / 100) * w, ay = (hedef.y / 100) * h;
   const kx = Math.min(w - 48 - en, Math.max(48, (kutu.x / 100) * w));

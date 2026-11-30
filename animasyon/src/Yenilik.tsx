@@ -27,7 +27,7 @@ export const BuyukRakam: React.FC<{ metin: string; alt?: string; bas: number; su
         <div style={{ fontFamily: "Archivo, Arial", fontVariationSettings: "'wght' 850, 'wdth' 66", fontSize: 330, lineHeight: 0.9, color: "#fff",
           textShadow: `0 0 40px rgba(${c},0.6)` }}>{metin}</div>
         {alt && <div style={{ marginTop: 18, fontFamily: "Archivo, Arial", fontVariationSettings: "'wght' 650, 'wdth' 80", fontSize: 40,
-          letterSpacing: "0.3em", color: tema().vurgu }}>{alt}</div>}
+          letterSpacing: "0.3em", color: (tema().yazi ?? tema().vurgu) }}>{alt}</div>}
       </div>
     </AbsoluteFill>);
 };

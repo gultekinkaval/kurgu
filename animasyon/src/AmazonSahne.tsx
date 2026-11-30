@@ -58,7 +58,7 @@ export const AmazonKartBuyutec: React.FC<{ src: string; iw: number; ih: number; 
       </svg>
       <div style={{ position: "absolute", left: ex + 56, top: ey - 74, opacity: et, transform: `translateY(${(1 - et) * 16}px)`, filter: KONTUR }}>
         <div style={{ fontFamily: F, fontVariationSettings: "'wght' 830, 'wdth' 68", fontSize: 76, color: "#fff", lineHeight: 1 }}>{etiket}</div>
-        {alt && <div style={{ marginTop: 10, fontFamily: F, fontVariationSettings: "'wght' 650, 'wdth' 78", fontSize: 26, letterSpacing: "0.18em", color: tema().vurgu }}>{alt}</div>}
+        {alt && <div style={{ marginTop: 10, fontFamily: F, fontVariationSettings: "'wght' 650, 'wdth' 78", fontSize: 26, letterSpacing: "0.18em", color: (tema().yazi ?? tema().vurgu) }}>{alt}</div>}
       </div>
     </AbsoluteFill>);
 };

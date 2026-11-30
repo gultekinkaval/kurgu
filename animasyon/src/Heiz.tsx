@@ -30,6 +30,7 @@ const FONT = "Archivo, Arial, sans-serif";
 const E = Easing.bezier(0.16, 1, 0.3, 1);
 // amberRenk() artik temadan (tema.ts): Vital yesil, digerleri amber.
 const amberRenk = () => tema().amber;
+const yaziRenk = () => (tema().yazi ?? tema().amber);
 const SICAK = "rgba(255,120,40,0.98)";
 const SOLUK = "rgba(255,255,255,0.32)";
 const golge = "0 2px 10px rgba(0,0,0,0.9)";
@@ -73,7 +74,7 @@ const Zemin: React.FC<{ en: number; boy: number; op: number; children: React.Rea
   }}>{children}</div>
 );
 
-const Baslik: React.FC<{ t: string; renk?: string }> = ({ t, renk = amberRenk() }) => (
+const Baslik: React.FC<{ t: string; renk?: string }> = ({ t, renk = yaziRenk() }) => (
   <div style={{ fontFamily: FONT, fontVariationSettings: ALT, fontSize: 15,
     letterSpacing: "0.22em", color: renk, textShadow: golge, marginBottom: 12 }}>{t}</div>
 );
@@ -156,7 +157,7 @@ export const LaufzeitUhr: React.FC<{ yer: Nokta; parca: string[]; bas: number; s
               marginBottom: 12, opacity: A(i * 5, 8 + i * 5, 0, 1) }}>
               <div style={{ width: 92, fontFamily: FONT, fontVariationSettings: ALT,
                 fontSize: 15, letterSpacing: "0.16em", textShadow: golge,
-                color: i === 2 ? amberRenk() : "rgba(255,255,255,0.7)" }}>{ad}</div>
+                color: i === 2 ? yaziRenk() : "rgba(255,255,255,0.7)" }}>{ad}</div>
               <div style={{ width: 190, height: 16, background: "rgba(0,0,0,0.55)",
                 border: `1px ${bilinmez ? "dashed" : "solid"} rgba(255,255,255,0.3)` }}>
                 <div style={{ width: `${g * 100}%`, height: "100%",
@@ -216,12 +217,12 @@ export const Thermometer: React.FC<{ yer: Nokta; parca: string[]; bas: number; s
           <div>
             <div style={{ fontFamily: FONT, fontVariationSettings: SIKI, fontSize: 64,
               color: "rgba(255,255,255,0.98)", textShadow: golge, lineHeight: 1 }}>
-              {Math.round(deger)}<span style={{ fontSize: 30, color: amberRenk() }}>°C</span>
+              {Math.round(deger)}<span style={{ fontSize: 30, color: yaziRenk() }}>°C</span>
             </div>
             {st.map((t, i) => (
               <div key={i} style={{ fontFamily: FONT, fontVariationSettings: ALT, fontSize: 17,
                 letterSpacing: "0.14em", marginTop: i ? 6 : 16, textShadow: golge,
-                color: i === 2 ? amberRenk() : "rgba(255,255,255,0.75)", opacity: adim(i) }}>
+                color: i === 2 ? yaziRenk() : "rgba(255,255,255,0.75)", opacity: adim(i) }}>
                 STUFE {i + 1} · {t} °C
               </div>
             ))}
@@ -291,7 +292,7 @@ export const ZonenKarte: React.FC<{ yer: Nokta; parca: string[]; bas: number; su
               {Math.min(n, Math.floor(A(10, 10 + n * 4 + 8, 0, n + 0.99)))}
             </div>
             <div style={{ fontFamily: FONT, fontVariationSettings: ALT, fontSize: 17,
-              letterSpacing: "0.18em", color: amberRenk(), textShadow: golge }}>ZONEN</div>
+              letterSpacing: "0.18em", color: yaziRenk(), textShadow: golge }}>ZONEN</div>
             <div style={{ fontFamily: FONT, fontVariationSettings: ALT, fontSize: 15,
               letterSpacing: "0.14em", marginTop: 10, textShadow: golge,
               color: arme ? "rgba(126,235,170,0.98)" : "rgba(255,110,110,0.98)",
@@ -333,8 +334,8 @@ export const MahFalle: React.FC<{ yer: Nokta; parca: string[]; bas: number; sure
               <span style={{ fontVariationSettings: SIKI, fontSize: 40, color: "rgba(255,255,255,0.98)" }}>
                 {sayiYaz(mah)}</span>
               <span style={{ fontVariationSettings: ORTA, fontSize: 18, color: SOLUK }}>mAh</span>
-              <span style={{ fontVariationSettings: ORTA, fontSize: 30, color: amberRenk() }}>×</span>
-              <span style={{ fontVariationSettings: SIKI, fontSize: 40, color: amberRenk() }}>
+              <span style={{ fontVariationSettings: ORTA, fontSize: 30, color: yaziRenk() }}>×</span>
+              <span style={{ fontVariationSettings: SIKI, fontSize: 40, color: yaziRenk() }}>
                 {sayiYaz(volt.deger, volt.ondalik)}</span>
               <span style={{ fontVariationSettings: ORTA, fontSize: 18, color: SOLUK }}>V</span>
               <span style={{ fontVariationSettings: ORTA, fontSize: 30, color: "rgba(255,255,255,0.7)" }}>=</span>

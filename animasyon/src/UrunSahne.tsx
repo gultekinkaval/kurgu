@@ -167,7 +167,7 @@ const UrunSahneSade: React.FC<UrunSahneOz> = ({ urun, arka, yon = 1, boy = 0.55,
         <div style={{ fontFamily: "Archivo, Arial", fontVariationSettings: "'wght' 800, 'wdth' 68", fontSize: 58, color: "#fff", lineHeight: 1,
           textShadow: `0 0 14px rgba(${tema().bantIsilti},0.45)` }}>{etiket.metin}</div>
         {etiket.alt && <div style={{ marginTop: 8, fontFamily: "Archivo, Arial", fontVariationSettings: "'wght' 650, 'wdth' 75", fontSize: 22,
-          letterSpacing: "0.16em", color: tema().vurgu }}>{etiket.alt}</div>}
+          letterSpacing: "0.16em", color: (tema().yazi ?? tema().vurgu) }}>{etiket.alt}</div>}
       </div>
     </div>);
   })() : null;

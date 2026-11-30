@@ -240,7 +240,11 @@ const HEDEF_PUNTO = 80;
      Renk sirayla sari ve buz mavisi arasinda doner. */
   const kutuRenk = tema().vurgu;       // sari; cizgi de bu renk
   const kutuYazi = TARZ === "cizgili" ? "#ffffff"
-    : TARZ === "dolu" ? "rgba(14,14,14,0.98)" : "#ffffff";
+    : TARZ === "dolu" ? (tema().ad === "samsung" ? "#ffffff" : "rgba(14,14,14,0.98)")
+    : TARZ === "koseli" && tema().ad === "samsung" ? (tema().koyu ?? "rgb(20,40,160)") : "#ffffff";
+  /* SAMSUNG (2026-12-01, kullanici "karisik"): dolu kutu = Samsung koyu mavisi zemin + beyaz yazi;
+     koseli kutu = tersi, isiltili beyaz zemin + Samsung mavisi yazi; digerleri koyu kutu + beyaz yazi. */
+  const samsung = tema().ad === "samsung";
 
   /* Bu videoda KAPALI. Part 1 isiltili serif tarziyla render edildi ve
      kabul edildi; final kutulu olsaydi ayni video icinde iki ayri tarz
@@ -380,7 +384,7 @@ const HEDEF_PUNTO = 80;
             color: KUTULU ? kutuYazi : renk.yazi,
             // parilti harf harf veriliyor, asagida (span rengi).
             // PARLAK (2026-11-24): saf renk + hale, kullanicinin alt yazisi gibi
-            textShadow: KUTULU ? (TARZ === "dolu" ? "none"
+            textShadow: KUTULU ? (TARZ === "dolu" || (samsung && TARZ === "koseli") ? "none"
               : `0 0 1px rgba(0,0,0,0.95), 0 1px 3px rgba(0,0,0,0.9), 0 0 6px rgba(${tema().bantIsilti},0.75), 0 0 14px rgba(${tema().bantIsilti},0.35)`) : isima,
             lineHeight: 1.08,
             // kutu: koyu zemin + solda renkli cubuk
@@ -392,7 +396,8 @@ const HEDEF_PUNTO = 80;
                 ? { borderLeft: `6px solid ${kutuRenk}`,
                     padding: `${Math.round(punto * 0.17)}px ${Math.round(punto * 0.3)}px` }
                 : TARZ === "dolu"
-                ? { background: kutuRenk,
+                ? { background: samsung ? (tema().koyu ?? kutuRenk) : kutuRenk,
+                    ...(samsung ? { borderLeft: `6px solid ${kutuRenk}` } : {}),
                     padding: `${Math.round(punto * 0.15)}px ${Math.round(punto * 0.32)}px` }
                 : TARZ === "koseli"
                 ? (() => {
@@ -405,8 +410,9 @@ const HEDEF_PUNTO = 80;
                         g("right", "top", `${L}px`, `${K}px`), g("right", "top", `${K}px`, `${L}px`),
                         g("left", "bottom", `${L}px`, `${K}px`), g("left", "bottom", `${K}px`, `${L}px`),
                         g("right", "bottom", `${L}px`, `${K}px`), g("right", "bottom", `${K}px`, `${L}px`),
-                        "rgba(10,12,16,0.86)",
+                        samsung ? "rgba(250,252,255,0.95)" : "rgba(10,12,16,0.86)",
                       ].join(", "),
+                      ...(samsung ? { boxShadow: `0 0 ${Math.round(punto * 0.35)}px rgba(${tema().parilti},0.55)` } : {}),
                       padding: `${Math.round(punto * 0.2)}px ${Math.round(punto * 0.36)}px`,
                     };
                   })()
@@ -415,7 +421,7 @@ const HEDEF_PUNTO = 80;
                     const sw = Math.round(punto * 0.78);
                     return {
                       background:
-                        `repeating-linear-gradient(135deg, ${tema().ad === "vital" ? "rgb(60,235,150)" : "rgb(245,196,0)"} 0 ${Math.round(sw * 0.22)}px, ` +
+                        `repeating-linear-gradient(135deg, ${tema().ad === "vital" ? "rgb(60,235,150)" : tema().ad === "samsung" ? "rgb(33,137,255)" : "rgb(245,196,0)"} 0 ${Math.round(sw * 0.22)}px, ` +
                         `rgb(14,14,14) ${Math.round(sw * 0.22)}px ${Math.round(sw * 0.44)}px) ` +
                         `left center / ${sw}px 100% no-repeat, rgba(10,12,16,0.88)`,
                       padding: `${Math.round(punto * 0.17)}px ${Math.round(punto * 0.34)}px ` +

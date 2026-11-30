@@ -60,6 +60,7 @@ export const Karsilastirma: React.FC<{
   const { f, A, cik } = kademe(frame, bas, sure);
   if (f < 0 || f > sure) return null;
   const v = renk === "amber" || !VURGU[renk] ? tema().amber : VURGU[renk];
+  const vy = renk === "amber" || !VURGU[renk] ? (tema().yazi ?? v) : v;
   const x = (yer.x / 100) * w, y = (yer.y / 100) * h;
   const enBuyuk = Math.max(solDeger, sagDeger) || 1;
 
@@ -127,6 +128,7 @@ export const NumaraliListe: React.FC<{
   const { f, A, cik } = kademe(frame, bas, sure);
   if (f < 0 || f > sure) return null;
   const v = renk === "amber" || !VURGU[renk] ? tema().amber : VURGU[renk];
+  const vy = renk === "amber" || !VURGU[renk] ? (tema().yazi ?? v) : v;
   const x = (yer.x / 100) * w, y = (yer.y / 100) * h;
 
   return (
@@ -234,6 +236,7 @@ export const UyariSeridi: React.FC<{
   const { f, A, cik } = kademe(frame, bas, sure);
   if (f < 0 || f > sure) return null;
   const v = renk === "amber" || !VURGU[renk] ? tema().amber : VURGU[renk];
+  const vy = renk === "amber" || !VURGU[renk] ? (tema().yazi ?? v) : v;
   const x = (yer.x / 100) * w, y = (yer.y / 100) * h;
   const ac = A(0, 10, 0, 1);
   const yaziY = A(8, 15, 100, 0);
@@ -280,6 +283,7 @@ export const PuanYildiz: React.FC<{
   const { f, A, cik } = kademe(frame, bas, sure);
   if (f < 0 || f > sure) return null;
   const v = renk === "amber" || !VURGU[renk] ? tema().amber : VURGU[renk];
+  const vy = renk === "amber" || !VURGU[renk] ? (tema().yazi ?? v) : v;
   const x = (yer.x / 100) * w, y = (yer.y / 100) * h;
   const sayi = (puan * A(2, 22, 0, 1));
 

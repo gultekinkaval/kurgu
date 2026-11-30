@@ -1,0 +1,267 @@
+# PART02 — Galaxy Buds4 Pro
+# sure: 229.2 sn · 46 slot = 15 resim + 0 Flow plani + 0 urun videosu plani + 16 tam ekran animasyon
+# Flow uretimi: 0 adet (8 sn, ikiye bolunur) = 0 kredi
+# iskelet: GALERI | resim -> FLOW (iki yarisi ayri yerde) -> ANIMASYON ... | GALERI   (hat/iskelet.py)
+#
+# BU BIR TASLAKTIR. 'prompt:' satirlarindaki <<...>> kismini
+# sahneyi anlatacak sekilde sen doldur. Gerisi hazir.
+#
+# KIYAFET her resim promptunda AYNEN durur; cikarilirsa model
+# her karede baska kiyafet uyduruyor.
+
+# ---------------------------------------------------------------- 1  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Galeri (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 2  R
+tur: resim
+kamera: soldan
+yazi: ANY GALAXY, ANDROID 7.0 OR LATER
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. On the sofa, the man sits with a black wireless earbud in his ear, its flat gunmetal-silver metal blade stem pointing down along his jaw, holding a smartphone and looking at it doubtfully, a little worried. The man wears a dark grey knitted sweater over a white T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 3  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: AUTOMATIC — NO SETTING TO ENABLE
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 4  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Amazon karti (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 5  R
+tur: resim
+kamera: sagdan
+vurgu: ozel @hedef | <<videoya ozel animasyon: tip ve metin>>
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. At a desk, three different devices lie in front of the man: an older smartphone, a newer smartphone and a tablet, with the dark charcoal earbuds charging case (a rounded rectangular dark charcoal case with a clear, smoky transparent lid and a small round status light on its front) in the middle; he looks across them. The man wears a dark grey knitted sweater over a white T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 6  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: THE A SERIES
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 7  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Urun sahnesi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 8  R
+tur: resim
+kamera: soldan
+vurgu: egik 60,14 | <<BASLIK|AD:deger:birim;AD:deger:birim:*>>
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. On a crowded evening train, the man stands holding a pole with a black wireless earbud in his ear, its flat gunmetal-silver metal blade stem pointing down along his jaw, calm, the other passengers only blurred shapes. The man wears an olive-green casual jacket over a grey T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 9  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: ON A NON-SAMSUNG ANDROID PHONE
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 10  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Ikili panel (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 11  R
+tur: resim
+kamera: sagdan
+yazi: THE DRIVER
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. At home, the man holds the dark charcoal earbuds charging case (a rounded rectangular dark charcoal case with a clear, smoky transparent lid and a small round status light on its front) in one hand and a smartphone in the other at chest height and gives a confident nod. The man wears a dark grey knitted sweater over a white T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 12  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: WHO'S THIS PART FOR
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 13  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Amazon akisi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 14  R
+tur: resim
+kamera: soldan
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. On a busy city street at night with blurred traffic lights, the man walks with a black wireless earbud in his ear, its flat gunmetal-silver metal blade stem pointing down along his jaw, relaxed, a smartphone in his hand. The man wears an olive-green casual jacket over a grey T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 15  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: ANY GALAXY, ANDROID 7.0 OR LATER
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 16  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Urun sayfasi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 17  R
+tur: resim
+kamera: sagdan
+yazi: NON-SAMSUNG ANDROID: NOT AVAILABLE
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. At a table, two different smartphones lie side by side, one black and one plain white; the man points at the black one; the dark charcoal earbuds charging case (a rounded rectangular dark charcoal case with a clear, smoky transparent lid and a small round status light on its front) stands next to them. The man wears a dark grey knitted sweater over a white T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 18  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: WHAT YOU ACTUALLY HAVE
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 19  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Amazon karti (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 20  R
+tur: resim
+kamera: soldan
+vurgu: ozel @hedef | <<videoya ozel animasyon: tip ve metin>>
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. The man holds a plain smartphone of a different brand with a blank back in one hand and the dark charcoal earbuds charging case (a rounded rectangular dark charcoal case with a clear, smoky transparent lid and a small round status light on its front) in the other, contemplating them. The man wears a dark grey knitted sweater over a white T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 21  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: IT'S ALREADY RUNNING
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 22  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Urun sahnesi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 23  R
+tur: resim
+kamera: sagdan
+vurgu: egik 60,14 | <<BASLIK|AD:deger:birim;AD:deger:birim:*>>
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. In a living room, the man looks into the camera with a reassuring, warm smile, one hand on his chest; the dark charcoal earbuds charging case (a rounded rectangular dark charcoal case with a clear, smoky transparent lid and a small round status light on its front) stands on the table beside him. The man wears a dark grey knitted sweater over a white T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 24  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: THE DRIVER
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 25  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Ikili panel (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 26  R
+tur: resim
+kamera: soldan
+yazi: ONE LEFT
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. In an apartment building stairwell, the man stands on the steps with a black wireless earbud in his ear, its flat gunmetal-silver metal blade stem pointing down along his jaw, looking up the stairs, one hand on the railing. The man wears an olive-green casual jacket over a grey T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 27  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: SAMSUNG SEAMLESS CODEC (SSC)
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 28  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Amazon akisi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 29  R
+tur: resim
+kamera: sagdan
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. Close shot: the man holds one single earbud up between thumb and index finger against the light, studying its metal blade stem, impressed; the dark charcoal earbuds charging case (a rounded rectangular dark charcoal case with a clear, smoky transparent lid and a small round status light on its front) stands open on the table; there are only two earbuds in total: one is in his fingers and the case holds just the other single earbud, never two earbuds in the case. The man wears a dark grey knitted sweater over a white T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 30  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: NON-SAMSUNG ANDROID: NOT AVAILABLE
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 31  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Urun sayfasi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 32  R
+tur: resim
+kamera: soldan
+yazi: THE A SERIES
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. At a desk, the man leans back in his chair with a black wireless earbud in his ear, its flat gunmetal-silver metal blade stem pointing down along his jaw, nodding gently to music, content. The man wears a dark grey knitted sweater over a white T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 33  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: IT DOESN'T SIT UP THERE
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 34  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Amazon karti (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 35  R
+tur: resim
+kamera: sagdan
+vurgu: ozel @hedef | <<videoya ozel animasyon: tip ve metin>>
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. On the sofa, the man reads a blurred review on a tablet with a black wireless earbud in his ear, its flat gunmetal-silver metal blade stem pointing down along his jaw, frowning sceptically. The man wears a dark grey knitted sweater over a white T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 36  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: ON AN IPHONE
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 37  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Urun sahnesi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 38  R
+tur: resim
+kamera: soldan
+vurgu: egik 60,14 | <<BASLIK|AD:deger:birim;AD:deger:birim:*>>
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. By a window in the evening, the man looks out thoughtfully with a black wireless earbud in his ear, its flat gunmetal-silver metal blade stem pointing down along his jaw, a smartphone in his hand. The man wears a dark grey knitted sweater over a white T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 39  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: ONE LEFT
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 40  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Ikili panel (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 41  R
+tur: resim
+kamera: sagdan
+yazi: ANY GALAXY, ANDROID 7.0 OR LATER
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. At a table, the dark charcoal earbuds charging case (a rounded rectangular dark charcoal case with a clear, smoky transparent lid and a small round status light on its front) stands next to a different plain white earbuds case; the man's hand hovers between them, choosing. The man wears a dark grey knitted sweater over a white T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 42  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: AUTOMATIC — NO SETTING TO ENABLE
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 43  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Amazon akisi (icerigi promptlar/icerik.py)
+prompt: — (animasyon)
+
+# ---------------------------------------------------------------- 44  R
+tur: resim
+kamera: soldan
+prompt: Cinematic photograph with strong depth: wide-angle 24 mm lens, low camera angle, clear foreground, midground and background layers with a softly out-of-focus object in the foreground, strong leading lines, warm practical lights glowing against cool blue ambient light, an evening atmosphere, deep shadows, high contrast, volumetric light. On the sofa, the man sits with a black wireless earbud in his ear, its flat gunmetal-silver metal blade stem pointing down along his jaw, eyes closed, happily enjoying music, completely relaxed. The man wears a dark grey knitted sweater over a white T-shirt and dark blue jeans. One single continuous photograph filling the whole 16:9 frame: not a collage, not a split screen, no side-by-side panels, no inset or separate product photo; the product appears only inside the scene, in the man's hand or on a surface. Photoreal, cinematic, 16:9. The man is exactly the person in the first reference image: the same face, the same head shape, the same thin-rimmed rectangular glasses, mid-forties, completely bald, clean-shaven, average build; his face is clearly visible and sharp and must match the reference face exactly, not a similar-looking man. The earbuds and the case must be an exact replica of the product in the second reference image: identical silhouette, proportions, colours, metal blade stems, mesh grilles, transparent lid and status light; do not redesign, simplify or invent any feature. Any phone, tablet or laptop screen shows only a soft blurred glow of colour, no readable interface. Any other people are only blurred shapes far in the background. Absolutely no text, no labels, no letters, no numbers anywhere, and no added logos or stickers; the product keeps only its own printing exactly as in the reference.
+
+# ---------------------------------------------------------------- 45  C
+tur: canli
+# >>> URETIM YOK — canli urun sahnesi ya da resimden ikinci aci (Flow yerine)
+yazi: THE A SERIES
+prompt: — (canli sahne)
+
+# ---------------------------------------------------------------- 46  A
+tur: anim
+# >>> URETIM YOK — tam ekran animasyon: Galeri (icerigi promptlar/icerik.py)
+prompt: — (animasyon)

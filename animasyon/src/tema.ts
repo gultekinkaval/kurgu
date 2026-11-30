@@ -16,6 +16,8 @@ export type Tema = {
   bantA: string;      // alt bant seridi, koyu uc
   bantB: string;      // alt bant seridi, acik uc
   bantIsilti: string; // alt bant yazi halesi "r,g,b"
+  yazi?: string;      // panel/kart icindeki vurgulu YAZI rengi (yoksa vurgu)
+  koyu?: string;      // Samsung koyu mavisi: dolu kutu zemini, beyaz kutuda yazi
 };
 
 const SARI: Tema = {
@@ -38,10 +40,27 @@ const VITAL: Tema = {
   bantIsilti: "60,230,150",
 };
 
+/* Samsung urun videolari (12 Galaxy Buds, 2026-11-30): kullanici Samsung
+   videolarinda yazilari Samsung mavisi tonlari + isiltili beyazla yapiyordu. */
+const SAMSUNG: Tema = {
+  ad: "samsung",
+  vurgu: "rgba(33,137,255,0.98)",
+  amber: "rgba(110,185,255,0.98)",
+  parilti: "228,242,255",
+  bantA: "rgba(20,40,160,0.88)",
+  bantB: "rgba(90,170,255,1)",
+  bantIsilti: "70,150,255",
+  yazi: "rgba(245,250,255,0.98)",
+  koyu: "rgb(20,40,160)",
+};
+
 let simdiki: Tema = SARI;
 
 export const temaAyarla = (ad?: string) => {
-  simdiki = ad === "vital" ? VITAL : SARI;
+  simdiki = ad === "vital" ? VITAL : ad === "samsung" ? SAMSUNG : SARI;
 };
 
 export const tema = (): Tema => simdiki;
+
+/* Panel ve kart icindeki vurgulu yazinin rengi: Samsung'da beyaz, digerlerinde vurgu. */
+export const yaziRengi = (): string => simdiki.yazi ?? simdiki.vurgu;
