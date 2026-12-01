@@ -46,6 +46,13 @@ ne kadar süreceğini söyle — uzun sessizlikte render'a girdin sanıyor.
 **Render hızı (2026-12-01):** render.py varsayılan `--gl=angle` (Chrome ekran kartıyla çizer): test klibi
 52 → 31 sn, 3B sahneler dahil görüntü aynı. `--concurrency` 9/12 fark etmedi. Eski çizim gerekirse `RENDER_GL=swangle`.
 
+**Hazır çekim — `hat\stok.py` (2026-12-01, Pexels anahtarı durduruldu → Pixabay, anahtar .env PIXABAY_KEY):**
+`ara "<ingilizce kelimeler>"` → `uretim\stokday_pafta.jpg`; `kes partNN 3,7 --sure 2.5` ya da `kes partNN oto3`
+→ `stok\partNN.mp4…` (1920x1080, 25 fps, sessiz, kare sayısı yazılır). **Seçimi Claude yapar** (kullanıcı çoğu
+zaman PC başında değil): paftaya bakıp numara verir ya da otoN. Sayı serbest: 45–60 sn'de bir şartı alt sınır,
+konuşma gerçek bir şey anlattığında (yağmur, şehir, araba, mutfak…) daha sık konabilir. Aynı çekim bir videoda iki kez
+kullanılmaz (`kullanilan.json`). Pixabay şartı: arama 24 saat önbellekte (`.onbellek\pixabay`), toplu indirme yok.
+
 **Uzun işi arka plana al.** Efekt ve render 10-20 dakika sürer,
 `run_in_background` ile çalıştır. Kısa kontrol için `render.py --bas
 --bit` ile 3-15 saniyelik örnek çıkar, tam render bekleme.

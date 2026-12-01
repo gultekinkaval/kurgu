@@ -51,3 +51,4 @@
 - [Seslendirilmiş metne dokunma](seslendirilmis-metne-dokunma.md) — ses geldiyse metin düzeltmesi önerme, görüntüyü sese uydur
 - [Prompt hattı tuzakları](prompt-hat-tuzaklari.md) — prompt_doku --hepsi hook dosyalarını siler; ters tırnak partı bozar; eski tip adını yeni animasyona verme
 - [Ürün sayısı mantığı](urun-sayisi-mantigi.md) — kulaklık kulaktaysa kutu boş yazılır; parçanın yeri ve boş kalan yer her sahnede
+- [Hazır çekim Pixabay](hazir-cekim-pixabay.md) — hat/stok.py; seçimi Claude yapar (kullanıcı PC başında değil), sayı serbest

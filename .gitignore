@@ -76,3 +76,4 @@ kit/araclar/
 # Videoya ait metin/prompt/plan depoya girmez; yalniz sabit test klibi (video/_test) kalir.
 video/*
 !video/_test/
+.onbellek/
