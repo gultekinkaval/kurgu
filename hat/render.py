@@ -188,6 +188,9 @@ def main() -> int:
          "--props", props,
          "--frames", f"0-{kare - 1}",
          "--image-format=jpeg", "--jpeg-quality=94",
+         # 2026-12-01: --gl=angle (Chrome ekran kartiyla cizer) olculdu — test klibi 52 -> 31 sn (%40 hizli),
+         # 3B galeri/ikili dahil SSIM 0,987-0,995, fark yalniz rastgele film greni. Eski cizim icin RENDER_GL=swangle.
+         f"--gl={os.environ.get('RENDER_GL', 'angle')}",
          # 2026-11-27: varsayilan crf 18'de film grenine bit gidiyor, ilk kareden sonra
          # (I-kare -> P-kareler) goruntu belirgin yumusuyordu (09 hook, kullanici "girişte bulanıklık")
          # 2026-11-29: NVENC (GTX 1650) olculdu — 20 sn'de 155 -> 129 sn (%17 hizli), SSIM 0,993 (gozle ayni). crf NVENC'te gecmez -> bitrate.

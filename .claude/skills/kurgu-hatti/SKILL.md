@@ -43,6 +43,9 @@ gözünle bak.
 render başlatma. Uzun sürecek bir işe başlamadan önce ne yaptığını ve
 ne kadar süreceğini söyle — uzun sessizlikte render'a girdin sanıyor.
 
+**Render hızı (2026-12-01):** render.py varsayılan `--gl=angle` (Chrome ekran kartıyla çizer): test klibi
+52 → 31 sn, 3B sahneler dahil görüntü aynı. `--concurrency` 9/12 fark etmedi. Eski çizim gerekirse `RENDER_GL=swangle`.
+
 **Uzun işi arka plana al.** Efekt ve render 10-20 dakika sürer,
 `run_in_background` ile çalıştır. Kısa kontrol için `render.py --bas
 --bit` ile 3-15 saniyelik örnek çıkar, tam render bekleme.
