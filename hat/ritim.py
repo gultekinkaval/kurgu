@@ -34,7 +34,10 @@ yd = k / "urun_videosu_yazili.txt"
 klipYazili = yd.exists() and ad in yd.read_text(encoding="utf-8-sig").split()
 bosMu = lambda p: not (p.get("yazi") or {}).get("metin") and not p.get("vurgu") and p.get("klipTuru") != "anim"   # anim: tam ekran animasyon, dolu sayilir (iskelet.py)
 bos = lambda p: bosMu(p) and not (klipYazili and p.get("klipTuru") == "klip")
-mevcut = {(p.get("yazi") or {}).get("metin") for p in pl}
+# '!' isaretli (zorla oturan) prompt yazisi planda isaretsiz durur: karsilastirma normalize edilir (12 Galaxy Buds tekrari)
+nrm = lambda s: " ".join((s or "").lstrip("!").upper().split())
+yazilar = [(y or "").lstrip("!").strip() for y in yazilar]
+mevcut = {nrm((p.get("yazi") or {}).get("metin")) for p in pl} - {""}
 dolan = 0
 for i in range(len(pl)):
     # urun sahnesi (dekupe urun) de bos donmez (07 final'de iki tanesi bos kaldi)
@@ -42,14 +45,14 @@ for i in range(len(pl)):
                or (not klipYazili and pl[i].get("klipTuru") == "klip")))
     if zorunlu or (i > 0 and bos(pl[i]) and bos(pl[i - 1])):
         aday = yazilar[i] if i < len(yazilar) else ""
-        if not aday or aday in mevcut:
+        if not aday or nrm(aday) in mevcut:
             # komsu slotlardan kullanilmamis bir yazi
             for j in (i + 1, i - 1, i + 2, i - 2):
-                if 0 <= j < len(yazilar) and yazilar[j] and yazilar[j] not in mevcut:
+                if 0 <= j < len(yazilar) and yazilar[j] and nrm(yazilar[j]) not in mevcut:
                     aday = yazilar[j]; break
-        if aday and aday not in mevcut:
+        if aday and nrm(aday) not in mevcut:
             pl[i]["yazi"] = {"metin": aday}
-            mevcut.add(aday); dolan += 1
+            mevcut.add(nrm(aday)); dolan += 1
 kalan = sum(1 for i in range(1, len(pl)) if bos(pl[i]) and bos(pl[i - 1]))
 planYol.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
 print(f"{ad}: {dolan} bos plan dolduruldu, art arda bos kalan: {kalan}")

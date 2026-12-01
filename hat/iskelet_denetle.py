@@ -92,6 +92,24 @@ def denetle(k: Path, B: str) -> list[str]:
         for v in p.get("vurgu", []):
             if v["tip"] not in ust and v["tip"] not in ("cagri",):
                 H.append(f"{i + 1}. plan: '{v['tip']}' Video.tsx UST_TUR listesinde yok — EKRANA CIZILMEZ")
+    # PROMPTTAKI VURGU PLANDA VAR MI (12 Galaxy Buds part04: yeni "liste" animasyonu hattin eski "liste" tipiyle
+    # cakisti, plan_kur onu sessizce dusurdu, yerine yazi geldi). Prompt slotunda yazilan vurgu tipi, o slot
+    # animasyon plani degilse planda da olmali; yoksa ya tip adi cakisiyor ya plan_kur onu atiyor.
+    pyol = k / "promptlar" / f"{B}.txt"
+    if pyol.exists():
+        no = None
+        for s in pyol.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^#\s*-+\s*(\d+)", s)
+            if m:
+                no = int(m.group(1)); continue
+            m = re.match(r"^vurgu:\s*([a-z0-9]+)\s", s)
+            if m and no and no <= len(pl):
+                p = pl[no - 1]
+                if p.get("klipTuru") in ("anim", "urunsahne"):
+                    continue
+                if m.group(1) not in [v["tip"] for v in p.get("vurgu", [])]:
+                    H.append(f"{no}. plan: promptta '{m.group(1)}' var, planda YOK — tip adi baska bir tiple cakisiyor "
+                             f"ya da plan_kur dusuruyor (12'de 'liste' boyle kayboldu)")
     # urun sahnesi yazisiz kalmasin (hud -> cagrilar, digerleri -> etiket)
     for i, p in enumerate(pl):
         us = p.get("urunSahne") if p.get("klipTuru") == "urunsahne" else None
@@ -116,7 +134,7 @@ def denetle(k: Path, B: str) -> list[str]:
     # ayni yazi tekrar etmesin (10 final: "DEIN ZAHLER SAGT DIR WEITER NUR" uc kez geldi)
     gor = {}
     for i, p in enumerate(pl):
-        t = (p.get("yazi") or {}).get("metin")
+        t = " ".join(((p.get("yazi") or {}).get("metin") or "").lstrip("!").upper().split())
         if t:
             if t in gor:
                 H.append(f"{i + 1}. plan: yazi '{t}' {gor[t]}. planda da var — tekrar")

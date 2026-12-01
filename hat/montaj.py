@@ -168,8 +168,10 @@ def zamanla(k: Path, yalniz: str | None) -> int:
 
 
 # --------------------------------------------------------------------
-def plan(k: Path) -> int:
-    return 0 if calistir([PY, KOK / "hat" / "plan_kur.py", k], "plan kuruluyor") else 1
+def plan(k: Path, yalniz: str | None = None) -> int:
+    # --yalniz verilirse yalniz o bolum yeniden kurulur, digerleri korunur (plan_kur --bolum)
+    return 0 if calistir([PY, KOK / "hat" / "plan_kur.py", k] + (["--bolum", yalniz] if yalniz else []),
+                         "plan kuruluyor") else 1
 
 
 # --------------------------------------------------------------------
@@ -248,7 +250,7 @@ ASAMALAR = {
     "seslendir": seslendir,
     "zamanla": zamanla,
     "kelime": kelime,
-    "plan": lambda k, y: plan(k),
+    "plan": lambda k, y: plan(k, y),
     "senkron": senkron,
     "gorsel": lambda k, y: gorsel(k),
     "efekt": efekt,

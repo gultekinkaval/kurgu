@@ -8,6 +8,7 @@ kacinci saniyede basladigi burada hesaplanir.
 
 import re
 import subprocess
+import json
 import sys
 from pathlib import Path
 
@@ -774,8 +775,26 @@ def main() -> int:
         print("kullanim: plan_kur.py <video_klasoru>")
         return 1
     klasor = Path(sys.argv[1])
+    # --bolum partNN: yalniz o bolum yeniden kurulur, digerleri (kur.sh ile kurulmus iskelet/yazi/senkron,
+    # hook ayari) ESKI plan.json'dan aynen kalir. 12 Galaxy Buds'ta --yalniz yok sayiliyordu, her part
+    # kurulumu oncekileri siliyordu (2026-12-01).
+    yalniz = sys.argv[sys.argv.index("--bolum") + 1] if "--bolum" in sys.argv else None
     plan = kur(klasor)
     yol = klasor / "uretim" / "plan.json"
+    if yalniz and yol.exists():
+        eski = json.loads(yol.read_text(encoding="utf-8"))
+        ad = lambda b: f"part{b.get('no')}" if b.get("tur") == "part" and b.get("no") else b.get("tur")
+        yeni = {ad(b): b for b in plan["bolumler"]}
+        if yalniz not in yeni:
+            print(f"bolum yok: {yalniz}")
+            return 1
+        if [ad(b) for b in eski.get("bolumler", [])] == [ad(b) for b in plan["bolumler"]]:
+            eski["bolumler"] = [yeni[yalniz] if ad(b) == yalniz else b for b in eski["bolumler"]]
+            eski["video"] = plan["video"]
+            plan = eski
+            print(f"yalniz {yalniz} yeniden kuruldu; diger bolumler korundu")
+        else:
+            print("bolum listesi degismis (metin/ses degisti?) -> butun plan yeniden kuruldu")
     plan_yaz(yol, plan)
 
     print(f"\nYazildi: {yol}")

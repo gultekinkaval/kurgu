@@ -293,19 +293,25 @@ def prompt_yazilari(k: Path, B: str) -> dict:
 def bos_doldur(k: Path, b: dict, B: str) -> int:
     """KURAL (kullanici 2026-11-29: "bir suru resmi bos gecmissin"): resim/video plani BOS KALMAZ.
     Yazisi ve animasyonu olmayan plana o slotun prompt yazisi, yoksa kullanilmamis bir prompt yazisi konur."""
-    pl = b["planlar"]; yz = prompt_yazilari(k, B)
-    kullanilan = {(p.get("yazi") or {}).get("metin") for p in pl}
-    yedek = [t for _, t in sorted(yz.items()) if t not in kullanilan]
+    # 12 Galaxy Buds: prompttaki zorla-oturan yazi "!METIN", plandaki "METIN" -> ayni yazi farkli sanilip tekrar konuyordu.
+    # Karsilastirma '!' ve bosluk/harf buyuklugu atilarak yapilir; konan yaziya '!' tasinmaz.
+    nrm = lambda s: " ".join((s or "").lstrip("!").upper().split())
+    pl = b["planlar"]; yz = {i: (t or "").lstrip("!").strip() for i, t in prompt_yazilari(k, B).items()}
+    kullanilan = {nrm((p.get("yazi") or {}).get("metin")) for p in pl} - {""}
+    yedek = [t for _, t in sorted(yz.items()) if t and nrm(t) not in kullanilan]
     n = 0
     for i, p in enumerate(pl):
         if p.get("klipTuru") in ("anim", "urunsahne") or (p.get("canli") or {}).get("tip") == "urun" or p.get("vurgu") or (p.get("yazi") or {}).get("metin"):
             continue
         t = yz.get(i + 1)
-        if not t or t in kullanilan:
-            t = yedek.pop(0) if yedek else None
+        if not t or nrm(t) in kullanilan:
+            t = None
+            while yedek and t is None:
+                aday = yedek.pop(0)
+                t = aday if nrm(aday) not in kullanilan else None
         if not t:
             continue
-        kullanilan.add(t)
+        kullanilan.add(nrm(t))
         p["yazi"] = {"metin": t, "hareket": HAREKET[n % len(HAREKET)], "yer": "TL"}
         n += 1
     return n
