@@ -214,6 +214,12 @@ VURGU_BANT = {
     # 10 Steckdose (Steckdose.tsx)
     "wattgrenze": (4, 62, 6, 62), "standbyluecke": (4, 62, 6, 60), "appzaehler": (4, 64, 6, 60),
     "doppeldose": (4, 60, 6, 60), "ampererechnung": (4, 58, 6, 66), "typenschild": (4, 60, 6, 62),
+    # 11 Inhalator (Inhalator.tsx)
+    "maskenzaehler": (4, 60, 6, 62), "rangleiter": (4, 58, 6, 62), "schlauch": (4, 58, 6, 64),
+    "ausatemstopp": (4, 58, 6, 62), "nebelrate": (4, 62, 6, 56), "widerspruch": (4, 58, 6, 62),
+    # 12 Galaxy Buds (Buds.tsx) — paneller kadrajin ~yarisi genislikte
+    "zincir": (4, 50, 6, 60), "paket": (4, 50, 6, 62), "servis": (4, 51, 6, 60), "bescodec": (4, 48, 6, 64), "odatavani": (4, 52, 6, 58),
+    "gridugme": (4, 50, 6, 60), "menutasindi": (4, 50, 6, 60), "adimlar": (4, 50, 6, 60), "varsayilan": (4, 50, 6, 60), "rozet": (4, 50, 6, 60), "budsliste": (4, 50, 6, 60), "kapilar": (4, 50, 6, 60), "dipnot": (4, 50, 6, 60), "ikicihaz": (4, 50, 6, 60), "surumcizgisi": (4, 50, 6, 60), "taban": (4, 50, 6, 60), "ikisatir": (4, 50, 6, 60), "denklem": (4, 50, 6, 60), "uyarlamali": (4, 50, 6, 60), "merdiven": (4, 50, 6, 60), "hepacik": (4, 50, 6, 60), "ikiyollu": (4, 50, 6, 60), "donusum": (4, 50, 6, 60),
 }
 VURGU_BANT_VARSAYILAN = (12, 88, 14, 84)
 

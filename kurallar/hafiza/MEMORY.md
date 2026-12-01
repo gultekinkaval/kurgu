@@ -46,5 +46,8 @@
 - [Apify kurulu](apify-hatirlat.md) — anahtar .env'de, FREE 5 $/ay; sıradaki ürün bulma betiği, çekimden önce maliyet sor
 - [Flowsuz canlı sahne](flowsuz-canli-sahne.md) — part03'ten beri Flow yok; canlı ürün sahnesi (6 farklı ek hareket) + ikinci açı + rakam çarpması
 - [Her video yeni oturum](her-video-yeni-oturum.md) — yeni video/ürün yeni sohbette; önceki durum git etiketlerinden
-- [Vital 11 Inhalator](vital-11-inhalator.md) — Kompressor tipi, 5 ürün onaylı; link kontrolü ve metin bekleniyor
-- [GitHub yedeği](github-yedek.md) — gizli depo origin/ana bağlı; onaylı etiketten sonra push --tags
+- [Vital 11 Inhalator](vital-11-inhalator.md) — hepsi render/teslim edildi (onay bekliyor); canlı sahne modlar, temiz dekupe, eğik ≤3 satır dersleri
+- [GitHub yedeği](github-yedek.md) — yalnız sistem yedeği (kod, kurallar, kurulum); video/etiket/prompt yedeklenmez
+- [Seslendirilmiş metne dokunma](seslendirilmis-metne-dokunma.md) — ses geldiyse metin düzeltmesi önerme, görüntüyü sese uydur
+- [Prompt hattı tuzakları](prompt-hat-tuzaklari.md) — prompt_doku --hepsi hook dosyalarını siler; ters tırnak partı bozar; plan --yalniz bütün planı siler
+- [Ürün sayısı mantığı](urun-sayisi-mantigi.md) — kulaklık kulaktaysa kutu boş yazılır; parçanın yeri ve boş kalan yer her sahnede

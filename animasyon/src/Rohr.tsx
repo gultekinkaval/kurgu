@@ -13,6 +13,7 @@
  *   drehzahl    takometre ibresi 0 -> U/min ("?" = deger yok, ibre titrer)
  */
 import React from "react";
+import { yaziRengi } from "./tema";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { sayiOku, sayiYaz } from "./dil";
 import {
@@ -112,9 +113,9 @@ export const Panel: React.FC<{ en: number; boy: number; op: number; left: number
 
 export const Baslik: React.FC<{ t: string }> = ({ t }) => {
   const { stil } = React.useContext(StilCtx);
-  if (stil === "cizgi") return <div style={{ fontFamily: FONT, fontVariationSettings: "'wght' 700, 'wdth' 75", fontSize: 18, letterSpacing: "0.2em", color: vurgu(), textShadow: isilti(), marginBottom: 10 }}>{t}</div>;
-  if (stil === "ince") return <div style={{ fontFamily: FONT, fontWeight: 400, fontSize: 13, letterSpacing: "0.32em", color: vurgu(), textShadow: isilti(), marginBottom: 12 }}>{t}</div>;
-  if (stil === "vital") return <div style={{ fontFamily: FONT, fontVariationSettings: "'wght' 600, 'wdth' 72", fontSize: 15, letterSpacing: "0.22em", color: vurgu(), textShadow: isilti(), marginBottom: 10 }}>{t}</div>;
+  if (stil === "cizgi") return <div style={{ fontFamily: FONT, fontVariationSettings: "'wght' 700, 'wdth' 75", fontSize: 18, letterSpacing: "0.2em", color: yaziRengi(), textShadow: isilti(), marginBottom: 10 }}>{t}</div>;
+  if (stil === "ince") return <div style={{ fontFamily: FONT, fontWeight: 400, fontSize: 13, letterSpacing: "0.32em", color: yaziRengi(), textShadow: isilti(), marginBottom: 12 }}>{t}</div>;
+  if (stil === "vital") return <div style={{ fontFamily: FONT, fontVariationSettings: "'wght' 600, 'wdth' 72", fontSize: 15, letterSpacing: "0.22em", color: yaziRengi(), textShadow: isilti(), marginBottom: 10 }}>{t}</div>;
   return stil === "cam"
     ? <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 14, letterSpacing: "0.28em", color: "#ffffff", textShadow: isilti(), marginBottom: 10 }}>{t}</div>
     : <div style={{ fontFamily: MONO, fontSize: 13, letterSpacing: "0.22em", color: vurgu(), textShadow: isilti(), marginBottom: 10 }}>{"// " + t}</div>;

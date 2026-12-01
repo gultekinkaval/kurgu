@@ -21,6 +21,8 @@ import { rohrAnimasyon } from "./Rohr";
 import { pulsoxAnimasyon } from "./Pulsox";
 import { starthilfeAnimasyon, UrunAdi } from "./Starthilfe";
 import { steckdoseAnimasyon } from "./Steckdose";
+import { inhalatorAnimasyon } from "./Inhalator";
+import { budsAnimasyon } from "./Buds";
 import { UrunCanli, UrunCanliOz } from "./UrunCanli";
 import { BantSarici, belgeselAnimasyon, BolumSesleri, sesListesi } from "./Belgesel2";
 import { Buyutec, FilmDokusu, punch as punchOlcek } from "./Belgesel";
@@ -67,7 +69,12 @@ const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
                  // 08 Starthilfe (Starthilfe.tsx)
                  "strichliste", "amperesalat", "hubraum", "ampvhub", "lumen", "ladestand", "kaelte", "whrechnung", "gewicht", "kabel", "zwoelfvolt", "fahrzeugschein",
                  // 10 Steckdose (Steckdose.tsx) — 2026-11-29: listede olmadigi icin part01'de HIC CIZILMEDI
-                 "wattgrenze", "standbyluecke", "appzaehler", "doppeldose", "ampererechnung", "typenschild", "carpma"];
+                 "wattgrenze", "standbyluecke", "appzaehler", "doppeldose", "ampererechnung", "typenschild", "carpma",
+                 // 11 Inhalator (Inhalator.tsx)
+                 "maskenzaehler", "rangleiter", "schlauch", "ausatemstopp", "nebelrate", "widerspruch",
+                 // 12 Galaxy Buds (Buds.tsx)
+                 "zincir", "paket", "servis", "bescodec", "odatavani",
+                 "gridugme", "menutasindi", "adimlar", "varsayilan", "rozet", "budsliste", "kapilar", "dipnot", "ikicihaz", "surumcizgisi", "taban", "ikisatir", "denklem", "uyarlamali", "merdiven", "hepacik", "ikiyollu", "donusum"];
 
 /** Her vurgu tipinin varsayilan rengi. Planda "renk" verilirse o kullanilir. */
 const VARSAYILAN_RENK: Record<string, string> = {
@@ -867,6 +874,8 @@ export const PlanSahne: React.FC<{
             ?? pulsoxAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? starthilfeAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? steckdoseAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? inhalatorAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? budsAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? belgeselAnimasyon(v.tip, `u${i}`, parca, bas, s);
           if (hz) return hz;
         }

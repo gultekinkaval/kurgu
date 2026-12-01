@@ -211,7 +211,9 @@ def uygula(k: Path, B: str) -> int:
         p["gorsel"] = None; p["efekt"] = None; p["onKlip"] = None; p["klip"] = None
         ci += 1
     # ek hareket modlari plan SIRASIYLA dagitilir: art arda iki urun sahnesi ayni hareketi almasin
-    modlar = [0, 1, 2, 3, 4, 5] if C.get("urun", {}).get("olcu") else [1, 2, 3, 4, 5]
+    # 11 Inhalator (2026-11-30): kadran/telefon/kablo hareketleri Watt gosteriyor (10 priz icin yazildi). Elektrik disi
+    # urunlerde icerik "urun": {"modlar": [1, 5]} ile yalniz uygun hareketler secilir. Verilmezse eski davranis.
+    modlar = C.get("urun", {}).get("modlar") or ([0, 1, 2, 3, 4, 5] if C.get("urun", {}).get("olcu") else [1, 2, 3, 4, 5])
     for j, p in enumerate([q for q in pl if (q.get("canli") or {}).get("tip") == "urun"]):
         p["canli"]["mod"] = modlar[j % len(modlar)]
         p["canli"]["aydinlik"] = aydinlik(p["canli"]["urun"])
