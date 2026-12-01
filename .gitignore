@@ -71,3 +71,8 @@ kit/araclar/
 # Kural belgeleri (rtf/docx genel olarak disarida, bu ikisi kural)
 !SCRIPT KURALLARI (YAZMADAN ÖNCE OKU).rtf
 !— METİN KONTROL LİSTESİ.docx
+
+# --- video icerikleri (kullanici 2026-12-01: GitHub yalniz sistem yedegi) ---
+# Videoya ait metin/prompt/plan depoya girmez; yalniz sabit test klibi (video/_test) kalir.
+video/*
+!video/_test/
