@@ -18,3 +18,5 @@ Plan: kullanıcı apify.com hesabı açar, API anahtarı `.env`'e girer. Sonraki
 Ek (2026-11-29): Kullanıcı "beni en çok uğraştıran şeylerden biri ürün bulmaydı" dedi — öncelik ÜRÜN SEÇİMİ. Akış: ürün türü kararı → amazon.de arama/kategori → ilk 50–100 ürün tablosu (link, ASIN, fiyat, yıldız, yorum sayısı, "geçen ay X+", bestseller sırası, rozet) → "sık iade edilen" ve linki alınamayanlar ayıklanır → en çok satan / en yüksek puan / birleşik puan sıralı kısa liste + ortaklık etiketli linkler. Ücretsiz yedek: tarayıcıda Amazon Bestseller ilk 100.
 
 KURULDU (2026-11-29): APIFY_TOKEN kurgu/.env içinde (git dışı, doğrulandı), FREE plan, aylık 5 $ kredi. Sıradaki: ürün bulma betiği — ilk Auslese konusunda dene, çekimden önce maliyet söyle.
+
+BETİK HAZIR (2026-12-01): `hat/amazon_veri.py` (aktör junglee~amazon-crawler, PAY_PER_EVENT, FREE'de sonuç başı 0,005 $; 50 ürünlük arama ~0,25 $). `--onay` olmadan yalnız maliyet yazar. Gerçek çekim henüz denenmedi — ilk ürün araştırmasında kullanıcı onayıyla dene.

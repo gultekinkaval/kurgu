@@ -1,6 +1,6 @@
 ---
 name: prompt-hat-tuzaklari
-description: prompt_doku --hepsi hook dosyalarını siler; Sol Alt ters tırnağı partı bozar; plan --yalniz bütün planı baştan kurar
+description: prompt_doku --hepsi hook dosyalarını siler; Sol Alt ters tırnağı partı bozar; eski tip adını yeni animasyona verme
 metadata:
   node_type: memory
   type: project
@@ -15,4 +15,6 @@ metadata:
 **Why:** Hook promptları bir kez kayboldu, yeniden yazıldı.
 **How to apply:** metin.txt'yi kaydettikten sonra ters tırnak temizle; prompt_doku'yu part part çalıştır. İlgili: [[script-baska-claude]], [[hook-video-ile-baslar]].
 
-- `montaj.py <klasör> plan --yalniz partNN` **--yalniz'i yok sayar, bütün plan.json'u baştan kurar**: önceki partların kur.sh sonuçları (iskelet, yazı, senkron) ve hook ayarı silinir. Plan bir kez kurulur, sonra her part `bash hat/kur.sh` ile sırayla kurulur (12'de `promptlar/kur12_hepsi.sh`). Render plan.json'dan okur: bir partı render etmeden önce planı yeniden kurma.
+- (DÜZELTİLDİ 2026-12-01: plan_kur --bolum; artık --yalniz yalnız o bölümü kurar, diğerlerini korur; bölüm listesi değişmişse yine hepsini kurar.) Eskiden `montaj.py <klasör> plan --yalniz partNN` **bütün plan.json'u baştan kuruyordu**: önceki partların kur.sh sonuçları (iskelet, yazı, senkron) ve hook ayarı silinir. Plan bir kez kurulur, sonra her part `bash hat/kur.sh` ile sırayla kurulur (12'de `promptlar/kur12_hepsi.sh`). Render plan.json'dan okur: bir partı render etmeden önce planı yeniden kurma.
+
+- Yeni animasyon tipine hattaki eski bir tipin adını verme (12'de `liste` plan_kur'un GOSTEREN kümesindeydi, sessizce düştü). `iskelet_denetle.py` artık promptta olup planda olmayan vurguyu yakalar. Boş plan doldurma `!`'li yazıyı ayrı sanıp tekrar ediyordu, düzeltildi (2026-12-01).

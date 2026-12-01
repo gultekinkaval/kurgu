@@ -102,6 +102,18 @@ bulanık resmi kırpmak gerekirse `hat\buyut.py GİRİŞ ÇIKIŞ --kirp w:h:x:y`
 (kaynak pikseliyle) — önce kırpar, sonra büyütür. Araç
 `kit\araclar\realesrgan\` içinde (git dışı); yoksa betik lanczos'a düşer.
 
+**Ürün videosu parça seçimi (2026-12-01):** `hat\urun_parca_sec.py <klasör> tara` urun_ham\ içindeki
+videolarda sahne kesimini, yazılı kareyi (üretici başlığı, etiket) ve siyah kareyi bulur, temiz 4 sn adayları
+numaralı paftaya basar (`uretim\parca_secim\aday_pafta.jpg`). Paftaya bakıp yanlış modeli/başka ürünü ayır,
+sonra `... kes partNN 3,7,12` seçilenleri o sırayla urun_ham\partNN\01.mp4… olarak keser, ardından klip_bol.
+
+**Amazon verisi (Apify, 2026-12-01):** `hat\amazon_veri.py <klasör> urun <ASIN…>` ya da `ara "sorgu" --adet 50`.
+`--onay` verilmeden çekim YAPMAZ, maliyeti yazar (FREE: sonuç başı 0,005 $). Maliyeti söyle, onay al, sonra
+`--onay`. Çıktı `uretim\amazon\*.md`: fiyat, yıldız, yorum, "geçen ay", bestseller — Amazon kartı/ürün sayfası buradan.
+
+**Plan tek bölüm (2026-12-01):** `montaj.py <klasör> plan --yalniz partNN` artık yalnız o bölümü yeniden kurar,
+diğer bölümlerin kur.sh sonuçlarını korur (eskiden bütün planı baştan kurup öncekileri siliyordu).
+
 **Ürün dekupajı:** `hat\dekupe.py` (rembg + BiRefNet, ~9 sn/resim) ürün
 fotoğrafının arka planını siler. Flow ürünü bozduğunda gerçek ürün
 fotoğrafı dekupe edilip kendi animasyonumuzda kullanılabilir.
