@@ -133,6 +133,17 @@ tarafına koyar.
 
 ## 3. Tarz kuralları
 
+### PROFESYONEL GÖRÜNÜM (KURAL, 2026-12-01 — kullanıcı 3 örnekten "2"yi seçti)
+
+Üç katman, her videoda varsayılan açık (`plan.video.gorunum`: "hafif" varsayılan, "guclu", "yok"):
+- **Renk eşitleme:** `yerlestir_toplu.py` her resmi `hat\renk_esitle.py` ile aynı ışığa/sıcaklığa çeker
+  (güç 0,7). Ham hali `gorsel\<bölüm>\_ham\`. Ürün dekupesi (şeffaf PNG) eşitlenmez.
+- **Ortak film tonu + doku** (`animasyon\src\Gorunum.tsx`, Video.tsx'e bağlı): sahnelerin üstü, yazıların altı;
+  gölgeler hafif soğuk, ışıklar sıcak, gren + vinyet, plan kesimlerinde geçen sıcak ışık sızması.
+- **Bölüm açılış kartı:** partın başındaki ürün adı yerine TV belgeseli kartı ("05", çizgi, ad, alt satır),
+  2,6 sn sonra sahneye açılır. İçerikte `"kart": False` verilirse eski ürün adı yazısı.
+Örnekler: `demo\gorunum_1/2/3.mp4`.
+
 ### SABİT İSKELET — ÖNCE BU (KURAL, 2026-11-28)
 
 Her partın sırası `hat/iskelet.py`'de, tek kaynak; elle dizme yok.

@@ -231,7 +231,8 @@ def uygula(k: Path, B: str) -> int:
     # urun adi: partin ilk planinda, soylendigi anda
     if B != "final" and C.get("ad"):
         b["katmanlar"] = [x for x in b["katmanlar"] if x["tip"] != "urunadi"]
-        b["katmanlar"].insert(0, {"tip": "urunadi", "metin": C["ad"], "bas": b["bas"] + 0.05, "sure": 3.6})
+        # kart: TV belgeseli bolum acilis karti (Video.tsx BolumKarti, 2026-12-01 kullanici "2"); icerikte "kart": False ile eski urun adi yazisi
+        b["katmanlar"].insert(0, {"tip": "urunadi", "metin": C["ad"], "bas": b["bas"] + 0.05, "sure": 3.6, "kart": C.get("kart", True)})
     # SAG KUTU (etiket katmani) tam ekran animasyon ve urun sahnesinde GIZLI: parcalara bolunur (part01: Amazon kartina ve urune bindi)
     anim_ar = sorted((p["bas"], p["bit"]) for p in pl if p.get("klipTuru") in ("anim", "urunsahne"))
     yeni = []

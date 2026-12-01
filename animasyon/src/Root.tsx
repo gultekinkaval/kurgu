@@ -21,6 +21,7 @@ import { StarthilfeDeneme } from "./Starthilfe";
 import { SteckdoseDeneme } from "./Steckdose";
 import { InhalatorDeneme } from "./Inhalator";
 import { BudsDeneme } from "./Buds";
+import { GorunumDeneme } from "./Gorunum";
 import { Steckdose3D } from "./Steckdose3D";
 import { Sahne3BDeneme, EvIci3B } from "./Sahne3B";
 import { UrunCanliDeneme, UrunCanliModlar } from "./UrunCanli";
@@ -49,6 +50,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Sahne3BDeneme" component={Sahne3BDeneme} durationInFrames={500} fps={25} width={1920} height={1080} />
       <Composition id="Steckdose3D" component={Steckdose3D} durationInFrames={250} fps={25} width={1920} height={1080} />
       <Composition id="SteckdoseDeneme" component={SteckdoseDeneme} durationInFrames={600} fps={25} width={1920} height={1080} />
+      <Composition id="GorunumDeneme" component={GorunumDeneme} durationInFrames={375} fps={25} width={1920} height={1080} defaultProps={{ varyant: 1 }} />
       <Composition id="BudsDeneme" component={BudsDeneme} durationInFrames={3120} fps={25} width={1920} height={1080} />
       <Composition id="InhalatorDeneme" component={InhalatorDeneme} durationInFrames={660} fps={25} width={1920} height={1080} />
       <Composition id="StarthilfeDeneme" component={StarthilfeDeneme} durationInFrames={1750} fps={25} width={1920} height={1080}

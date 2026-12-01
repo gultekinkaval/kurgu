@@ -148,6 +148,17 @@ def main() -> int:
             print(f"  {dosya.name:<40} -> {hedef.name}")
             continue
         bilgi = resim_yaz(dosya, hedef)
+        # RENK ESITLEME (2026-12-01, kullanici "2" secti): her resim ayni isik/sicakliga cekilir (hat/renk_esitle.py, guc 0,7).
+        # Ham hali gorsel/<bolum>/_ham/ altinda kalir; geri donmek icin oradan kopyala.
+        try:
+            from renk_esitle import esitle, oku, yaz
+            ham = hedef.parent / "_ham" / hedef.name
+            ham.parent.mkdir(exist_ok=True)
+            shutil.copy2(hedef, ham)
+            yaz(hedef, esitle(oku(ham)))
+            bilgi += " + renk"
+        except Exception as e:  # noqa: BLE001
+            bilgi += f" (renk esitlenemedi: {e})"
         print(f"  {dosya.name:<40} -> {hedef.name}   {bilgi}")
 
     # Flow videolari: ham klasore sirayla, klip_bol.py sonra boler

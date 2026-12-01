@@ -23,6 +23,7 @@ import { starthilfeAnimasyon, UrunAdi } from "./Starthilfe";
 import { steckdoseAnimasyon } from "./Steckdose";
 import { inhalatorAnimasyon } from "./Inhalator";
 import { budsAnimasyon } from "./Buds";
+import { BolumKarti, FilmDokusu2, GORUNUM, Renklendirme, renkFiltre } from "./Gorunum";
 import { UrunCanli, UrunCanliOz } from "./UrunCanli";
 import { BantSarici, belgeselAnimasyon, BolumSesleri, sesListesi } from "./Belgesel2";
 import { Buyutec, FilmDokusu, punch as punchOlcek } from "./Belgesel";
@@ -1040,11 +1041,19 @@ const KatmanCiz: React.FC<{ k: Katman; b: Bolum; fps: number }> = ({ k, b, fps }
     return <AboneOl bas={bas} sure={sure} olcek={0.82} />;
   }
   // 08: part basi buyuk urun adi girisi (kullanici: "afilli ama abartisiz")
+  if (k.tip === "urunadi" && (k as { kart?: boolean }).kart && b.no) {
+    // TV belgeseli bolum acilisi (2026-12-01): "05" + ad + rol/alt baslik; 2,6 sn sonra sahneye acilir
+    return <Sequence from={bas} durationInFrames={Math.round(2.6 * fps)}>
+      <BolumKarti no={String(b.no)} baslik={k.metin ?? b.urun ?? ""} alt={k.metin && b.urun && k.metin.toUpperCase() !== String(b.urun).toUpperCase() ? String(b.urun) : b.rol} sure={Math.round(2.6 * fps)} /></Sequence>;
+  }
   if (k.tip === "urunadi") {
     return <UrunAdi ad={k.metin ?? b.urun ?? ""} alt={(k as { alt?: string }).alt ?? b.rol} ust={(k as { ust?: number }).ust} bas={bas} sure={sure} />;   // alt: imza cumlesinin 2. satiri (10)
   }
   return null;
 };
+
+/* plan.video.gorunum: "hafif" (varsayilan, 2026-12-01 secildi) | "guclu" | "yok" */
+const gorunum = (plan: PlanDosyasi) => GORUNUM[(plan.video as { gorunum?: string }).gorunum ?? "hafif"] ?? GORUNUM.hafif;
 
 /* ---------------- koku ---------------- */
 
@@ -1076,6 +1085,8 @@ export const Video: React.FC<{ plan: PlanDosyasi; kaydir: number }> = ({ plan, k
               konuyordu — o gecis degil, gecis yoklugunun ortulmesiydi. */}
           {/* 3B panel gecisinde (takas) panellerin arkasi: koyu studyo zemini, yansima bunun ustunde gorunur */}
           <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, #2b2f36 0%, #111317 55%, #050607 100%)" }} />
+          {/* PROFESYONEL GORUNUM (2026-12-01, kullanici "2"): ortak film tonu sahnelerin USTUNE, yazilarin ALTINA */}
+          <AbsoluteFill style={{ filter: b.tur !== "intro" ? renkFiltre(gorunum(plan).renk) : undefined }}>
           <BantSarici b={b}>
           {b.planlar.map((p, pi) => (
             <Sequence key={pi} from={Math.round((p.bas - b.bas) * fps)}
@@ -1091,8 +1102,13 @@ export const Video: React.FC<{ plan: PlanDosyasi; kaydir: number }> = ({ plan, k
             </Sequence>
           ))}
           </BantSarici>
-          {/* belgesel film dokusu (gren + isik sizmasi), cok hafif */}
-          {b.tur !== "intro" && <FilmDokusu bant={0} sizma={0.6} />}
+          {b.tur !== "intro" && <Renklendirme g={gorunum(plan).renk} />}
+          </AbsoluteFill>
+          {/* film dokusu: gren, vinyet, plan kesimlerinde gecen sicak isik. gorunum "yok" ise eski hafif doku */}
+          {b.tur !== "intro" && (gorunum(plan).doku > 0
+            ? <FilmDokusu2 doz={gorunum(plan).doku} bant={gorunum(plan).bant}
+                           kesimler={b.planlar.slice(1).map(p => Math.round((p.bas - b.bas) * fps))} />
+            : <FilmDokusu bant={0} sizma={0.6} />)}
           <BolumSesleri liste={sesListesi(b as never, UST_TUR)} fps={fps} />
           {/* SAHNE YAZILARI — PLANDAN BAGIMSIZ KATMAN.
               Eskiden yazi planin icinde cizilirdi: her planin bir

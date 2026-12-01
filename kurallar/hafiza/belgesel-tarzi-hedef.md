@@ -19,3 +19,6 @@ Beğenilen/kabul: açılış "bum", çarpma sesiyle ani yakınlaşma, ekranı ka
 
 **Why:** Kanalı otomatik içerikten ayıracak kaliteyi belgesel diliyle görüyor.
 **How to apply:** Yeni efektleri belgesel diliyle tasarla: fotoğrafta detaya büyüteçle yakınlaşma + çizgiyle etiket, perspektifte (3B eğik) kayan veri panelleri, "laut Seite" alıntılarını kâğıt/doküman kartında fosforlu kalemle vurgulama (gerçek Amazon arayüzünü taklit etmeden), film dokusu (grain, ışık sızması, sinematik siyah bant), kinetik tipografi. Sentetik ses yerine profesyonel telifsiz efekt kütüphanesi (indirme için kullanıcıdan izin). Önce demo göster. İlgili: [[urun-sahnesi-dolu]], [[animasyon-arkasi-bos]].
+
+
+2026-12-01: Kullanıcı 3 örnekten **2 (hafif)** seçti: renk eşitleme (hat/renk_esitle.py, yerleştirmede), ortak film tonu (gölge soğuk/ışık sıcak), belirgin gren+vinyet+kesimde ışık sızması, part başında bölüm açılış kartı. Varsayılan açık (plan.video.gorunum = hafif). 3 (güçlü: sinematik bant + koyu ton) seçilmedi; yok/güçlü yalnız istenirse.

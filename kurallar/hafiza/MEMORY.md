@@ -35,7 +35,7 @@
 - [İmza cümlesi ekranda](imza-cumlesi-ekranda.md) — Auslese hook: imza cümlesi söylendiği anda ekranda şık yazı
 - [Üretici yazısı ve katmanlar](uretici-yazisi-katmanlar.md) — alt bant/abone/kutu/başlık üretici altyazısına binmesin; yanlış model parçaları çıkar; 08 betikleri şablon
 - [Yayın takvimi](yayin-takvimi.md) — iki günde bir Auslese kesin; aradaki günler sırayla Vital ve Tech
-- [Belgesel tarzı hedef](belgesel-tarzi-hedef.md) — TV belgeseli dili; sentetik geçiş sesi kötü; büyüteç, 3B panel, doküman alıntısı, film dokusu
+- [Belgesel tarzı hedef](belgesel-tarzi-hedef.md) — TV belgeseli dili; seçilen görünüm 2: renk eşitleme + film tonu/doku + bölüm kartı (varsayılan açık)
 - [Her partta hepsi](her-partta-hepsi.md) — KURAL: ürün videosu, yazılı ürün sahnesi, büyüteçli Amazon kartı, galeri, ikili panel, ürün sayfası, tüm geçişler karışık
 - [Kapak rekoru: akü videosu](kapak-rekor-aku.md) — 08 Starthilfe kapak+başlığı %7,5 TO, kanal rekoru; kalıbı örnek al
 - [Video içi iskelet](video-ici-iskelet.md) — KURAL: galeri | resim→video→animasyon | galeri; sıralar hat/iskelet.py, denetim kalırsa render yok
