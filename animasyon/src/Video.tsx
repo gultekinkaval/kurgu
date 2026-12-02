@@ -23,6 +23,7 @@ import { starthilfeAnimasyon, UrunAdi } from "./Starthilfe";
 import { steckdoseAnimasyon } from "./Steckdose";
 import { inhalatorAnimasyon } from "./Inhalator";
 import { budsAnimasyon } from "./Buds";
+import { badAnimasyon } from "./Bad";
 import { BolumKarti, FilmDokusu2, GORUNUM, Renklendirme, renkFiltre } from "./Gorunum";
 import { UrunCanli, UrunCanliOz } from "./UrunCanli";
 import { BantSarici, belgeselAnimasyon, BolumSesleri, sesListesi } from "./Belgesel2";
@@ -75,7 +76,9 @@ const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
                  "maskenzaehler", "rangleiter", "schlauch", "ausatemstopp", "nebelrate", "widerspruch",
                  // 12 Galaxy Buds (Buds.tsx)
                  "zincir", "paket", "servis", "bescodec", "odatavani",
-                 "gridugme", "menutasindi", "adimlar", "varsayilan", "rozet", "budsliste", "kapilar", "dipnot", "ikicihaz", "surumcizgisi", "taban", "ikisatir", "denklem", "uyarlamali", "merdiven", "hepacik", "ikiyollu", "donusum"];
+                 "gridugme", "menutasindi", "adimlar", "varsayilan", "rozet", "budsliste", "kapilar", "dipnot", "ikicihaz", "surumcizgisi", "taban", "ikisatir", "denklem", "uyarlamali", "merdiven", "hepacik", "ikiyollu", "donusum",
+                 // 13 Badheizkoerper (Bad.tsx)
+                 "wattflaeche", "bohrliste", "stromuhr", "wandlast", "badzonen", "massrechnung"];
 
 /** Her vurgu tipinin varsayilan rengi. Planda "renk" verilirse o kullanilir. */
 const VARSAYILAN_RENK: Record<string, string> = {
@@ -877,6 +880,7 @@ export const PlanSahne: React.FC<{
             ?? steckdoseAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? inhalatorAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? budsAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? badAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? belgeselAnimasyon(v.tip, `u${i}`, parca, bas, s);
           if (hz) return hz;
         }

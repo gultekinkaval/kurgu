@@ -88,6 +88,26 @@ def resim_yaz(kaynak: Path, hedef: Path) -> str:
     except (ValueError, IndexError):
         en = 0
     hedef.parent.mkdir(parents=True, exist_ok=True)
+    # 2026-12-01 (13 part05): Flow'dan 2K (2752) indirilen resim Flow'un KENDI buyutmesi, yumusak; "oldugu gibi"
+    # kopyalaninca efekt klibinde bulanik cikti, kullanici buldu. Buyuk gelen resim once 1376'ya indirilir,
+    # sonra Real-ESRGAN'dan gecer (eski 1K yoluyla ayni keskinlik).
+    if en and en >= EN - 100:
+        try:
+            from buyut import EXE, buyut
+            if EXE.exists():
+                ara = hedef.with_name(hedef.stem + "_1376.png")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(kaynak),
+                                "-vf", "scale=1376:768:flags=area", str(ara)], check=True)
+                buyut(ara, hedef)
+                ara.unlink(missing_ok=True)
+                # ESRGAN tek basina az fark etti (13 part05 karsilastirmasi); olculu keskinlestirme (sigma 1,4, guc 0,7)
+                # yuz/gozluk/kumasta gozle gorulur netlik verdi, kullanici bulaniklik sikayetinden sonra.
+                import cv2, numpy as np
+                r = cv2.imread(str(hedef)).astype(np.float32)
+                cv2.imwrite(str(hedef), np.clip(r + 0.7 * (r - cv2.GaussianBlur(r, (0, 0), 1.4)), 0, 255).astype(np.uint8))
+                return f"{en} -> 1376 -> {EN} (Real-ESRGAN + keskin, 2K yumusakligi)"
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! Real-ESRGAN olmadi ({e}), oldugu gibi")
     if en and en < EN - 100:
         try:
             from buyut import EXE, buyut

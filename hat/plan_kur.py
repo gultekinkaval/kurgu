@@ -221,6 +221,9 @@ VURGU_BANT = {
     # 12 Galaxy Buds (Buds.tsx) — paneller kadrajin ~yarisi genislikte
     "zincir": (4, 50, 6, 60), "paket": (4, 50, 6, 62), "servis": (4, 51, 6, 60), "bescodec": (4, 48, 6, 64), "odatavani": (4, 52, 6, 58),
     "gridugme": (4, 50, 6, 60), "menutasindi": (4, 50, 6, 60), "adimlar": (4, 50, 6, 60), "varsayilan": (4, 50, 6, 60), "rozet": (4, 50, 6, 60), "budsliste": (4, 50, 6, 60), "kapilar": (4, 50, 6, 60), "dipnot": (4, 50, 6, 60), "ikicihaz": (4, 50, 6, 60), "surumcizgisi": (4, 50, 6, 60), "taban": (4, 50, 6, 60), "ikisatir": (4, 50, 6, 60), "denklem": (4, 50, 6, 60), "uyarlamali": (4, 50, 6, 60), "merdiven": (4, 50, 6, 60), "hepacik": (4, 50, 6, 60), "ikiyollu": (4, 50, 6, 60), "donusum": (4, 50, 6, 60),
+    # 13 Badheizkoerper (Bad.tsx), paneller 520-640 px
+    "wattflaeche": (4, 62, 6, 60), "bohrliste": (4, 64, 6, 58), "stromuhr": (4, 64, 6, 62),
+    "wandlast": (4, 64, 6, 60), "badzonen": (4, 62, 6, 60), "massrechnung": (4, 62, 6, 58),
 }
 VURGU_BANT_VARSAYILAN = (12, 88, 14, 84)
 

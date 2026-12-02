@@ -453,7 +453,11 @@ def main() -> int:
         if a.bolum and a.bolum != ad:
             continue
         for p in b.get("planlar", []):
-            if not p.get("gorsel"):
+            # 2026-12-02 (13 part05): animasyon/urun sahnesi/klip planlari da onceki resmi "gorsel" olarak tasiyor;
+            # onlar da listeye girince AYNI klip paralel suereclerde iki kez uretilip dosya BOZULDU, render coktu.
+            if not p.get("gorsel") or p.get("klipTuru"):
+                continue
+            if any(x[0] == ad and x[1] == p["gorsel"] for x in isler):
                 continue
             isler.append((ad, p["gorsel"], p.get("kamera", "iceri"),
                           round(p["bit"] - p["bas"], 3)))
@@ -539,7 +543,7 @@ def plan_efekt_ac(k: Path, yalniz: str | None) -> None:
         if ad != yalniz:
             continue
         for p in b.get("planlar", []):
-            if not p.get("gorsel"):
+            if not p.get("gorsel") or p.get("klipTuru"):   # animasyon planinin arka plan resmine efekt ACILMAZ
                 continue
             kokAd = Path(p["gorsel"]).stem
             if (kok / ad / f"{kokAd}.mp4").exists():

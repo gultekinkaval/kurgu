@@ -127,7 +127,9 @@ export const AmazonAkisBuyutec: React.FC<{ resimler: string[]; sec: number; iw: 
       {capraz ? (
         <AbsoluteFill style={{ perspective: PP, perspectiveOrigin: "50% 40%" }}>
           <div style={{ position: "absolute", left: PL.x, top: PL.y, transformStyle: "preserve-3d", transform: `rotateY(-28deg) rotateX(6deg) translateX(${kay}px)` }}>
-            {resimler.map((r, i) => (
+            {/* 13 part05 (kullanici): secilen resim listenin sonundaysa sagda kart kalmiyor, akis sola kaydikca ekran BOS kaliyordu.
+                Kartlar iki yone DONGUYLE tekrar edilir: plan boyunca ekran dolu. */}
+            {Array.from({ length: resimler.length * 3 + 8 }, (_, j) => j - resimler.length - 4).map(i => ({ i, r: resimler[((i % resimler.length) + resimler.length) % resimler.length] })).map(({ i, r }) => (
               <div key={i} style={{ position: "absolute", left: i * GA, top: 0, width: GW, height: GH, borderRadius: 10, overflow: "hidden", background: "#fff",
                 opacity: i === sec ? 1 : 1 - 0.75 * one, filter: i === sec ? undefined : `blur(${one * 6}px)`,
                 boxShadow: "0 40px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.25)" }}>

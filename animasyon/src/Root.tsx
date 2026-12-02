@@ -19,6 +19,7 @@ import { RohrStilDeneme } from "./RohrStil";
 import { PulsoxDeneme } from "./Pulsox";
 import { StarthilfeDeneme } from "./Starthilfe";
 import { SteckdoseDeneme } from "./Steckdose";
+import { BadDeneme } from "./Bad";
 import { InhalatorDeneme } from "./Inhalator";
 import { BudsDeneme } from "./Buds";
 import { GorunumDeneme } from "./Gorunum";
@@ -49,6 +50,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EvIci3B" component={EvIci3B} durationInFrames={250} fps={25} width={1920} height={1080} />
       <Composition id="Sahne3BDeneme" component={Sahne3BDeneme} durationInFrames={500} fps={25} width={1920} height={1080} />
       <Composition id="Steckdose3D" component={Steckdose3D} durationInFrames={250} fps={25} width={1920} height={1080} />
+      <Composition id="BadDeneme" component={BadDeneme} durationInFrames={770} fps={25} width={1920} height={1080} />
       <Composition id="SteckdoseDeneme" component={SteckdoseDeneme} durationInFrames={600} fps={25} width={1920} height={1080} />
       <Composition id="GorunumDeneme" component={GorunumDeneme} durationInFrames={375} fps={25} width={1920} height={1080} defaultProps={{ varyant: 1 }} />
       <Composition id="BudsDeneme" component={BudsDeneme} durationInFrames={3120} fps={25} width={1920} height={1080} />
