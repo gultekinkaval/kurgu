@@ -224,6 +224,8 @@ VURGU_BANT = {
     # 13 Badheizkoerper (Bad.tsx), paneller 520-640 px
     "wattflaeche": (4, 62, 6, 60), "bohrliste": (4, 64, 6, 58), "stromuhr": (4, 64, 6, 62),
     "wandlast": (4, 64, 6, 60), "badzonen": (4, 62, 6, 60), "massrechnung": (4, 62, 6, 58),
+    # 3B oda isinma haritasi (Oda3D.tsx) tam ekran — nokta kullanilmaz
+    "oda3d": (0, 100, 0, 100),
 }
 VURGU_BANT_VARSAYILAN = (12, 88, 14, 84)
 

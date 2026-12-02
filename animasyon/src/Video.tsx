@@ -78,7 +78,9 @@ const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
                  "zincir", "paket", "servis", "bescodec", "odatavani",
                  "gridugme", "menutasindi", "adimlar", "varsayilan", "rozet", "budsliste", "kapilar", "dipnot", "ikicihaz", "surumcizgisi", "taban", "ikisatir", "denklem", "uyarlamali", "merdiven", "hepacik", "ikiyollu", "donusum",
                  // 13 Badheizkoerper (Bad.tsx)
-                 "wattflaeche", "bohrliste", "stromuhr", "wandlast", "badzonen", "massrechnung"];
+                 "wattflaeche", "bohrliste", "stromuhr", "wandlast", "badzonen", "massrechnung",
+                 // 3B sablon (Oda3D.tsx): tam ekran oda isinma haritasi
+                 "oda3d"];
 
 /** Her vurgu tipinin varsayilan rengi. Planda "renk" verilirse o kullanilir. */
 const VARSAYILAN_RENK: Record<string, string> = {

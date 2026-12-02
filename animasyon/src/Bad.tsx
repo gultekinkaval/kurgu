@@ -14,6 +14,7 @@ import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { sayiOku, sayiYaz } from "./dil";
 import { Alt, FONT, isilti, kademe, KIRMIZI, konum, Ozellik, Sar, vurgu } from "./Vital";
 import { Baslik, Buyuk, Panel, Stil, StilCtx } from "./Rohr";
+import { Oda3D } from "./Oda3D";
 
 const YESIL = "rgba(80,220,140,0.98)";
 const SICAK = "rgba(255,150,60,0.95)";
@@ -244,6 +245,11 @@ export const badAnimasyon = (tip: string, key: string, yer: { x: number; y: numb
   bas: number, sure: number, zorStil?: Stil): React.ReactElement | null => {
   const M: Record<string, React.FC<Ozellik>> = { wattflaeche: Wattflaeche, bohrliste: Bohrliste, stromuhr: Stromuhr,
     wandlast: Wandlast, badzonen: Badzonen, massrechnung: Massrechnung };
+  // 3B ODA ISINMA HARITASI (2026-12-02, kullanici onayladi): tam ekran 3B sahne, "watt|isinan m²|oda m²|etiket"
+  if (tip === "oda3d") {
+    const w = sayi(parca[0], 600);
+    return <Oda3D key={key} watt={w} isinan={sayi(parca[1], w / 100)} oda={sayi(parca[2], 6)} etiket={parca[3]} bas={bas} sure={sure} />;
+  }
   const C = M[tip];
   return C ? <StilCtx.Provider key={key} value={{ stil: zorStil ?? "cizgi", bas }}><C yer={yer} parca={parca} bas={bas} sure={sure} /></StilCtx.Provider> : null;
 };
