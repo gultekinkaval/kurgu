@@ -448,6 +448,14 @@ edilir, partları birleştirmeyi kullanıcı yapar.
 
 ---
 
+## 5b. Prompt kuralları (2026-12-02)
+
+Prompt yazmadan önce proje kökündeki `PROMPT KURALLARI (YAZMADAN ÖNCE OKU).md` okunur; bitince
+`— PROMPT KONTROL LİSTESİ.md` uygulanır ve `hat/prompt_denetle.py <klasör> --soz` çalıştırılır.
+"PROMPT DENETIMI KALDI" ise promptlar kullanıcıya verilmez. Ses geldiyse sahneler ÖNCE kelime zamanıyla
+(`montaj.py zamanla` + `kelime`) o slotta söylenen söze göre yazılır; 14'te tahmini saniyeyle dağıtılınca
+49 resmin 15'i sözle tutmadı, yazılar bir partta 3-4 kez tekrar etti.
+
 ## 6. Metin kuralları
 
 Script yazmadan önce proje kökündeki üç dosya okunur:

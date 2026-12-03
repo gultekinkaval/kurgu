@@ -224,6 +224,12 @@ VURGU_BANT = {
     # 13 Badheizkoerper (Bad.tsx), paneller 520-640 px
     "wattflaeche": (4, 62, 6, 60), "bohrliste": (4, 64, 6, 58), "stromuhr": (4, 64, 6, 62),
     "wandlast": (4, 64, 6, 60), "badzonen": (4, 62, 6, 60), "massrechnung": (4, 62, 6, 58),
+    # 14 Blutdruck (Blutdruck.tsx), paneller 560-640 px
+    "manschette": (4, 62, 6, 60), "zeitstempel": (4, 62, 6, 60), "mittelwert3": (4, 64, 6, 60), "gruppenliste": (4, 64, 6, 52),
+    "displayvergleich": (4, 62, 6, 58), "papierzaehler": (4, 64, 6, 58),
+    "ampelskala": (4, 64, 6, 60), "speicherfrage": (4, 62, 6, 58), "appgeneration": (4, 64, 6, 58),
+    "testurteil": (4, 64, 6, 58), "garantiejahre": (4, 64, 6, 58), "preisfaktor": (4, 64, 6, 58), "zettelapp": (4, 62, 6, 58),
+    "scanskala": (4, 62, 6, 58), "kaufzaehler": (4, 64, 6, 58), "messtipps": (4, 62, 6, 52),
     # 3B oda isinma haritasi (Oda3D.tsx) tam ekran — nokta kullanilmaz
     "oda3d": (0, 100, 0, 100),
 }
@@ -342,7 +348,9 @@ def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False,
               # belgesel (Belgesel2.tsx)
               "egik", "dokuman", "karar",
               # 08 Starthilfe
-              "strichliste", "amperesalat", "hubraum", "ampvhub", "lumen", "ladestand", "kaelte", "whrechnung", "gewicht", "kabel", "zwoelfvolt", "fahrzeugschein"}
+              "strichliste", "amperesalat", "hubraum", "ampvhub", "lumen", "ladestand", "kaelte", "whrechnung", "gewicht", "kabel", "zwoelfvolt", "fahrzeugschein",
+              # 14 Blutdruck (Blutdruck.tsx)
+              "manschette", "zeitstempel", "mittelwert3", "gruppenliste", "displayvergleich", "papierzaehler", "ampelskala", "speicherfrage", "appgeneration", "testurteil", "garantiejahre", "preisfaktor", "zettelapp", "scanskala", "kaufzaehler", "messtipps"}
     for i, p in enumerate(planlar):
         yazisi = bool(p.get("yazi") and p["yazi"].get("metin"))
         vurgusu = bool(p.get("vurgu"))

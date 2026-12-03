@@ -24,6 +24,7 @@ import { steckdoseAnimasyon } from "./Steckdose";
 import { inhalatorAnimasyon } from "./Inhalator";
 import { budsAnimasyon } from "./Buds";
 import { badAnimasyon } from "./Bad";
+import { blutdruckAnimasyon } from "./Blutdruck";
 import { BolumKarti, FilmDokusu2, GORUNUM, Renklendirme, renkFiltre } from "./Gorunum";
 import { UrunCanli, UrunCanliOz } from "./UrunCanli";
 import { BantSarici, belgeselAnimasyon, BolumSesleri, sesListesi } from "./Belgesel2";
@@ -79,6 +80,8 @@ const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
                  "gridugme", "menutasindi", "adimlar", "varsayilan", "rozet", "budsliste", "kapilar", "dipnot", "ikicihaz", "surumcizgisi", "taban", "ikisatir", "denklem", "uyarlamali", "merdiven", "hepacik", "ikiyollu", "donusum",
                  // 13 Badheizkoerper (Bad.tsx)
                  "wattflaeche", "bohrliste", "stromuhr", "wandlast", "badzonen", "massrechnung",
+                 // 14 Blutdruck (Blutdruck.tsx)
+                 "manschette", "zeitstempel", "mittelwert3", "gruppenliste", "displayvergleich", "papierzaehler", "ampelskala", "speicherfrage", "appgeneration", "testurteil", "garantiejahre", "preisfaktor", "zettelapp", "scanskala", "kaufzaehler", "messtipps",
                  // 3B sablon (Oda3D.tsx): tam ekran oda isinma haritasi
                  "oda3d"];
 
@@ -883,6 +886,7 @@ export const PlanSahne: React.FC<{
             ?? inhalatorAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? budsAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? badAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? blutdruckAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? belgeselAnimasyon(v.tip, `u${i}`, parca, bas, s);
           if (hz) return hz;
         }
