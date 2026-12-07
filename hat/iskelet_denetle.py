@@ -149,6 +149,19 @@ def denetle(k: Path, B: str) -> list[str]:
     for i, p in enumerate(pl):
         if (p.get("yazi") or {}).get("yer") in ("TR", "BR") and any(p["bas"] < e1 and p["bit"] > e0 for e0, e1 in et):
             H.append(f"{i + 1}. plan: yazi sagda, sag kutuyla cakisiyor")
+    # sag kutu (sag alt, x>~62 %, y>~64 %) acikken animasyon paneli sag-alta uzaniyor (17 part02: ladeforce 60,40 kutunun altina girdi)
+    for i, p in enumerate(pl):
+        if not any(p["bas"] < e1 and p["bit"] > e0 for e0, e1 in et):
+            continue
+        for v in p.get("vurgu", []):
+            for nx, ny in (v.get("noktalar") or [])[:1]:
+                if nx + 30 > 62 and ny + 33 > 64:
+                    H.append(f"{i + 1}. plan: '{v['tip']}' paneli ({nx:.0f},{ny:.0f}) sag kutuyla cakisiyor — yukari/sola al")
+    # abone dugmesi egik panelin ustune binmesin (17 final: "60 Mon." satiri dugmenin altinda kaldi)
+    ab = [(x["bas"], x["bas"] + x["sure"]) for x in b["katmanlar"] if x["tip"] == "abone"]
+    for i, p in enumerate(pl):
+        if any(v["tip"] == "egik" for v in p.get("vurgu", [])) and any(p["bas"] < e1 and p["bit"] > e0 for e0, e1 in ab):
+            H.append(f"{i + 1}. plan: abone dugmesi egik veri panelinin ustune biniyor")
     for i, p in enumerate(pl):
         cv = p.get("canli")
         if p.get("klipTuru") == "canli" and not cv:

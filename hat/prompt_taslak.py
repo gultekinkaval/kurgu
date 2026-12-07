@@ -78,7 +78,7 @@ def urun_plan_sayisi(k: Path, ad: str) -> int:
     return int(toplam // PARCA_SURE)
 
 
-def klip_seyrelt(sl: list[tuple[str, float]], kac: int
+def klip_seyrelt(sl: list[tuple[str, float]], kac: int, yedek: str = "flow"
                  ) -> list[tuple[str, float]]:
     """Fazla 'klip' slotlarini FLOW'a cevirir; kalanlar ESIT araliklarla.
 
@@ -99,7 +99,7 @@ def klip_seyrelt(sl: list[tuple[str, float]], kac: int
         adim = len(yerler) / kac
         tutulan = {yerler[min(len(yerler) - 1, int(i * adim))]
                    for i in range(kac)}
-    return [("flow", b) if (t == "klip" and i not in tutulan) else (t, b)
+    return [(yedek, b) if (t == "klip" and i not in tutulan) else (t, b)
             for i, (t, b) in enumerate(sl)]
 
 KAMERA = ["iceri", "soldan", "disari", "yukari", "sagdan", "yanlamasina"]
@@ -313,10 +313,13 @@ def bolum_yaz(k: Path, ad: str, b, urun: str,
     from iskelet import slot_dizisi, anim_turleri, resim_turleri, TR as ANIM_TR
     import os
     # FLOWSUZ (kullanici 2026-11-29): video yerleri uretilmez; canli urun sahnesi / resimden ikinci aci (iskelet doldurur)
-    iskTur = slot_dizisi(sure, "canli" if os.environ.get("FLOWSUZ") == "1" else ("klip" if urunAdet else "flow"))
+    # FLOWSUZ + urun videosu (16 Galaxy Watch, kullanici "urun videolarini bol bol koy"): video yerleri once
+    # urun videosu, artakalan canli sahne (Flow degil).
+    flowsuz = os.environ.get("FLOWSUZ") == "1"
+    iskTur = slot_dizisi(sure, "klip" if urunAdet else ("canli" if flowsuz else "flow"))
     sl = [(t, PLAN_SURE) for t in iskTur]
     if urunAdet:
-        sl = klip_seyrelt(sl, urunAdet)
+        sl = klip_seyrelt(sl, urunAdet, "canli" if flowsuz else "flow")
     atur = anim_turleri(iskTur, final=(ad == "final"))
     rtur = resim_turleri(iskTur)
     oneriler = yazi_onerileri(b)

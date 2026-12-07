@@ -230,6 +230,18 @@ VURGU_BANT = {
     "ampelskala": (4, 64, 6, 60), "speicherfrage": (4, 62, 6, 58), "appgeneration": (4, 64, 6, 58),
     "testurteil": (4, 64, 6, 58), "garantiejahre": (4, 64, 6, 58), "preisfaktor": (4, 64, 6, 58), "zettelapp": (4, 62, 6, 58),
     "scanskala": (4, 62, 6, 58), "kaufzaehler": (4, 64, 6, 58), "messtipps": (4, 62, 6, 52),
+    # 15 Gasheizung (Gas.tsx), paneller 520-620 px
+    "gaskippen": (4, 64, 6, 58), "gasschutzschild": (4, 62, 6, 58), "gasueberhitzung": (4, 64, 6, 58), "gasflaeche": (4, 62, 6, 58),
+    "gasbestseller": (4, 64, 6, 58), "gasflaschenuhr": (4, 62, 6, 58), "gaslueften": (4, 62, 6, 58), "gaskeller": (4, 62, 6, 58), "gassauerstoff": (4, 62, 6, 58), "gasraumcheck": (4, 62, 6, 50), "gasraumwuerfel": (4, 62, 6, 58),
+    # 17 Batterieladegeraet (Lade.tsx), paneller 600-640 px
+    "ladekalender": (4, 60, 6, 58), "ladetypen": (4, 62, 6, 58), "ladeleiter": (4, 61, 6, 56),
+    "ladeforce": (4, 61, 6, 52), "ladetemperatur": (4, 62, 6, 55), "ladezeit": (4, 59, 6, 56), "ladeschild": (4, 62, 6, 55),
+    "laderuhe": (4, 61, 6, 54), "ladeeingang": (4, 59, 6, 55), "ladecheck": (4, 61, 6, 60),
+    # 18 Koerperwaage (Waage.tsx), paneller 600-640 px
+    "waagekalender": (4, 60, 6, 56), "waagebia": (4, 60, 6, 56), "waagelast": (4, 60, 6, 56), "waageapps": (4, 60, 6, 56), "waagevarianten": (4, 60, 6, 56), "waagenote": (4, 60, 6, 56), "waageboden": (4, 60, 6, 56), "waagekurve": (4, 60, 6, 56), "waagekaeufe": (4, 60, 6, 56), "waagepunkte": (4, 60, 6, 56),
+    # 16 Galaxy Watch (Watch.tsx) — wsekme tam genislik, nokta kullanilmaz
+    "wsekme": (0, 100, 0, 100),
+    "wsira": (4, 64, 6, 58), "wrollout": (4, 66, 6, 58), "wdepo": (4, 65, 6, 58), "wsurum": (4, 64, 6, 60), "wboy": (4, 66, 6, 58), "wliste": (4, 68, 6, 50), "wpil40": (4, 64, 6, 60), "wpil44": (4, 64, 6, 60), "wtuketim": (4, 64, 6, 60), "wyuzde": (4, 64, 6, 58), "wyuk": (4, 66, 6, 58), "wcip": (4, 68, 6, 58), "wfiyat": (4, 66, 6, 58), "wtuzak": (4, 66, 6, 58), "wcerceve": (4, 66, 6, 58), "wbiryil": (4, 66, 6, 60),
     # 3B oda isinma haritasi (Oda3D.tsx) tam ekran — nokta kullanilmaz
     "oda3d": (0, 100, 0, 100),
 }
@@ -350,7 +362,15 @@ def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False,
               # 08 Starthilfe
               "strichliste", "amperesalat", "hubraum", "ampvhub", "lumen", "ladestand", "kaelte", "whrechnung", "gewicht", "kabel", "zwoelfvolt", "fahrzeugschein",
               # 14 Blutdruck (Blutdruck.tsx)
-              "manschette", "zeitstempel", "mittelwert3", "gruppenliste", "displayvergleich", "papierzaehler", "ampelskala", "speicherfrage", "appgeneration", "testurteil", "garantiejahre", "preisfaktor", "zettelapp", "scanskala", "kaufzaehler", "messtipps"}
+              "manschette", "zeitstempel", "mittelwert3", "gruppenliste", "displayvergleich", "papierzaehler", "ampelskala", "speicherfrage", "appgeneration", "testurteil", "garantiejahre", "preisfaktor", "zettelapp", "scanskala", "kaufzaehler", "messtipps",
+              # 15 Gasheizung (Gas.tsx)
+              "gaskippen", "gasschutzschild", "gasueberhitzung", "gasflaeche", "gasbestseller", "gasflaschenuhr", "gaslueften", "gaskeller", "gassauerstoff", "gasraumcheck", "gasraumwuerfel",
+              # 16 Galaxy Watch (Watch.tsx)
+              "wsekme", "wsira", "wrollout", "wdepo", "wsurum", "wboy", "wliste", "wpil40", "wpil44", "wtuketim", "wyuzde", "wyuk", "wcip", "wfiyat", "wtuzak", "wcerceve", "wbiryil",
+              # 17 Batterieladegeraet (Lade.tsx)
+              "ladekalender", "ladetypen", "ladeleiter", "ladeforce", "ladetemperatur", "ladezeit", "ladeschild", "laderuhe", "ladeeingang", "ladecheck",
+              # 18 Koerperwaage (Waage.tsx)
+              "waagekalender", "waagebia", "waagelast", "waageapps", "waagevarianten", "waagenote", "waageboden", "waagekurve", "waagekaeufe", "waagepunkte"}
     for i, p in enumerate(planlar):
         yazisi = bool(p.get("yazi") and p["yazi"].get("metin"))
         vurgusu = bool(p.get("vurgu"))

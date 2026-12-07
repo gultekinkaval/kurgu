@@ -252,9 +252,13 @@ def uygula(k: Path, B: str) -> int:
     b["katmanlar"] = yeni
     # abone / alt bant tam ekran animasyonun ustune binmez
     ust = sorted((p["bas"], p["bit"]) for p in pl if p.get("klipTuru") in ("anim", "urunsahne"))
+    # 17 final: abone dugmesi egik veri panelinin alt satirlarina bindi ("60 Mon." okunmadi) -> abone egikli plandan da kacar
+    ust_abone = sorted(ust + [(p["bas"], p["bit"]) for p in pl if any(v["tip"] == "egik" for v in p.get("vurgu", []))])
     for x in b["katmanlar"]:
         if x["tip"] not in ("abone", "altbant"):
             continue
+        ust = ust_abone if x["tip"] == "abone" else sorted(q for q in ust_abone if q not in
+              [(p["bas"], p["bit"]) for p in pl if any(v["tip"] == "egik" for v in p.get("vurgu", []))])
         for _ in range(8):
             cak = next(((s0, e0) for s0, e0 in ust if s0 < x["bas"] + x["sure"] and e0 > x["bas"]), None)
             if not cak:

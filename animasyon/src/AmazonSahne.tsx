@@ -12,15 +12,17 @@ const F = "Archivo, Arial, sans-serif";
 export const AmazonGaleri3B: React.FC<{ resimler: string[]; baslik: string; dur: number }> = ({ resimler, baslik, dur }) => {
   const f = useCurrentFrame(); const { width: W, height: H } = useVideoConfig();
   // kayma resim sayisina gore: 2-3 resimde sona dogru ekran bos kaliyordu
-  const yol = Math.max(220, resimler.length * 470 - 1100);
-  const kay = interpolate(f, [0, dur], [resimler.length <= 3 ? 420 : 300, (resimler.length <= 3 ? 420 : 300) - yol]);
+  // 2026-12-04 (15 Gasheizung, kullanici): "ice kayan sayfalar yavas" -> kayma ~1,6 kat + kameraya dogru yaklasma (sag taraf bos kalmasin)
+  const yol = Math.max(220, resimler.length * 470 - 1100) * 1.6;
+  const kay = interpolate(f, [0, dur], [resimler.length <= 3 ? 480 : 340, (resimler.length <= 3 ? 480 : 340) - yol]);
+  const yak = interpolate(f, [0, dur], [-120, 0]);
   const c = tema().vurgu;
   return (
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 60%, #1a2230, #05070a)", perspective: 1400, perspectiveOrigin: "50% 40%" }}>
       <div style={{ position: "absolute", top: H * 0.08, width: "100%", textAlign: "center", filter: KONTUR, opacity: interpolate(f, [4, 18], [0, 1], kl) }}>
         <div style={{ fontFamily: F, fontVariationSettings: "'wght' 700, 'wdth' 75", fontSize: 30, letterSpacing: "0.3em", color: c }}>{baslik}</div>
       </div>
-      <div style={{ position: "absolute", left: W * 0.1, top: H * 0.24, transformStyle: "preserve-3d", transform: `rotateY(-28deg) rotateX(6deg) translateX(${kay}px)` }}>
+      <div style={{ position: "absolute", left: W * 0.1, top: H * 0.24, transformStyle: "preserve-3d", transform: `rotateY(-28deg) rotateX(6deg) translateX(${kay}px) translateZ(${yak}px)` }}>
         {resimler.map((r, i) => {
           const u = interpolate(f, [4 + i * 5, 22 + i * 5], [0, 1], { ...kl, easing: eo });
           return <div key={i} style={{ position: "absolute", left: i * 470, top: 0, width: 430, height: 560, transform: `translateZ(${(1 - u) * -300}px) translateY(${(1 - u) * 60}px)`,

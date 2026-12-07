@@ -59,7 +59,9 @@ export const KararHaritasi3B: React.FC<{ baslik: string; dallar: { soru: string;
   const gir = interpolate(f, [0, 20], [0, 1], { ...kl, easing: eo });
   const geri = interpolate(f, [0, 120], [0.9, 0.82]);
   const PW = 1600, PH = 900, kok = { x: PW / 2, y: 120 };
-  const uc = dallar.map((_, i) => ({ x: PW * (0.2 + (0.6 * i) / Math.max(1, n - 1)), y: 700 }));
+  // 17 final: 5 dal 0.2..0.8 araliginda 240 px -> 340 px kartlar ust uste biniyordu; 5+ dalda yayilim genisler, kart daralir
+  const yay = n >= 5 ? 0.1 : 0.2, KW = n >= 5 ? 300 : 340;
+  const uc = dallar.map((_, i) => ({ x: PW * (yay + ((1 - 2 * yay) * i) / Math.max(1, n - 1)), y: 700 }));
   return (
     <AbsoluteFill style={{ perspective: 1500, perspectiveOrigin: "50% 20%" }}>
       <AbsoluteFill style={{ background: `rgba(3,5,9,${0.62 * gir})` }} />
@@ -93,7 +95,7 @@ export const KararHaritasi3B: React.FC<{ baslik: string; dallar: { soru: string;
         {uc.map((u, i) => {
           const t0 = 22 + i * aralik, k = interpolate(f, [t0, t0 + 16], [0, 1], { ...kl, easing: Easing.out(Easing.back(1.4)) });
           const aktif = Math.floor((f - 22) / aralik) === i;
-          return (<div key={i} style={{ position: "absolute", left: u.x - 170, top: u.y - 330, width: 340, height: 330, transformStyle: "preserve-3d",
+          return (<div key={i} style={{ position: "absolute", left: u.x - KW / 2, top: u.y - 330, width: KW, height: 330, transformStyle: "preserve-3d",
             transform: `rotateX(-55deg) scale(${k})`, transformOrigin: "50% 100%", opacity: k, textAlign: "center", filter: KONTUR }}>
             <div style={{ display: "flex", justifyContent: "center" }}><IkonCiz t={dallar[i].ikon} c={aktif ? c : "#fff"} /></div>
             <div style={{ marginTop: 8, fontFamily: F, fontVariationSettings: "'wght' 650, 'wdth' 78", fontSize: 30, color: "rgba(255,255,255,0.92)", letterSpacing: "0.04em" }}>{dallar[i].soru}</div>
@@ -168,7 +170,7 @@ export const belgeselAnimasyon = (tip: string, key: string, parca: string[], bas
   let el: React.ReactElement | null = null;
   if (tip === "egik") {
     const satirlar = (parca[1] || "").split(";").filter(Boolean).map(s => { const [ad, d, birim, y] = s.split(":");
-      return { ad, deger: parseFloat((d || "0").replace(",", ".")), birim: birim || "", vurgu: y === "*" }; });
+      return { ad, deger: parseFloat((d || "0").replace(",", ".")), birim: birim || "", vurgu: y === "*", ondalik: ((d || "").split(/[.,]/)[1] || "").length }; });
     el = <EgikPanel baslik={parca[0] || ""} satirlar={satirlar} dur={sure} taraf={parca[2] === "L" ? -1 : 1} />;
   } else if (tip === "dokuman") {
     el = <DokumanSahne3B baslik={parca[0] || ""} satirlar={(parca[1] || "").split(";")} vurgu={{ satir: parseInt(parca[2] || "0", 10), metin: parca[3] || "" }}

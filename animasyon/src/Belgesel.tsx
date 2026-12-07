@@ -97,7 +97,7 @@ export const Buyutec: React.FC<{ src: string; nx: number; ny: number; etiket: st
 };
 
 /* ---------- EGIK PANEL (3B) ---------- */
-export const EgikPanel: React.FC<{ baslik: string; satirlar: { ad: string; deger: number; birim: string; vurgu?: boolean }[]; dur: number; taraf?: number }> =
+export const EgikPanel: React.FC<{ baslik: string; satirlar: { ad: string; deger: number; birim: string; vurgu?: boolean; ondalik?: number }[]; dur: number; taraf?: number }> =
   ({ baslik, satirlar, dur, taraf = 1 }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
@@ -127,7 +127,7 @@ export const EgikPanel: React.FC<{ baslik: string; satirlar: { ad: string; deger
             <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 18 }}>
               <div style={{ width: w, height: 22, background: `linear-gradient(90deg, ${r}, rgba(255,255,255,0.85))`, boxShadow: `0 0 18px ${r}`, transform: "translateZ(30px)" }} />
               <div style={{ fontFamily: F, fontVariationSettings: "'wght' 820, 'wdth' 68", fontSize: 54, color: s.vurgu ? c : "#fff", lineHeight: 1, whiteSpace: "nowrap" }}>
-                {sayiYaz(s.deger * u, s.deger % 1 ? 1 : 0)} {s.birim}</div>
+                {s.birim === "$" ? `$${sayiYaz(s.deger * u, s.ondalik ?? (s.deger % 1 ? 1 : 0))}` : <>{sayiYaz(s.deger * u, s.ondalik ?? (s.deger % 1 ? 1 : 0))} {s.birim}</>}</div>
             </div>
           </div>);
         })}

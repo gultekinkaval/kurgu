@@ -140,9 +140,15 @@ def main() -> int:
         hata(f"hook: {len(hr)} baslangic resmi < {len(hv)} video")
     for no, p in hv.items():
         flow_denetle("hook", no, p, hook=True)
+    # Insansiz kurali yalniz Flow BASLANGIC KARELERI icin (ayni numarali video var).
+    # Hook'un duz plan resminde adam olabilir (kullanici 2026-12-04, 15 Gasheizung imza resmi);
+    # o zaman yuz blogu sart.
     for no, p in hr.items():
-        if "No people at all" not in p:
-            hata(f"hook resim {no}: insansiz cumlesi yok")
+        if no in hv:
+            if "No people at all" not in p:
+                hata(f"hook resim {no}: insansiz cumlesi yok (Flow baslangic karesi)")
+        elif "No people at all" not in p and "not a similar-looking man" not in p:
+            hata(f"hook resim {no}: ne insansiz cumlesi ne adam yuz blogu var")
         if re.search(r"\bmonitors?\b|\bTV\b", re.sub(r"[Nn]othing stands behind[^.]*\.[^.]*\.", "", p)):
             hata(f"hook resim {no}: 'monitor/TV' kelimesi (Flow arkaya ekran koyuyor)")
 
@@ -169,7 +175,8 @@ def main() -> int:
                 yazilar[y0] = yazilar.get(y0, 0) + 1
                 if len(y0.split()) > 4:
                     uyari(f"{ad} slot {no}: yazi {len(y0.split())} kelime: '{y0}'")
-            if tur == "R":
+            # Baslik harfi urun videosu (klip) slotunda da 'R'; asil tur 'tur:' satirinda (16 Galaxy Watch).
+            if tur == "R" and (alan(govde, "tur") or "resim") == "resim":
                 resimler.append((no, p, govde))
                 resim_denetle(ad, no, p, marka, ekranli and "display" in p.lower())
             elif tur == "F" and p and not p.startswith("—"):

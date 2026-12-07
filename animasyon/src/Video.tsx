@@ -25,6 +25,10 @@ import { inhalatorAnimasyon } from "./Inhalator";
 import { budsAnimasyon } from "./Buds";
 import { badAnimasyon } from "./Bad";
 import { blutdruckAnimasyon } from "./Blutdruck";
+import { gasAnimasyon } from "./Gas";
+import { ladeAnimasyon } from "./Lade";
+import { waageAnimasyon } from "./Waage";
+import { watchAnimasyon } from "./Watch";
 import { BolumKarti, FilmDokusu2, GORUNUM, Renklendirme, renkFiltre } from "./Gorunum";
 import { UrunCanli, UrunCanliOz } from "./UrunCanli";
 import { BantSarici, belgeselAnimasyon, BolumSesleri, sesListesi } from "./Belgesel2";
@@ -82,6 +86,14 @@ const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
                  "wattflaeche", "bohrliste", "stromuhr", "wandlast", "badzonen", "massrechnung",
                  // 14 Blutdruck (Blutdruck.tsx)
                  "manschette", "zeitstempel", "mittelwert3", "gruppenliste", "displayvergleich", "papierzaehler", "ampelskala", "speicherfrage", "appgeneration", "testurteil", "garantiejahre", "preisfaktor", "zettelapp", "scanskala", "kaufzaehler", "messtipps",
+                 // 15 Gasheizung (Gas.tsx)
+                 "gaskippen", "gasschutzschild", "gasueberhitzung", "gasflaeche", "gasbestseller", "gasflaschenuhr", "gaslueften", "gaskeller", "gassauerstoff", "gasraumcheck", "gasraumwuerfel",
+                 // 16 Galaxy Watch (Watch.tsx)
+                 "wsekme", "wsira", "wrollout", "wdepo", "wsurum", "wboy", "wliste", "wpil40", "wpil44", "wtuketim", "wyuzde", "wyuk", "wcip", "wfiyat", "wtuzak", "wcerceve", "wbiryil",
+                 // 17 Batterieladegeraet (Lade.tsx)
+                 "ladekalender", "ladetypen", "ladeleiter", "ladeforce", "ladetemperatur", "ladezeit", "ladeschild", "laderuhe", "ladeeingang", "ladecheck",
+                 // 18 Koerperwaage (Waage.tsx)
+                 "waagekalender", "waagebia", "waagelast", "waageapps", "waagevarianten", "waagenote", "waageboden", "waagekurve", "waagekaeufe", "waagepunkte",
                  // 3B sablon (Oda3D.tsx): tam ekran oda isinma haritasi
                  "oda3d"];
 
@@ -887,6 +899,10 @@ export const PlanSahne: React.FC<{
             ?? budsAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? badAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? blutdruckAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? gasAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? watchAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? ladeAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? waageAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? belgeselAnimasyon(v.tip, `u${i}`, parca, bas, s);
           if (hz) return hz;
         }

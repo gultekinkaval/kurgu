@@ -100,8 +100,10 @@ def _hareket(hareket: str, t: float):
     # Yakinlasma/uzaklasmada da ozne YANA kayar (arka plan kaymaz):
     # yalniz olcek farki varken kafa korumasi fk'yi kisinca paralaks
     # sifira iniyordu (05 Vital ornegi: "adam yine hareket etmiyor").
+    # 2026-12-04 (15 Gasheizung, kullanici): "ice kayan resimler yavas, az hizlandir" -> iceri %10 -> %14 (on plan %18 -> %25).
+    # Tuval payi 1.20; 1.14/1.25 icinde kalir (on plan maskeli, kenar acmaz). Onayli partlarin klipleri yeniden uretilmez.
     if hareket == "in":
-        return 1 + .10 * t, 1 + .18 * t, 0, -70 + 140 * t, 0, 0
+        return 1 + .14 * t, 1 + .25 * t, 0, -80 + 160 * t, 0, 0
     if hareket == "out":
         return 1.10 - .10 * t, 1.18 - .18 * t, 0, 70 - 140 * t, 0, 0
     if hareket == "lr":
@@ -423,11 +425,51 @@ def klip_yap(resimYol: Path, maskeYol: Path, hareket: str,
         }), encoding="utf-8")
 
 
+_YUZ = None
+
+
+def _yuz_bulucu():
+    """Haar yuz bulucu; kurulum yolunda 'İ' oldugu icin OpenCV dosyayi acamiyor -> ASCII temp'e kopya."""
+    global _YUZ
+    if _YUZ is None:
+        import shutil
+        import tempfile
+        hedef = Path(tempfile.gettempdir()) / "haar_yuz.xml"
+        if not hedef.exists():
+            shutil.copy(Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml", hedef)
+        _YUZ = cv2.CascadeClassifier(str(hedef))
+    return _YUZ
+
+
+def adam_parcasi(resim: np.ndarray, m: np.ndarray) -> np.ndarray:
+    """Maskede yalniz adamin bagli parcasini birakir (yuzun icinde oldugu bilesen; yuz yoksa en buyugu).
+    2026-12-06 (17 part01): kaput/araba/masa ayri parca olarak maskeye giriyordu, adamla birlikte kayiyordu."""
+    H, W = m.shape
+    n, lab, st, _ = cv2.connectedComponentsWithStats((m > 128).astype(np.uint8), 8)
+    if n <= 2:
+        return m
+    g = cv2.cvtColor(cv2.resize(resim, (W // 4, H // 4)), cv2.COLOR_BGR2GRAY)
+    sec = None
+    for (x, y, w, h) in sorted(_yuz_bulucu().detectMultiScale(g, 1.1, 5, minSize=(30, 30)),
+                               key=lambda r: -r[2] * r[3]):
+        cy, cx = min(H - 1, (y + h // 2) * 4), min(W - 1, (x + w // 2) * 4)
+        if lab[cy, cx] > 0:
+            sec = lab[cy, cx]
+            break
+    if sec is None:
+        sec = 1 + int(np.argmax(st[1:, 4]))
+    return np.where(lab == sec, m, 0).astype(np.uint8)
+
+
 def maske_uret(resimYol: Path, maskeYol: Path, oturum) -> None:
+    """2026-12-06 (17 part01): isnet eli kesiyor, kaputu/arabayi adama katiyordu (el kopuyor, adam yarıdan kayiyor).
+    BiRefNet (yerelde kurulu birefnet-general-lite) + yalniz adamin parcasi."""
     from PIL import Image
     from rembg import remove
     src = Image.open(resimYol).convert("RGB")
-    remove(src, session=oturum, only_mask=True).save(maskeYol)
+    m = np.array(remove(src, session=oturum, only_mask=True).convert("L"))
+    m = adam_parcasi(cv2.cvtColor(np.array(src), cv2.COLOR_RGB2BGR), m)
+    Image.fromarray(m).save(maskeYol)
 
 
 def main() -> int:
@@ -467,7 +509,7 @@ def main() -> int:
         return 1
 
     from rembg import new_session
-    oturum = new_session("isnet-general-use")
+    oturum = new_session("birefnet-general-lite")
     maskeDizin = k / "uretim" / "maske"
     maskeDizin.mkdir(parents=True, exist_ok=True)
 

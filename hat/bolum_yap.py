@@ -188,6 +188,13 @@ def main() -> int:
         efekt_onar(k, B, [k / "uretim" / "efekt" / p["efekt"] for p in b["planlar"]
                           if p.get("efekt") and any(f"({p['gorsel']})" in s for s in kotu)])
     print("\n== hayalet kontrolu: GECTI")
+    # 2026-12-06 (17 part01): bozuk maske (eksik el, kaput/araba adamla kayiyor) on paftada gorunmedi
+    r = subprocess.run([PY, "hat/maske_denetle.py", str(k), B], cwd=KOK, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    print(r.stdout.rstrip())
+    if r.returncode:
+        dur("maske denetimi: uretim/tarama/" + B + "_maske.jpg paftasina bak, maskeyi duzelt "
+            "(uretim/maske + efekt klibini sil, efekt yeniden)")
 
     if kp:
         calis(f"video slotlari ({kp.name})", [PY, str(kp), B])
