@@ -54,10 +54,23 @@ const SAMSUNG: Tema = {
   koyu: "rgb(20,40,160)",
 };
 
+/* Premium Pfote (2026-12-08): kullanici "yazilar kanal logosu renkleri olacak".
+   Logo: antrasit #2A2A2E + turuncu #F28C28, harfler gumus. */
+const PFOTE: Tema = {
+  ad: "pfote",
+  vurgu: "rgba(242,140,40,0.98)",
+  amber: "rgba(255,168,76,0.98)",
+  parilti: "255,222,184",
+  bantA: "rgba(42,42,46,0.88)",
+  bantB: "rgba(242,140,40,1)",
+  bantIsilti: "242,140,40",
+  koyu: "rgb(42,42,46)",
+};
+
 let simdiki: Tema = SARI;
 
 export const temaAyarla = (ad?: string) => {
-  simdiki = ad === "vital" ? VITAL : ad === "samsung" ? SAMSUNG : SARI;
+  simdiki = ad === "vital" ? VITAL : ad === "samsung" ? SAMSUNG : ad === "pfote" ? PFOTE : SARI;
 };
 
 export const tema = (): Tema => simdiki;

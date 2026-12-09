@@ -28,6 +28,8 @@ import { blutdruckAnimasyon } from "./Blutdruck";
 import { gasAnimasyon } from "./Gas";
 import { ladeAnimasyon } from "./Lade";
 import { waageAnimasyon } from "./Waage";
+import { streuAnimasyon } from "./Streu";
+import { feuchtAnimasyon } from "./Feucht";
 import { watchAnimasyon } from "./Watch";
 import { BolumKarti, FilmDokusu2, GORUNUM, Renklendirme, renkFiltre } from "./Gorunum";
 import { UrunCanli, UrunCanliOz } from "./UrunCanli";
@@ -94,6 +96,10 @@ const UST_TUR = ["liste", "puan", "cubuk", "karsilastirma", "sure",
                  "ladekalender", "ladetypen", "ladeleiter", "ladeforce", "ladetemperatur", "ladezeit", "ladeschild", "laderuhe", "ladeeingang", "ladecheck",
                  // 18 Koerperwaage (Waage.tsx)
                  "waagekalender", "waagebia", "waagelast", "waageapps", "waagevarianten", "waagenote", "waageboden", "waagekurve", "waagekaeufe", "waagepunkte",
+                 // 19 Klumpstreu (Streu.tsx)
+                 "streuuhr", "streuklumpen", "streustaub", "streugeruch", "streusack", "streuschicht", "streukatzen", "streupfoten", "streukipp", "streuwahl", "streurang", "streuwohnung",
+                 // 20 Luftbefeuchter (Feucht.tsx)
+                 "feuchtsensor", "feuchtmlh", "feuchttitel", "feuchttasten", "feuchtmass", "feuchtknopf", "feuchtflaeche", "feuchttechnik", "feuchtwasserhahn", "feuchtsiegel", "feuchtwaage", "feuchthygro", "feuchtwatt",
                  // 3B sablon (Oda3D.tsx): tam ekran oda isinma haritasi
                  "oda3d"];
 
@@ -903,6 +909,8 @@ export const PlanSahne: React.FC<{
             ?? watchAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? ladeAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? waageAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? streuAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
+            ?? feuchtAnimasyon(v.tip, `u${i}`, yer, parca, bas, s)
             ?? belgeselAnimasyon(v.tip, `u${i}`, parca, bas, s);
           if (hz) return hz;
         }

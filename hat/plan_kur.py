@@ -237,6 +237,10 @@ VURGU_BANT = {
     "ladekalender": (4, 60, 6, 58), "ladetypen": (4, 62, 6, 58), "ladeleiter": (4, 61, 6, 56),
     "ladeforce": (4, 61, 6, 52), "ladetemperatur": (4, 62, 6, 55), "ladezeit": (4, 59, 6, 56), "ladeschild": (4, 62, 6, 55),
     "laderuhe": (4, 61, 6, 54), "ladeeingang": (4, 59, 6, 55), "ladecheck": (4, 61, 6, 60),
+    # 20 Luftbefeuchter (Feucht.tsx), paneller 600-640 px
+    "feuchtsensor": (4, 60, 6, 56), "feuchtmlh": (4, 60, 6, 56), "feuchttitel": (4, 60, 6, 56), "feuchttasten": (4, 60, 6, 56), "feuchtmass": (4, 60, 6, 56), "feuchtknopf": (4, 60, 6, 56), "feuchtflaeche": (4, 60, 6, 56), "feuchttechnik": (4, 60, 6, 56), "feuchtwasserhahn": (4, 60, 6, 56), "feuchtsiegel": (4, 60, 6, 56), "feuchtwaage": (4, 60, 6, 56), "feuchthygro": (4, 60, 6, 56), "feuchtwatt": (4, 60, 6, 56),
+    # 19 Klumpstreu (Streu.tsx), paneller 560-620 px
+    "streuuhr": (4, 60, 6, 56), "streuklumpen": (4, 60, 6, 56), "streustaub": (4, 60, 6, 56), "streugeruch": (4, 60, 6, 56), "streusack": (4, 60, 6, 56), "streuschicht": (4, 60, 6, 56), "streukatzen": (4, 60, 6, 56), "streupfoten": (4, 60, 6, 56), "streukipp": (4, 60, 6, 56), "streuwahl": (4, 60, 6, 56), "streurang": (4, 60, 6, 56), "streuwohnung": (4, 60, 6, 56),
     # 18 Koerperwaage (Waage.tsx), paneller 600-640 px
     "waagekalender": (4, 60, 6, 56), "waagebia": (4, 60, 6, 56), "waagelast": (4, 60, 6, 56), "waageapps": (4, 60, 6, 56), "waagevarianten": (4, 60, 6, 56), "waagenote": (4, 60, 6, 56), "waageboden": (4, 60, 6, 56), "waagekurve": (4, 60, 6, 56), "waagekaeufe": (4, 60, 6, 56), "waagepunkte": (4, 60, 6, 56),
     # 16 Galaxy Watch (Watch.tsx) — wsekme tam genislik, nokta kullanilmaz
@@ -370,7 +374,11 @@ def yazi_vurgu_ayir(planlar: list[dict], hepsiYazili: bool = False,
               # 17 Batterieladegeraet (Lade.tsx)
               "ladekalender", "ladetypen", "ladeleiter", "ladeforce", "ladetemperatur", "ladezeit", "ladeschild", "laderuhe", "ladeeingang", "ladecheck",
               # 18 Koerperwaage (Waage.tsx)
-              "waagekalender", "waagebia", "waagelast", "waageapps", "waagevarianten", "waagenote", "waageboden", "waagekurve", "waagekaeufe", "waagepunkte"}
+              "waagekalender", "waagebia", "waagelast", "waageapps", "waagevarianten", "waagenote", "waageboden", "waagekurve", "waagekaeufe", "waagepunkte",
+              # 19 Klumpstreu (Streu.tsx)
+              "streuuhr", "streuklumpen", "streustaub", "streugeruch", "streusack", "streuschicht", "streukatzen", "streupfoten", "streukipp", "streuwahl", "streurang", "streuwohnung",
+              # 20 Luftbefeuchter (Feucht.tsx)
+              "feuchtsensor", "feuchtmlh", "feuchttitel", "feuchttasten", "feuchtmass", "feuchtknopf", "feuchtflaeche", "feuchttechnik", "feuchtwasserhahn", "feuchtsiegel", "feuchtwaage", "feuchthygro", "feuchtwatt"}
     for i, p in enumerate(planlar):
         yazisi = bool(p.get("yazi") and p["yazi"].get("metin"))
         vurgusu = bool(p.get("vurgu"))

@@ -81,7 +81,7 @@ def resim_denetle(ad: str, no: int, p: str, marka: set[str], ekranli: bool):
     for etiket, cumle in RESIM_ZORUNLU.items():
         if cumle not in p:
             hata(f"{ad} resim {no}: {etiket} cumlesi yok")
-    dusuk = p.lower()
+    dusuk = p.lower().replace("clean-shaven", "")  # 19 Ever Clean: adam blogundaki 'clean-shaven' marka degil
     for m in marka:
         if re.search(rf"\b{re.escape(m)}\b", dusuk):
             hata(f"{ad} resim {no}: marka/model adi '{m}'")

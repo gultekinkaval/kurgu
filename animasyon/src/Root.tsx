@@ -4,6 +4,9 @@ import { Animasyon } from "./Animasyon";
 import { Derinlik } from "./Derinlik";
 import { Dizi } from "./Dizi";
 import { Intro } from "./Intro";
+import { TechIntro } from "./TechIntro";
+import { PfoteIntro } from "./PfoteIntro";
+import { Kahraman } from "./Kahraman";
 import { IsikYazi } from "./IsikYazi";
 import { IsikSerit } from "./IsikSerit";
 import { VurguDeneme } from "./VurguDeneme";
@@ -24,6 +27,8 @@ import { BlutdruckDeneme } from "./Blutdruck";
 import { GasDeneme } from "./Gas";
 import { LadeDeneme } from "./Lade";
 import { WaageDeneme } from "./Waage";
+import { StreuDeneme } from "./Streu";
+import { FeuchtDeneme } from "./Feucht";
 import { WatchDeneme } from "./Watch";
 import { Oda3DDeneme } from "./Oda3D";
 import { InhalatorDeneme } from "./Inhalator";
@@ -60,9 +65,11 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="BadDeneme" component={BadDeneme} durationInFrames={770} fps={25} width={1920} height={1080} />
       <Composition id="BlutdruckDeneme" component={BlutdruckDeneme} durationInFrames={2125} fps={25} width={1920} height={1080} />
       <Composition id="WatchDeneme" component={WatchDeneme} durationInFrames={2220} fps={25} width={1920} height={1080} />
-      <Composition id="GasDeneme" component={GasDeneme} durationInFrames={1625} fps={25} width={1920} height={1080} />
+      <Composition id="GasDeneme" component={GasDeneme} durationInFrames={1750} fps={25} width={1920} height={1080} />
       <Composition id="LadeDeneme" component={LadeDeneme} durationInFrames={1750} fps={25} width={1920} height={1080} />
       <Composition id="WaageDeneme" component={WaageDeneme} durationInFrames={1250} fps={25} width={1920} height={1080} />
+      <Composition id="StreuDeneme" component={StreuDeneme} durationInFrames={1750} fps={25} width={1920} height={1080} />
+      <Composition id="FeuchtDeneme" component={FeuchtDeneme} durationInFrames={1750} fps={25} width={1920} height={1080} />
       <Composition id="SteckdoseDeneme" component={SteckdoseDeneme} durationInFrames={600} fps={25} width={1920} height={1080} />
       <Composition id="GorunumDeneme" component={GorunumDeneme} durationInFrames={375} fps={25} width={1920} height={1080} defaultProps={{ varyant: 1 }} />
       <Composition id="BudsDeneme" component={BudsDeneme} durationInFrames={3120} fps={25} width={1920} height={1080} />
@@ -195,6 +202,9 @@ export const RemotionRoot: React.FC = () => {
           derinlik: 1.0,
         }}
       />
+      <Composition id="Kahraman" component={Kahraman} durationInFrames={500} fps={25} width={1920} height={1080} defaultProps={{ ses: true }} />
+      <Composition id="PfoteIntro" component={PfoteIntro} durationInFrames={100} fps={25} width={1920} height={1080} defaultProps={{ slogan: "EHRLICH VERGLICHEN · FÜR DEIN TIER", ses: true }} />
+      <Composition id="TechIntro" component={TechIntro} durationInFrames={100} fps={25} width={1920} height={1080} defaultProps={{ slogan: "TESTED · COMPARED · RANKED", ses: true }} />
       <Composition
         id="Intro"
         component={Intro}

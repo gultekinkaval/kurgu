@@ -17,6 +17,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import remotion_temizle  # noqa: E402
+
 KOK = Path(__file__).resolve().parent.parent
 PUBLIC = KOK / "animasyon" / "public"
 
@@ -183,6 +186,8 @@ def main() -> int:
     props = json.dumps({"kaydir": bas}, ensure_ascii=False)
     print(f"-- render: {bas:.2f}-{bit:.2f} sn ({kare} kare @ {fps} fps)")
 
+    remotion_temizle.eskileri()
+    temp_once = remotion_temizle.anlik()
     r = subprocess.run(
         ["npx", "remotion", "render", "Video", str(cikti),
          "--props", props,
@@ -200,6 +205,8 @@ def main() -> int:
          *([f"--scale={os.environ['RENDER_OLCEK']}"] if os.environ.get("RENDER_OLCEK") else [])],
         cwd=KOK / "animasyon", shell=True,
     )
+    # Remotion Temp'e 2-5 GB paket birakiyor, silmiyor (2026-12-08: 268 GB birikmisti)
+    remotion_temizle.yeni_bitenler(temp_once)
     if r.returncode != 0:
         print("   render basarisiz")
         return 1

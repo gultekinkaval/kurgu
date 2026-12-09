@@ -28,6 +28,10 @@ if not hx.exists():
     shutil.copy(Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml", hx)
 yuz = cv2.CascadeClassifier(str(hx))
 
+# GOZLE ONAY (2026-12-08, 19 part01 p26): kedi onde, adam arkada uzakta -> maske kediyi ayirir, dogru; yuz uyarisi yanlis.
+# promptlar/maske_onay.txt: her satir "<bolum>:<resim>" (ornek part01:p26). Listede olan resmin uyarisi yazilir ama durdurmaz.
+_of = k / "promptlar" / "maske_onay.txt"
+ONAY = {s.strip() for s in _of.read_text(encoding="utf-8").splitlines() if s.strip() and not s.startswith("#")} if _of.exists() else set()
 uyari, kareler = [], []
 for g in gorseller:
     ad = Path(g).stem
@@ -64,7 +68,9 @@ for g in gorseller:
         alt = satir[max(ys[0], ys[-1] - H // 20): ys[-1] + 1].max()
         if govde > 0 and alt > 2.2 * govde:
             notlar.append("alt kenar genis (masa/kaput?)")
-    if notlar:
+    if notlar and f"{B}:{ad}" in ONAY:
+        print(f"   (gozle onayli) {ad}: " + ", ".join(notlar))
+    elif notlar:
         uyari.append(f"{ad}: " + ", ".join(notlar))
     t = cv2.resize(im, (640, 360))
     a = cv2.resize(m, (640, 360)) > 128

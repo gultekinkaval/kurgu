@@ -421,7 +421,7 @@ const HEDEF_PUNTO = 80;
                     const sw = Math.round(punto * 0.78);
                     return {
                       background:
-                        `repeating-linear-gradient(135deg, ${tema().ad === "vital" ? "rgb(60,235,150)" : tema().ad === "samsung" ? "rgb(33,137,255)" : "rgb(245,196,0)"} 0 ${Math.round(sw * 0.22)}px, ` +
+                        `repeating-linear-gradient(135deg, ${tema().ad === "vital" ? "rgb(60,235,150)" : tema().ad === "samsung" ? "rgb(33,137,255)" : tema().ad === "pfote" ? "rgb(242,140,40)" : "rgb(245,196,0)"} 0 ${Math.round(sw * 0.22)}px, ` +
                         `rgb(14,14,14) ${Math.round(sw * 0.22)}px ${Math.round(sw * 0.44)}px) ` +
                         `left center / ${sw}px 100% no-repeat, rgba(10,12,16,0.88)`,
                       padding: `${Math.round(punto * 0.17)}px ${Math.round(punto * 0.34)}px ` +

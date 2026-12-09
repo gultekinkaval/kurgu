@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Premium Pfote – renk seçenekleri</title>
+<style>
+body{margin:0;background:#ECEAE6;font-family:Segoe UI,Arial,sans-serif;color:#222}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;padding:28px;max-width:1000px;margin:auto}
+.k{background:#fff;border-radius:18px;padding:22px;text-align:center}
+.k svg{width:340px;height:340px}
+.k h2{margin:10px 0 2px;font-size:20px}
+.k p{margin:0;color:#666;font-size:14px}
+.kucuk{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:12px}
+.kucuk svg{width:48px;height:48px}
+.kucuk .k2 svg{width:28px;height:28px}
+</style></head><body>
+<div class="grid" id="g"></div>
+<script>
+const S=[
+ {ad:"4. Patlıcan moru + şeftali",not:"Rakiplerde yok – en çok ayrışan",zemin:["#7A4E9A","#4B2E63","#24142F"],halka:["#FFD9C2","#F2A97E","#B8653A"],harf:["#FFF3EA","#F2A97E","#A75A30"],yazi:"#FFE6D6"},
+ {ad:"6. Antrasit + turuncu",not:"Güçlü kontrast",zemin:["#55555C","#2A2A2E","#111113"],halka:["#FFC98A","#F28C28","#A9520B"],harf:["#FFFFFF","#C9CCD2","#7C8088"],yazi:"#FFFFFF"},
+ {ad:"1. Karamel + krem",not:"Sıcak – Schnurrzone/Petpedia tonuna yakın",zemin:["#FFF8EA","#F4E3C3","#D9BE8E"],halka:["#F6B46A","#D9822B","#8E4E14"],harf:["#F6B46A","#D9822B","#7A4010"],yazi:"#FFF4E2",koyu:"#4A2C17"},
+ {ad:"3. Orman yeşili + bakır",not:"Doğal – KatzenTube/WauTube yeşiline yakın",zemin:["#4F9474","#2F6B4F","#163A2A"],halka:["#F0B88A","#C27A3E","#7D4520"],harf:["#FFF1E2","#E9C9A0","#A97A48"],yazi:"#FFEBD6"}
+];
+function pati(x,y,s,c){return `<g transform="translate(${x},${y}) scale(${s})" fill="${c}"><ellipse cx="0" cy="10" rx="11" ry="9"/><ellipse cx="-12" cy="-6" rx="4.6" ry="6"/><ellipse cx="-4.5" cy="-13" rx="4.6" ry="6.2"/><ellipse cx="4.5" cy="-13" rx="4.6" ry="6.2"/><ellipse cx="12" cy="-6" rx="4.6" ry="6"/></g>`}
+function rozet(o,i){const z=o.zemin,h=o.halka,f=o.harf;return `
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"><defs>
+<radialGradient id="z${i}" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="${z[0]}"/><stop offset=".55" stop-color="${z[1]}"/><stop offset="1" stop-color="${z[2]}"/></radialGradient>
+<linearGradient id="h${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${h[0]}"/><stop offset=".35" stop-color="${h[1]}"/><stop offset=".55" stop-color="${h[2]}"/><stop offset=".75" stop-color="${h[1]}"/><stop offset="1" stop-color="${h[0]}"/></linearGradient>
+<linearGradient id="f${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f[0]}"/><stop offset=".5" stop-color="${f[1]}"/><stop offset="1" stop-color="${f[2]}"/></linearGradient>
+<linearGradient id="p${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<path id="ust${i}" d="M 50 200 A 150 150 0 0 1 350 200"/>
+<filter id="g${i}"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".45"/></filter></defs>
+<circle cx="200" cy="200" r="194" fill="url(#h${i})"/>
+<circle cx="200" cy="200" r="180" fill="${z[2]}"/>
+<circle cx="200" cy="200" r="176" fill="url(#z${i})"/>
+<circle cx="200" cy="200" r="126" fill="none" stroke="url(#h${i})" stroke-width="6"/>
+<text font-family="Arial Black,Segoe UI Black,Arial" font-weight="900" font-size="30" letter-spacing="6" fill="${o.koyu||o.yazi}"><textPath href="#ust${i}" startOffset="50%" text-anchor="middle">PREMIUM PFOTE</textPath></text>
+${pati(200,352,0.95,"url(#h"+i+")")}
+<g filter="url(#g${i})"><text x="200" y="252" text-anchor="middle" font-family="Arial Black,Segoe UI Black,Arial" font-weight="900" font-style="italic" font-size="150" letter-spacing="-6" fill="url(#f${i})" stroke="${h[2]}" stroke-width="3">PP</text></g>
+<ellipse cx="200" cy="120" rx="150" ry="70" fill="url(#p${i})"/>
+</svg>`}
+const g=document.getElementById('g');
+S.forEach((o,i)=>{g.insertAdjacentHTML('beforeend',`<div class="k">${rozet(o,i)}<h2>${o.ad}</h2><p>${o.not}</p></div>`)});
+</script></body></html>
